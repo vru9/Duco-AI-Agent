@@ -353,9 +353,18 @@ function viewDocuments() {
   const thumb = (d) => {
     const src = `/api/inputs/${encodeURIComponent(d.file)}`;
     const img = d.media_type.startsWith("image/") ? `<img src="${src}" alt="" loading="lazy">`
-      : d.media_type === "application/pdf" ? `<div class="pdf">${svg("doc")}<span>PDF · ${d.pages?.length || 1} page${(d.pages?.length || 1) > 1 ? "s" : ""}</span></div>`
+      : d.media_type === "application/pdf" ? `<img src="${src}/pages/1.png?dpi=60" alt="" loading="lazy">`
         : `<div class="ph" data-text-src="${src}"></div>`;
     return `<button type="button" class="panel thumb ${d.doc_id === cur.doc_id ? "active" : ""}" data-doc="${esc(d.doc_id)}"><div class="img">${img}</div><div class="cap"><b>${esc(d.doc_type.replace(/_/g, " "))}</b><span class="mono">${esc(d.file)}</span></div></button>`;
+  };
+  const viewer = (d) => {
+    const src = `/api/inputs/${encodeURIComponent(d.file)}`;
+    const pages = d.pages?.length ? d.pages : [{ page: 1, kind: "image" }];
+    const body = d.media_type.startsWith("image/") ? `<figure><img src="${src}" alt="${esc(d.file)}"></figure>`
+      : d.media_type === "application/pdf" ? pages.map((pg) => `<figure><img src="${src}/pages/${pg.page}.png" alt="${esc(d.file)} page ${pg.page}" loading="lazy"><figcaption>Page ${pg.page} of ${pages.length} · ${pg.kind === "text" ? "text layer" : "scanned image"}</figcaption></figure>`).join("")
+        : `<pre class="doc-text" data-text-src="${src}" data-full="1"></pre>`;
+    return `<section class="block"><div class="block-title"><h3>Source document · ${esc(d.doc_type.replace(/_/g, " "))}</h3><a class="btn-ghost" href="${src}" target="_blank" rel="noopener">${svg("doc")}Open original</a></div>
+      <div class="doc-viewer">${body}</div></section>`;
   };
   const ev = Object.fromEntries(evidenceList().map((e) => [e.id, e]));
   const fields = Object.entries(cur.fields || {}).map(([k, f]) => {
@@ -369,6 +378,7 @@ function viewDocuments() {
   const issues = (state.run.issues || []).map((i) => `<tr><td><span class="chip ${i.severity === "info" ? "" : i.severity === "warning" ? "warn" : "bad"}">${esc(i.severity)}</span></td><td class="mono">${esc(i.code)}</td><td>${esc(i.message)}${i.resolution ? `<div class="muted" style="margin-top:4px;font-size:12px">Resolved: ${esc(i.resolution)}</div>` : ""}</td><td>${i.needs_user ? `<span class="chip bad">Needs you</span>` : ""}</td></tr>`).join("");
   return head("Inputs", "Documents &amp; evidence", "The four inputs the agent read, what it extracted, and how sure it is. Expand a field to see the exact source text.") +
     `<div class="thumbs">${docs.map(thumb).join("")}</div>
+    ${viewer(cur)}
     <section class="block"><div class="block-title"><h3>Extracted fields · ${esc(cur.doc_type.replace(/_/g, " "))}</h3><span class="aside">${esc((cur.methods_used || []).join(" · "))}</span></div>
       <div class="table-wrap"><table class="data"><thead><tr><th>Field</th><th>Value</th><th>Status</th><th>Confidence</th></tr></thead><tbody>${fields || `<tr><td colspan="4" class="muted">No fields.</td></tr>`}</tbody></table></div></section>
     ${li ? `<section class="block"><div class="block-title"><h3>Line items</h3></div><div class="table-wrap"><table class="data"><thead><tr><th>Description</th><th>Code on document</th><th class="r">Units</th><th class="r">Amount</th></tr></thead><tbody>${li}</tbody></table></div></section>` : ""}
@@ -425,7 +435,7 @@ function render({ animate = true } = {}) {
   view.innerHTML = state.run ? RENDER[state.view]() : `<div class="empty"><h3>Loading…</h3></div>`;
   if (animate) { view.classList.remove("view-enter"); void view.offsetWidth; view.classList.add("view-enter"); }
   view.querySelectorAll("[data-text-src]").forEach(async (el) => {
-    try { el.textContent = (await (await fetch(el.dataset.textSrc)).text()).slice(0, 400); } catch { }
+    try { const t = await (await fetch(el.dataset.textSrc)).text(); el.textContent = el.dataset.full ? t : t.slice(0, 400); } catch { }
   });
   wireMini();
 }

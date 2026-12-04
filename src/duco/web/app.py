@@ -12,8 +12,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
 
+import pymupdf
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -250,7 +251,20 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None) -> 
             raise HTTPException(400, "Invalid input name.")
         if not target.is_file():
             raise HTTPException(404, "Input not found.")
-        return FileResponse(target)
+        return FileResponse(target, content_disposition_type="inline", filename=target.name)
+
+    @app.get("/api/inputs/{name}/pages/{page}.png")
+    def input_page(name: str, page: int, dpi: int = 110) -> Response:
+        if not _NAME_RE.match(name) or not name.lower().endswith(".pdf"):
+            raise HTTPException(400, "Page previews are available for PDF inputs only.")
+        target = safe_join(inputs_root, name)
+        if target is None or not target.is_file():
+            raise HTTPException(404, "Input not found.")
+        with pymupdf.open(target) as pdf:
+            if not 1 <= page <= pdf.page_count:
+                raise HTTPException(404, "Page out of range.")
+            png = pdf[page - 1].get_pixmap(dpi=max(48, min(dpi, 200))).tobytes("png")
+        return Response(png, media_type="image/png", headers={"Cache-Control": "max-age=3600"})
 
     @app.get("/", include_in_schema=False)
     def index() -> FileResponse:
