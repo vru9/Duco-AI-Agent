@@ -26,6 +26,16 @@ The full hand calculation, with every step tied to a plan clause, is in
 [docs/golden_scenario.md](docs/golden_scenario.md). The COB engine reproduces it exactly, in
 integer paise.
 
+## Dashboard
+
+These views come from a live `duco run` (standard COB mode) over the four inputs.
+
+| Overview | Cost flow |
+|---|---|
+| ![Overview](docs/screenshots/overview.png) | ![Cost flow](docs/screenshots/flow.png) |
+| **Pre-authorisation letters** | **Agent trace** |
+| ![Letters](docs/screenshots/letters.png) | ![Agent trace](docs/screenshots/trace.png) |
+
 ## Quickstart
 
 Requires Python 3.11 to 3.13 and [uv](https://docs.astral.sh/uv/).
