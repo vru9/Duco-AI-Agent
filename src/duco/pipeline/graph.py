@@ -241,7 +241,7 @@ def snapshot_ledger(ctx: RunContext) -> None:
         "items": [e.model_dump(mode="json") for e in led.items],
         "assumptions": [a.model_dump(mode="json") for a in led.assumptions],
     }
-    tmp = ctx.run_dir / "evidence.json.tmp"
+    tmp = ctx.run_dir / f"evidence.json.{threading.get_ident()}.tmp"
     tmp.write_text(json.dumps(data, ensure_ascii=False))
     tmp.replace(ctx.run_dir / "evidence.json")
 
