@@ -10,3 +10,4 @@ data/ground_truth/clean/
 out/
 .duco/
 node_modules/
+.claude/
