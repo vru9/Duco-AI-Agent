@@ -239,7 +239,7 @@ class _Builder:
         written = fval(doc, "member_id_written")
         if not written or person is None:
             return
-        key = re.sub(r"[^A-Z0-9]", "", str(written).upper())
+        key = re.sub(r"[^A-Z0-9]", "", re.sub(r"\(.*?\)", "", str(written)).upper())
         ids = [c for c in self.household.coverages if c.person_id == person.id]
         if any(re.sub(r"[^A-Z0-9]", "", c.member_id.upper()) == key for c in ids):
             emit(self.trace, "decision", f"Member ID '{written}' matches household coverage", person=person.id)
