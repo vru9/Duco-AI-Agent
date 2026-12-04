@@ -137,3 +137,22 @@ def test_sample_fixture_is_valid_and_balanced():
     kinds = {e.kind for e in run.trace}
     assert {"retry", "circuit_open", "verifier_fail", "verifier_pass"} <= kinds
     assert len(run.letters) == 2
+
+
+def test_pdf_inputs_render_page_previews_inline(dirs):
+    import pymupdf
+
+    runs, inputs = dirs
+    with pymupdf.open() as pdf:
+        pdf.new_page().insert_text((72, 72), "MRI report")
+        pdf.new_page()
+        pdf.save(inputs / "report.pdf")
+    client = TestClient(create_app(runs_dir=runs, inputs_dir=inputs))
+
+    r = client.get("/api/inputs/report.pdf")
+    assert r.status_code == 200 and r.headers["content-disposition"].startswith("inline")
+    page = client.get("/api/inputs/report.pdf/pages/2.png")
+    assert page.status_code == 200 and page.headers["content-type"] == "image/png"
+    assert page.content[:8] == b"\x89PNG\r\n\x1a\n"
+    assert client.get("/api/inputs/report.pdf/pages/3.png").status_code == 404
+    assert client.get("/api/inputs/user_query.txt/pages/1.png").status_code == 400
