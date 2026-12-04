@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import Counter
 
 from pydantic import BaseModel
@@ -18,6 +19,12 @@ _NUMBER_WORDS = (
 _MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
 _WEEKDAYS = "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
 _FORBIDDEN_WORDS = re.compile(rf"\b(?:{_NUMBER_WORDS}|{_MONTHS}|{_WEEKDAYS})\b", re.I)
+_HINDI_NUMBER_WORDS = {unicodedata.normalize("NFC", w) for w in (
+    "शून्य दो तीन चार पाँच पांच छह छः सात आठ नौ दस ग्यारह बारह पंद्रह बीस तीस चालीस पचास साठ सत्तर अस्सी नब्बे "
+    "सौ आधा आधी प्रतिशत फ़ीसदी फीसदी जनवरी फ़रवरी फरवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर "
+    "दिसंबर सोमवार मंगलवार बुधवार गुरुवार शुक्रवार शनिवार रविवार").split()}
+_HINDI_MAGNITUDES = tuple(unicodedata.normalize("NFC", w) for w in ("लाख", "हज़ार", "हजार", "करोड़", "करोड"))
+_TOKEN_STRIP = ".,;:!?।\"'()-–—"
 
 
 class ScriptOut(BaseModel):
@@ -109,7 +116,7 @@ def template_script(bf: BriefingFacts) -> str:
 
 _SYSTEM = """You write short spoken audio briefings for Indian patients about their health insurance.
 Rules you must follow exactly:
-- Warm, calm, plain language. Grade-6 reading level. Short sentences. About 160 to 230 words.
+- Warm, calm, plain language. Grade-6 reading level. Short sentences. About 200 to 230 words.
 - Explain "primary" and "secondary" plan in one simple line, or avoid the words.
 - Every number, amount, date, year, code, person name and plan name MUST be written as a {{PLACEHOLDER}} from the
   fact table. Never write digits, number words (two, thousand, lakh, percent, nothing, zero, half, free),
@@ -145,8 +152,8 @@ def llm_script(bf: BriefingFacts, *, trace=None, max_retries: int = 2) -> tuple[
         script = normalise(out.script.strip())
         feedback = guard(script, bf)
         words = len(script.split())
-        if not 110 <= words <= 260:
-            feedback.append(f"script has {words} words; aim for 160 to 230")
+        if not 150 <= words <= 240:
+            feedback.append(f"script has {words} words; aim for 200 to 230")
         if not feedback:
             return script, attempt
         if trace:
@@ -159,7 +166,20 @@ def check_translation(source: str, translated: str, bf: BriefingFacts) -> list[s
     if Counter(placeholders(source)) != Counter(placeholders(translated)):
         problems.append("placeholders changed in translation")
     problems += guard(translated, bf, check_words=False, required=False)
+    hindi = hindi_number_words(PLACEHOLDER.sub(" ", translated))
+    if hindi:
+        problems.append(f"Hindi number, month or day words outside placeholders: {hindi}")
     return problems
+
+
+def hindi_number_words(text: str) -> list[str]:
+    # Token match, not \b: Devanagari vowel signs are not \w, so \b would split words like विचार.
+    found = []
+    for raw in unicodedata.normalize("NFC", text).split():
+        tok = raw.strip(_TOKEN_STRIP)
+        if tok in _HINDI_NUMBER_WORDS or tok.startswith(_HINDI_MAGNITUDES):
+            found.append(tok)
+    return sorted(set(found))
 
 
 _TRANSLATE_SYSTEM = ("Translate the user's English text into simple, warm spoken Hindi (Devanagari). "
@@ -167,9 +187,17 @@ _TRANSLATE_SYSTEM = ("Translate the user's English text into simple, warm spoken
                      "times. Do not write any digits. Output only the translation.")
 
 
-def translate_with_claude(text: str, *, trace=None) -> str:
+def translation_system(bf: BriefingFacts | None = None) -> str:
+    if not bf or not bf.person_placeholders:
+        return _TRANSLATE_SYSTEM
+    people = "; ".join(f"{{{{{k}}}}} is {v}" for k, v in bf.person_placeholders.items())
+    return (f"{_TRANSLATE_SYSTEM} Use correct Hindi gender agreement for verbs and pronouns: {people}. "
+            "Never spell out numbers in Hindi words.")
+
+
+def translate_with_claude(text: str, bf: BriefingFacts | None = None, *, trace=None) -> str:
     from .. import llm
 
-    out = llm.parse(ScriptOut, text, system=_TRANSLATE_SYSTEM, trace=trace, node="briefing",
+    out = llm.parse(ScriptOut, text, system=translation_system(bf), trace=trace, node="briefing",
                     purpose="translate briefing to hi-IN", effort="low", max_tokens=4000)
     return normalise(out.script.strip())

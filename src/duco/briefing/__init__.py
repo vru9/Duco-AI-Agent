@@ -57,7 +57,7 @@ def _translate(script: str, language: str, bf: BriefingFacts, sarvam: SarvamClie
     if sarvam is not None:
         attempts.append(("sarvam", lambda: sarvam.translate(script, "en-IN", language)))
     if use_llm and llm.available():
-        attempts.append(("claude", lambda: translate_with_claude(script, trace=trace)))
+        attempts.append(("claude", lambda: translate_with_claude(script, bf, trace=trace)))
     for name, fn in attempts:
         try:
             translated = fn()

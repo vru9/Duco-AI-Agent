@@ -42,6 +42,7 @@ class BriefingFacts:
     nonclaim_groups: list[str] = field(default_factory=list)
     carryover_groups: list[str] = field(default_factory=list)
     literal_terms: list[str] = field(default_factory=list)
+    person_placeholders: dict[str, str] = field(default_factory=dict)
 
     def add(self, name: str, display: str, spoken: str, hindi: str, description: str, *,
             group: str = GLOBAL, paise: int | None = None) -> None:
@@ -87,6 +88,13 @@ def _first_name(ctx, person_id: str) -> tuple[str, str]:
     return name, _HINDI_NAMES.get(person_id, name)
 
 
+def _person_note(ctx, person_id: str) -> str:
+    person = next((p for p in ctx.household.people if p.id == person_id), None)
+    name = person.name.split()[0] if person else person_id.title()
+    sex = {"F": "female", "M": "male"}.get(person.sex if person else "", "unknown gender")
+    return f"{name}, {sex}"
+
+
 def _service(claim) -> tuple[str, str]:
     text = " ".join(line.description.lower() for line in claim.lines) if claim else ""
     if claim is not None and claim.claim_type == "inpatient_planned":
@@ -128,6 +136,7 @@ def build_facts(ctx) -> BriefingFacts:
         name, name_hi = _first_name(ctx, res.patient_id)
         svc, svc_hi = _service(claim)
         bf.add(f"{k}_PATIENT", name, name, name_hi, f"patient for claim {res.claim_id}", group=k)
+        bf.person_placeholders[f"{k}_PATIENT"] = _person_note(ctx, res.patient_id)
         bf.add(f"{k}_SERVICE", svc, svc, svc_hi, f"plain-language service for claim {res.claim_id}", group=k)
         bf.add_money(f"{k}_BILL", res.billed_paise, f"total bill for {name}'s {svc}", group=k)
         for role, adj in (("FIRST", res.primary), ("SECOND", res.secondary)):
@@ -204,6 +213,7 @@ def build_facts(ctx) -> BriefingFacts:
         name, name_hi = _first_name(ctx, note.person_id)
         en, hi = plan_label(note.plan_id)
         bf.add(f"{g}_NAME", name, name, name_hi, "person whose deductible carries over", group=g)
+        bf.person_placeholders[f"{g}_NAME"] = _person_note(ctx, note.person_id)
         bf.add(f"{g}_PLAN", en, en, hi, "plan whose deductible carries over", group=g)
         bf.add_money(f"{g}_AMOUNT", note.amount_paise, f"deductible {name} paid this quarter that also counts next year",
                      group=g)

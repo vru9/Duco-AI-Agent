@@ -86,3 +86,25 @@ def test_translation_placeholder_preservation(golden_ctx):
     devanagari_digits = "{{AARAV_ACL_FIRST_PLAN}} ३८७ {{AARAV_ACL_FIRST_PAYS}}"
     assert any("digits" in p for p in check_translation(src, devanagari_digits, bf))
     assert placeholders(ok) == ["AARAV_ACL_FIRST_PLAN", "AARAV_ACL_FIRST_PAYS"]
+
+
+@pytest.mark.parametrize("hindi,bad", [
+    ("{{AARAV_ACL_FIRST_PLAN}} तीन लाख {{AARAV_ACL_FIRST_PAYS}}", True),
+    ("{{AARAV_ACL_FIRST_PLAN}} {{AARAV_ACL_FIRST_PAYS}} हज़ारों", True),
+    ("{{AARAV_ACL_FIRST_PLAN}} {{AARAV_ACL_FIRST_PAYS}}, दिसंबर में।", True),
+    ("{{AARAV_ACL_FIRST_PLAN}} {{AARAV_ACL_FIRST_PAYS}} देता है। एक से अधिक विचार।", False),
+])
+def test_translation_rejects_hindi_number_words(golden_ctx, hindi, bad):
+    bf = build_facts(golden_ctx)
+    src = "{{AARAV_ACL_FIRST_PLAN}} pays {{AARAV_ACL_FIRST_PAYS}}."
+    problems = check_translation(src, hindi, bf)
+    assert any("Hindi number" in p for p in problems) is bad
+
+
+def test_translation_prompt_has_gender_hint(golden_ctx):
+    from duco.briefing.script import translation_system
+
+    system = translation_system(build_facts(golden_ctx))
+    assert "{{PRIYA_PT_PATIENT}} is Priya, female" in system
+    assert "{{AARAV_ACL_PATIENT}} is Aarav, male" in system
+    assert "{{CARRYOVER_PRIYA_PLAN_A_NAME}} is Priya, female" in system
