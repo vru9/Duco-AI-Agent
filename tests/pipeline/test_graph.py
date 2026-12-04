@@ -126,7 +126,7 @@ def test_crash_then_resume_continues_from_checkpoint(fakes, settings, calls):
     assert any(e.kind == "error" and e.node == "cob" for e in r1.trace)
     assert calls["extract_all"] == 1 and calls["build_claims"] == 1
 
-    fakes.setattr(cob, "adjudicate", lambda claims, household, plans, *, mode, ledger, trace: make_cob(mode))
+    fakes.setattr(cob, "adjudicate", lambda claims, household, plans, *, mode, ledger, trace, **_: make_cob(mode))
     r2 = run_pipeline(settings=settings, resume=r1.run_id)
 
     assert r2.run_id == r1.run_id and r2.status == "completed"
