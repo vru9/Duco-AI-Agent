@@ -209,7 +209,7 @@ function viewOverview() {
     <div class="claims-grid">${cards}</div>
     ${callout}
     <div class="two-col">
-      <section><div class="block-title"><h3>Needs your attention</h3><span class="aside">${attn.length + state.pending.length} items</span></div>
+      <section><div class="block-title"><h3>Needs your attention</h3><span class="aside">${attn.length + state.pending.length} ${attn.length + state.pending.length === 1 ? "item" : "items"}</span></div>
         <ul class="list attn">${attnItems || `<li><span class="dot info"></span><p class="msg">Nothing needs your input.</p></li>`}</ul></section>
       <section><div class="block-title"><h3>Pre-authorisation</h3><a class="aside" href="#/letters">View letters</a></div>
         <ul class="list preauth-list">${letters || `<li><span class="muted">No letters for this run.</span></li>`}</ul>
@@ -235,12 +235,18 @@ function miniPlayer() {
 function displayFlow(f) {
   const sink = f.nodes.find((n) => n.id === "member");
   const cats = new Set(f.links.filter((l) => l.target === "member" && l.source.startsWith("member:")).map((l) => l.source));
-  if (!sink || !cats.size) return f;
+  if (!sink || !cats.size) return { ...f, nodes: f.nodes.map(billLabel) };
   return {
     ...f,
-    nodes: f.nodes.filter((n) => n.id !== "member").map((n) => (cats.has(n.id) ? { ...n, label: `${sink.label} · ${n.label.toLowerCase()}` } : n)),
+    nodes: f.nodes.filter((n) => n.id !== "member").map((n) => (cats.has(n.id) ? { ...n, label: `${sink.label} · ${n.label.toLowerCase()}` } : billLabel(n))),
     links: f.links.filter((l) => l.target !== "member"),
   };
+}
+
+function billLabel(n) {
+  if (!n.id.startsWith("bill:")) return n;
+  const id = n.id.slice(5);
+  return { ...n, label: `${person(claimOf(id)?.patient_id)} · ${claimTitle(id)}` };
 }
 
 function nodeTint(plan) { return plan === "plan_b" ? flowColors.insurer2 : flowColors.insurer1; }

@@ -105,7 +105,10 @@ export function sankeySVG(flow, { width = 1040, minBand = 3 } = {}) {
     }
     const a0 = l.sy, b0 = l.sy + l.h, a1 = l.ty, b1 = l.ty + l.h;
     parts.push(`<path class="link${isMember ? " member" : ""}" d="M${x0},${a0} C${xm},${a0} ${xm},${a1} ${x1},${a1} L${x1},${b1} C${xm},${b1} ${xm},${b0} ${x0},${b0} Z" fill="${color}"><title>${title}</title></path>`);
-    labels.push({ x: xm, y: (a0 + b0 + a1 + b1) / 4, text: inr(l.value), member: isMember });
+    const t0 = 0.22, u = 1 - t0;
+    const lx = u ** 3 * x0 + 3 * u * t0 * xm + t0 ** 3 * x1;
+    const ly = (u ** 3 + 3 * u * u * t0) * (a0 + b0) / 2 + (3 * u * t0 * t0 + t0 ** 3) * (a1 + b1) / 2;
+    labels.push({ x: lx, y: ly, text: inr(l.value), member: isMember });
   });
 
   const groups = {};
