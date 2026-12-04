@@ -1,0 +1,3252 @@
+{
+  "run_id": "sample",
+  "created_at": "2026-12-04T10:30:02Z",
+  "status": "completed_with_warnings",
+  "mode": "standard_cob",
+  "household": {
+    "people": [
+      {
+        "id": "priya",
+        "name": "Priya Sen",
+        "sex": "F",
+        "dob": null
+      },
+      {
+        "id": "aarav",
+        "name": "Aarav Sen",
+        "sex": "M",
+        "dob": "1990-03-14"
+      }
+    ],
+    "coverages": [
+      {
+        "person_id": "priya",
+        "plan_id": "plan_a",
+        "insurer": "Insurer1",
+        "member_id": "INS1-GMC-448812-01",
+        "relationship": "self",
+        "policyholder_id": "priya"
+      },
+      {
+        "person_id": "aarav",
+        "plan_id": "plan_a",
+        "insurer": "Insurer1",
+        "member_id": "INS1-GMC-448812-02",
+        "relationship": "spouse",
+        "policyholder_id": "priya"
+      },
+      {
+        "person_id": "aarav",
+        "plan_id": "plan_b",
+        "insurer": "Insurer2",
+        "member_id": "INS2-CHP-771093-01",
+        "relationship": "self",
+        "policyholder_id": "aarav"
+      },
+      {
+        "person_id": "priya",
+        "plan_id": "plan_b",
+        "insurer": "Insurer2",
+        "member_id": "INS2-CHP-771093-02",
+        "relationship": "spouse",
+        "policyholder_id": "aarav"
+      }
+    ],
+    "accumulators": [
+      {
+        "person_id": "priya",
+        "plan_id": "plan_a",
+        "plan_year": "2026",
+        "deductible_met_paise": 400000,
+        "deductible_met_in_q4_paise": 0,
+        "oop_met_paise": 400000,
+        "sum_insured_used_paise": 0,
+        "physio_visits_used": 0,
+        "physio_paid_paise": 0
+      },
+      {
+        "person_id": "aarav",
+        "plan_id": "plan_a",
+        "plan_year": "2026",
+        "deductible_met_paise": 0,
+        "deductible_met_in_q4_paise": 0,
+        "oop_met_paise": 0,
+        "sum_insured_used_paise": 0,
+        "physio_visits_used": 0,
+        "physio_paid_paise": 0
+      },
+      {
+        "person_id": "aarav",
+        "plan_id": "plan_b",
+        "plan_year": "FY2026-27",
+        "deductible_met_paise": 0,
+        "deductible_met_in_q4_paise": 0,
+        "oop_met_paise": 0,
+        "sum_insured_used_paise": 0,
+        "physio_visits_used": 0,
+        "physio_paid_paise": 0
+      },
+      {
+        "person_id": "priya",
+        "plan_id": "plan_b",
+        "plan_year": "FY2026-27",
+        "deductible_met_paise": 0,
+        "deductible_met_in_q4_paise": 0,
+        "oop_met_paise": 0,
+        "sum_insured_used_paise": 0,
+        "physio_visits_used": 0,
+        "physio_paid_paise": 0
+      }
+    ]
+  },
+  "documents": [
+    {
+      "doc_id": "pt_invoice",
+      "file": "priya_pt_invoice.png",
+      "doc_type": "pt_invoice",
+      "media_type": "image/png",
+      "pages": [
+        {
+          "page": 1,
+          "kind": "image",
+          "chars": 0
+        }
+      ],
+      "fields": {
+        "patient_name": {
+          "value": "Priya Sen",
+          "evidence_ids": [
+            "ev-0028"
+          ],
+          "confidence": 0.98,
+          "status": "verified"
+        },
+        "provider": {
+          "value": "Kinetiq Physiotherapy & Spine Rehab Centre",
+          "evidence_ids": [
+            "ev-0033"
+          ],
+          "confidence": 0.97,
+          "status": "verified"
+        },
+        "invoice_number": {
+          "value": "KPS/26-27/1184",
+          "evidence_ids": [
+            "ev-0033"
+          ],
+          "confidence": 0.9,
+          "status": "single_source"
+        },
+        "invoice_date": {
+          "value": "2026-11-29",
+          "evidence_ids": [
+            "ev-0033"
+          ],
+          "confidence": 0.92,
+          "status": "verified"
+        },
+        "member_id": {
+          "value": "INS1-GMC-448812-01",
+          "evidence_ids": [
+            "ev-0028"
+          ],
+          "confidence": 0.86,
+          "status": "conflict"
+        },
+        "total_printed": {
+          "value": 3270000,
+          "evidence_ids": [
+            "ev-0025"
+          ],
+          "confidence": 0.88,
+          "status": "single_source"
+        },
+        "total_final": {
+          "value": 3000000,
+          "evidence_ids": [
+            "ev-0024"
+          ],
+          "confidence": 0.93,
+          "status": "verified"
+        },
+        "amount_received": {
+          "value": 0,
+          "evidence_ids": [
+            "ev-0027"
+          ],
+          "confidence": 0.97,
+          "status": "verified"
+        },
+        "diagnosis_text": {
+          "value": "Chronic low back pain (mechanical), ~6 months",
+          "evidence_ids": [
+            "ev-0029"
+          ],
+          "confidence": 0.84,
+          "status": "single_source"
+        },
+        "payment_status": {
+          "value": "PAYMENT PENDING",
+          "evidence_ids": [
+            "ev-0027"
+          ],
+          "confidence": 0.97,
+          "status": "needs_confirmation"
+        }
+      },
+      "line_items": [
+        {
+          "description": "Physiotherapy Evaluation — initial assessment",
+          "code_on_document": null,
+          "units_printed": 1,
+          "units_final": 1,
+          "rate_paise": 300000,
+          "amount_printed_paise": 300000,
+          "amount_final_paise": 300000,
+          "corrected_by_hand": false,
+          "laterality": null,
+          "evidence_ids": [
+            "ev-0030"
+          ],
+          "confidence": 0.95
+        },
+        {
+          "description": "Therapeutic Exercise — supervised, 45 min",
+          "code_on_document": null,
+          "units_printed": 11,
+          "units_final": 10,
+          "rate_paise": 240000,
+          "amount_printed_paise": 2640000,
+          "amount_final_paise": 2400000,
+          "corrected_by_hand": true,
+          "laterality": null,
+          "evidence_ids": [
+            "ev-0031",
+            "ev-0026"
+          ],
+          "confidence": 0.91
+        },
+        {
+          "description": "Moist Heat Pack — lumbar, 15 min",
+          "code_on_document": null,
+          "units_printed": 11,
+          "units_final": 10,
+          "rate_paise": 30000,
+          "amount_printed_paise": 330000,
+          "amount_final_paise": 300000,
+          "corrected_by_hand": true,
+          "laterality": null,
+          "evidence_ids": [
+            "ev-0032",
+            "ev-0026"
+          ],
+          "confidence": 0.9
+        }
+      ],
+      "findings": [],
+      "handwritten_notes": [
+        {
+          "value": "Sessions 11 -> 10 (items 2 and 3)",
+          "evidence_ids": [
+            "ev-0026"
+          ],
+          "confidence": 0.9,
+          "status": "verified"
+        },
+        {
+          "value": "19/11 — pt. absent, not charged. RK",
+          "evidence_ids": [
+            "ev-0026"
+          ],
+          "confidence": 0.83,
+          "status": "single_source"
+        }
+      ],
+      "issues": [
+        {
+          "id": "ISS-001",
+          "severity": "warning",
+          "code": "BILL_UNPAID",
+          "message": "Priya's physiotherapy invoice is marked PAYMENT PENDING. Reimbursement claims normally need a paid receipt.",
+          "evidence_ids": [
+            "ev-0027"
+          ],
+          "resolution": null,
+          "needs_user": true,
+          "question": "Has the ₹30,000 physiotherapy bill been paid? If not, should we ask Kinetiq for direct settlement?"
+        },
+        {
+          "id": "ISS-002",
+          "severity": "info",
+          "code": "TOTAL_CORRECTED",
+          "message": "Printed total ₹32,700 is struck through; the initialled handwritten total ₹30,000 is used (11 → 10 sessions).",
+          "evidence_ids": [
+            "ev-0024",
+            "ev-0025",
+            "ev-0026"
+          ],
+          "resolution": "Used corrected total ₹30,000 after vision and OCR agreed on the correction.",
+          "needs_user": false,
+          "question": null
+        },
+        {
+          "id": "ISS-006",
+          "severity": "info",
+          "code": "OCR_VISION_MISMATCH",
+          "message": "OCR read the member ID as 'INS1-GMC-448B12'; vision read 'INS1-GMC-448812'. Household record confirms vision.",
+          "evidence_ids": [
+            "ev-0028"
+          ],
+          "resolution": "Resolved against household coverage record.",
+          "needs_user": false,
+          "question": null
+        }
+      ],
+      "methods_used": [
+        "ocr:rapidocr",
+        "vision:claude-opus-5-5"
+      ]
+    },
+    {
+      "doc_id": "mri_report",
+      "file": "aarav_mri_report.pdf",
+      "doc_type": "radiology_report",
+      "media_type": "application/pdf",
+      "pages": [
+        {
+          "page": 1,
+          "kind": "text",
+          "chars": 3412
+        },
+        {
+          "page": 2,
+          "kind": "text",
+          "chars": 1188
+        },
+        {
+          "page": 3,
+          "kind": "image",
+          "chars": 0
+        }
+      ],
+      "fields": {
+        "patient_name": {
+          "value": "Aarav Sen",
+          "evidence_ids": [
+            "ev-0039"
+          ],
+          "confidence": 1.0,
+          "status": "verified"
+        },
+        "study": {
+          "value": "MRI right knee (plain), 3.0T",
+          "evidence_ids": [
+            "ev-0039"
+          ],
+          "confidence": 1.0,
+          "status": "verified"
+        },
+        "study_date": {
+          "value": "2026-11-21",
+          "evidence_ids": [
+            "ev-0039"
+          ],
+          "confidence": 1.0,
+          "status": "verified"
+        },
+        "laterality": {
+          "value": "right",
+          "evidence_ids": [
+            "ev-0039",
+            "ev-0038"
+          ],
+          "confidence": 0.99,
+          "status": "verified"
+        },
+        "referring_physician": {
+          "value": "Dr. Vikram Deshpande, MS (Ortho)",
+          "evidence_ids": [
+            "ev-0038"
+          ],
+          "confidence": 0.79,
+          "status": "single_source"
+        },
+        "clinical_exam": {
+          "value": "Lachman +ve (gr 2), anterior drawer +ve, McMurray (medial) +ve",
+          "evidence_ids": [
+            "ev-0037"
+          ],
+          "confidence": 0.82,
+          "status": "single_source"
+        }
+      },
+      "line_items": [],
+      "findings": [
+        {
+          "text": "Complete ACL tear",
+          "negated": false,
+          "laterality": "right",
+          "category": "diagnosis",
+          "evidence_ids": [
+            "ev-0034"
+          ]
+        },
+        {
+          "text": "Complex medial meniscus tear, inner zone",
+          "negated": false,
+          "laterality": "right",
+          "category": "diagnosis",
+          "evidence_ids": [
+            "ev-0035"
+          ]
+        },
+        {
+          "text": "Fracture",
+          "negated": true,
+          "laterality": "right",
+          "category": "imaging",
+          "evidence_ids": [
+            "ev-0036"
+          ]
+        },
+        {
+          "text": "PCL tear",
+          "negated": true,
+          "laterality": "right",
+          "category": "imaging",
+          "evidence_ids": [
+            "ev-0036"
+          ]
+        },
+        {
+          "text": "Positive Lachman and anterior drawer",
+          "negated": false,
+          "laterality": "right",
+          "category": "exam_sign",
+          "evidence_ids": [
+            "ev-0037"
+          ]
+        }
+      ],
+      "handwritten_notes": [],
+      "issues": [],
+      "methods_used": [
+        "pdf-text",
+        "vision:claude-opus-5-5"
+      ]
+    },
+    {
+      "doc_id": "surgeon_estimate",
+      "file": "surgeon_estimate.jpg",
+      "doc_type": "surgical_estimate",
+      "media_type": "image/jpeg",
+      "pages": [
+        {
+          "page": 1,
+          "kind": "image",
+          "chars": 0
+        }
+      ],
+      "fields": {
+        "hospital": {
+          "value": "Suncrest Orthopaedic & Sports Injury Hospital, Powai",
+          "evidence_ids": [
+            "ev-0042"
+          ],
+          "confidence": 0.93,
+          "status": "verified"
+        },
+        "surgeon": {
+          "value": "Dr. Vikram Deshpande, MS (Ortho)",
+          "evidence_ids": [
+            "ev-0042",
+            "ev-0038"
+          ],
+          "confidence": 0.95,
+          "status": "verified"
+        },
+        "estimate_number": {
+          "value": "SOSH/EST/26/03317",
+          "evidence_ids": [
+            "ev-0042"
+          ],
+          "confidence": 0.88,
+          "status": "single_source"
+        },
+        "date_of_surgery": {
+          "value": "2026-12-15",
+          "evidence_ids": [
+            "ev-0044"
+          ],
+          "confidence": 0.81,
+          "status": "needs_confirmation"
+        },
+        "total": {
+          "value": 45000000,
+          "evidence_ids": [
+            "ev-0042",
+            "ev-0040",
+            "ev-0041"
+          ],
+          "confidence": 0.94,
+          "status": "verified"
+        },
+        "excluded_brace": {
+          "value": 850000,
+          "evidence_ids": [
+            "ev-0043"
+          ],
+          "confidence": 0.77,
+          "status": "single_source"
+        }
+      },
+      "line_items": [
+        {
+          "description": "Arthroscopically aided ACL reconstruction",
+          "code_on_document": "29888",
+          "units_printed": null,
+          "units_final": 1,
+          "rate_paise": null,
+          "amount_printed_paise": 35000000,
+          "amount_final_paise": 35000000,
+          "corrected_by_hand": false,
+          "laterality": "right",
+          "evidence_ids": [
+            "ev-0040"
+          ],
+          "confidence": 0.94
+        },
+        {
+          "description": "Arthroscopy, knee, with meniscectomy (medial)",
+          "code_on_document": "29881",
+          "units_printed": null,
+          "units_final": 1,
+          "rate_paise": null,
+          "amount_printed_paise": 10000000,
+          "amount_final_paise": 10000000,
+          "corrected_by_hand": false,
+          "laterality": "right",
+          "evidence_ids": [
+            "ev-0041"
+          ],
+          "confidence": 0.94
+        }
+      ],
+      "findings": [],
+      "handwritten_notes": [
+        {
+          "value": "brace approx Rs 8,500 extra",
+          "evidence_ids": [
+            "ev-0043"
+          ],
+          "confidence": 0.77,
+          "status": "single_source"
+        },
+        {
+          "value": "Pt has dual cover — TPA desk to confirm primary before filing.",
+          "evidence_ids": [
+            "ev-0045"
+          ],
+          "confidence": 0.8,
+          "status": "single_source"
+        }
+      ],
+      "issues": [
+        {
+          "id": "ISS-004",
+          "severity": "warning",
+          "code": "NOT_CLAIMABLE",
+          "message": "Hinged knee brace (about ₹8,500) is excluded from the hospital package and is not claimable.",
+          "evidence_ids": [
+            "ev-0043"
+          ],
+          "resolution": "Reported as an expected extra cost outside COB.",
+          "needs_user": false,
+          "question": null
+        },
+        {
+          "id": "ISS-005",
+          "severity": "warning",
+          "code": "DOS_TENTATIVE",
+          "message": "Surgery date 15 Dec 2026 is tentative and depends on pre-auth approval.",
+          "evidence_ids": [
+            "ev-0044"
+          ],
+          "resolution": null,
+          "needs_user": true,
+          "question": "Is 15 December 2026 still the planned surgery date?"
+        }
+      ],
+      "methods_used": [
+        "vision:claude-opus-5-5",
+        "ocr:rapidocr"
+      ]
+    },
+    {
+      "doc_id": "user_query",
+      "file": "user_query.txt",
+      "doc_type": "user_query",
+      "media_type": "text/plain",
+      "pages": [
+        {
+          "page": 1,
+          "kind": "text",
+          "chars": 419
+        }
+      ],
+      "fields": {
+        "intent": {
+          "value": "COB order, out-of-pocket estimate, pre-auth letters",
+          "evidence_ids": [
+            "ev-0046"
+          ],
+          "confidence": 0.97,
+          "status": "verified"
+        },
+        "plans_mentioned": {
+          "value": "Insurer1 (Plan A), Insurer2 (Plan B)",
+          "evidence_ids": [
+            "ev-0046"
+          ],
+          "confidence": 1.0,
+          "status": "verified"
+        }
+      },
+      "line_items": [],
+      "findings": [],
+      "handwritten_notes": [],
+      "issues": [],
+      "methods_used": [
+        "text"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "clm-priya-pt",
+      "patient_id": "priya",
+      "claim_type": "outpatient_reimbursement",
+      "provider": "Kinetiq Physiotherapy & Spine Rehab Centre",
+      "service_start": "2026-11-03",
+      "service_end": "2026-11-28",
+      "lines": [
+        {
+          "line_id": "pt-1",
+          "description": "Physiotherapy evaluation, low complexity",
+          "cpt": "97161",
+          "cpt_units": 1,
+          "sessions": 1,
+          "dates_of_service": [
+            "2026-11-03"
+          ],
+          "billed_paise": 300000,
+          "laterality": null,
+          "flags": [
+            "inferred_code"
+          ],
+          "evidence_ids": [
+            "ev-0030"
+          ]
+        },
+        {
+          "line_id": "pt-2",
+          "description": "Therapeutic exercise, 45 min",
+          "cpt": "97110",
+          "cpt_units": 30,
+          "sessions": 10,
+          "dates_of_service": [
+            "2026-11-05",
+            "2026-11-07",
+            "2026-11-10",
+            "2026-11-12",
+            "2026-11-14",
+            "2026-11-17",
+            "2026-11-21",
+            "2026-11-24",
+            "2026-11-26",
+            "2026-11-28"
+          ],
+          "billed_paise": 2400000,
+          "laterality": null,
+          "flags": [
+            "inferred_code",
+            "corrected_by_hand"
+          ],
+          "evidence_ids": [
+            "ev-0031"
+          ]
+        },
+        {
+          "line_id": "pt-3",
+          "description": "Hot pack application",
+          "cpt": "97010",
+          "cpt_units": 10,
+          "sessions": 10,
+          "dates_of_service": [],
+          "billed_paise": 300000,
+          "laterality": null,
+          "flags": [
+            "inferred_code",
+            "bundled_modality"
+          ],
+          "evidence_ids": [
+            "ev-0032"
+          ]
+        }
+      ],
+      "diagnoses": [
+        {
+          "code": "M54.50",
+          "description": "Low back pain, unspecified",
+          "primary": true,
+          "evidence_ids": [
+            "ev-0029"
+          ]
+        }
+      ],
+      "billed_total_paise": 3000000,
+      "flags": [
+        "bill_unpaid"
+      ],
+      "evidence_ids": [
+        "ev-0024"
+      ]
+    },
+    {
+      "claim_id": "clm-aarav-acl",
+      "patient_id": "aarav",
+      "claim_type": "inpatient_planned",
+      "provider": "Suncrest Orthopaedic & Sports Injury Hospital",
+      "service_start": "2026-12-15",
+      "service_end": "2026-12-16",
+      "lines": [
+        {
+          "line_id": "acl-1",
+          "description": "Arthroscopically aided ACL reconstruction",
+          "cpt": "29888",
+          "cpt_units": 1,
+          "sessions": 1,
+          "dates_of_service": [
+            "2026-12-15"
+          ],
+          "billed_paise": 35000000,
+          "laterality": "right",
+          "flags": [],
+          "evidence_ids": [
+            "ev-0040"
+          ]
+        },
+        {
+          "line_id": "acl-2",
+          "description": "Knee arthroscopy with medial meniscectomy",
+          "cpt": "29881",
+          "cpt_units": 1,
+          "sessions": 1,
+          "dates_of_service": [
+            "2026-12-15"
+          ],
+          "billed_paise": 10000000,
+          "laterality": "right",
+          "flags": [],
+          "evidence_ids": [
+            "ev-0041"
+          ]
+        }
+      ],
+      "diagnoses": [
+        {
+          "code": "S83.511A",
+          "description": "Sprain of ACL of right knee, initial encounter",
+          "primary": true,
+          "evidence_ids": [
+            "ev-0034"
+          ]
+        },
+        {
+          "code": "S83.231A",
+          "description": "Complex tear of medial meniscus, right knee, initial encounter",
+          "primary": true,
+          "evidence_ids": [
+            "ev-0035"
+          ]
+        }
+      ],
+      "billed_total_paise": 45000000,
+      "flags": [
+        "estimate_not_bill"
+      ],
+      "evidence_ids": [
+        "ev-0042"
+      ]
+    }
+  ],
+  "cob": {
+    "mode": "standard_cob",
+    "claims": [
+      {
+        "claim_id": "clm-priya-pt",
+        "patient_id": "priya",
+        "order": [
+          "plan_a",
+          "plan_b"
+        ],
+        "order_rule": "Priya is the policyholder on Plan A (Insurer1) and a dependent spouse on Plan B (Insurer2), so Plan A pays first.",
+        "order_rule_refs": [
+          "plan_a.sob.10.1",
+          "plan_b.sob.10.1"
+        ],
+        "billed_paise": 3000000,
+        "primary": {
+          "plan_id": "plan_a",
+          "insurer": "Insurer1",
+          "role": "primary",
+          "lines": [
+            {
+              "line_id": "pt-1",
+              "billed_paise": 300000,
+              "eligible_paise": 300000,
+              "not_covered_paise": 0,
+              "reason": null
+            },
+            {
+              "line_id": "pt-2",
+              "billed_paise": 2400000,
+              "eligible_paise": 2400000,
+              "not_covered_paise": 0,
+              "reason": null
+            },
+            {
+              "line_id": "pt-3",
+              "billed_paise": 300000,
+              "eligible_paise": 0,
+              "not_covered_paise": 300000,
+              "reason": "97010 bundled, not separately payable"
+            }
+          ],
+          "eligible_paise": 2700000,
+          "deductible_applied_paise": 600000,
+          "deductible_credit_paise": 0,
+          "coinsurance_member_paise": 420000,
+          "limit_reductions_paise": 0,
+          "normal_liability_paise": 1680000,
+          "paid_paise": 1680000,
+          "steps": [
+            {
+              "step": 1,
+              "label": "Eligible expense",
+              "formula": "30,000 − 3,000 bundled (97010)",
+              "inputs": {},
+              "result_paise": 2700000,
+              "rule_refs": [
+                "plan_a.sob.7.3"
+              ],
+              "evidence_ids": [
+                "ev-0009"
+              ]
+            },
+            {
+              "step": 2,
+              "label": "Apply remaining deductible",
+              "formula": "10,000 − 4,000 already met",
+              "inputs": {},
+              "result_paise": 600000,
+              "rule_refs": [
+                "plan_a.sob.3.1"
+              ],
+              "evidence_ids": [
+                "ev-0002"
+              ]
+            },
+            {
+              "step": 3,
+              "label": "Coinsurance base",
+              "formula": "27,000 − 6,000",
+              "inputs": {},
+              "result_paise": 2100000,
+              "rule_refs": [],
+              "evidence_ids": []
+            },
+            {
+              "step": 4,
+              "label": "Plan share at 80%",
+              "formula": "21,000 × 80%",
+              "inputs": {},
+              "result_paise": 1680000,
+              "rule_refs": [
+                "plan_a.sob.4.1"
+              ],
+              "evidence_ids": [
+                "ev-0004"
+              ]
+            },
+            {
+              "step": 5,
+              "label": "Member coinsurance at 20%",
+              "formula": "21,000 × 20%",
+              "inputs": {},
+              "result_paise": 420000,
+              "rule_refs": [],
+              "evidence_ids": []
+            },
+            {
+              "step": 6,
+              "label": "Out-of-pocket cap check",
+              "formula": "4,000 + 6,000 + 4,200 = 14,200 ≤ 60,000",
+              "inputs": {},
+              "result_paise": 0,
+              "rule_refs": [
+                "plan_a.sob.4.3"
+              ],
+              "evidence_ids": [
+                "ev-0005"
+              ]
+            },
+            {
+              "step": 7,
+              "label": "Physiotherapy limit",
+              "formula": "16,800 ≤ 25,000; 11 visits ≤ 20",
+              "inputs": {},
+              "result_paise": 0,
+              "rule_refs": [
+                "plan_a.sob.7.2"
+              ],
+              "evidence_ids": [
+                "ev-0008"
+              ]
+            },
+            {
+              "step": 8,
+              "label": "Family floater",
+              "formula": "16,800 ≤ 5,00,000",
+              "inputs": {},
+              "result_paise": 0,
+              "rule_refs": [
+                "plan_a.sob.2.1"
+              ],
+              "evidence_ids": [
+                "ev-0001"
+              ]
+            },
+            {
+              "step": 9,
+              "label": "Plan A pays",
+              "formula": "primary benefit",
+              "inputs": {},
+              "result_paise": 1680000,
+              "rule_refs": [],
+              "evidence_ids": []
+            }
+          ]
+        },
+        "secondary": {
+          "plan_id": "plan_b",
+          "insurer": "Insurer2",
+          "role": "secondary",
+          "lines": [
+            {
+              "line_id": "pt-1",
+              "billed_paise": 300000,
+              "eligible_paise": 300000,
+              "not_covered_paise": 0,
+              "reason": null
+            },
+            {
+              "line_id": "pt-2",
+              "billed_paise": 2400000,
+              "eligible_paise": 2400000,
+              "not_covered_paise": 0,
+              "reason": null
+            },
+            {
+              "line_id": "pt-3",
+              "billed_paise": 300000,
+              "eligible_paise": 300000,
+              "not_covered_paise": 0,
+              "reason": null
+            }
+          ],
+          "eligible_paise": 3000000,
+          "deductible_applied_paise": 2000000,
+          "deductible_credit_paise": 0,
+          "coinsurance_member_paise": 100000,
+          "limit_reductions_paise": 0,
+          "normal_liability_paise": 900000,
+          "paid_paise": 900000,
+          "steps": [
+            {
+              "step": 1,
+              "label": "Eligible expense",
+              "formula": "all lines; Plan B pays 97010",
+              "inputs": {},
+              "result_paise": 3000000,
+              "rule_refs": [],
+              "evidence_ids": []
+            },
+            {
+              "step": 2,
+              "label": "Apply deductible (no credit)",
+              "formula": "20,000 − 0 credited",
+              "inputs": {},
+              "result_paise": 2000000,
+              "rule_refs": [
+                "plan_b.sob.3.1",
+                "plan_b.sob.6.3"
+              ],
+              "evidence_ids": [
+                "ev-0014",
+                "ev-0018"
+              ]
+            },
+            {
+              "step": 3,
+              "label": "Plan share at 90%",
+              "formula": "(30,000 − 20,000) × 90%",
+              "inputs": {},
+              "result_paise": 900000,
+              "rule_refs": [
+                "plan_b.sob.4.2"
+              ],
+              "evidence_ids": [
+                "ev-0015"
+              ]
+            },
+            {
+              "step": 4,
+              "label": "Physiotherapy limit",
+              "formula": "9,000 ≤ 15,000; 11 visits ≤ 12",
+              "inputs": {},
+              "result_paise": 0,
+              "rule_refs": [
+                "plan_b.sob.7.1"
+              ],
+              "evidence_ids": [
+                "ev-0019"
+              ]
+            },
+            {
+              "step": 5,
+              "label": "Normal liability",
+              "formula": "as if primary",
+              "inputs": {},
+              "result_paise": 900000,
+              "rule_refs": [],
+              "evidence_ids": []
+            },
+            {
+              "step": 6,
+              "label": "COB payment",
+              "formula": "min(9,000, 13,200 balance)",
+              "inputs": {},
+              "result_paise": 900000,
+              "rule_refs": [
+                "plan_b.sob.6.1"
+              ],
+              "evidence_ids": [
+                "ev-0017"
+              ]
+            }
+          ]
+        },
+        "member_responsibility_paise": 420000,
+        "member_breakdown": {
+          "coinsurance": 420000,
+          "deductible": 0,
+          "not_covered": 0
+        },
+        "invariants": {
+          "sum_equals_billed": true,
+          "secondary_le_normal_liability": true,
+          "secondary_le_balance": true,
+          "non_negative": true,
+          "member_le_billed": true
+        }
+      },
+      {
+        "claim_id": "clm-aarav-acl",
+        "patient_id": "aarav",
+        "order": [
+          "plan_b",
+          "plan_a"
+        ],
+        "order_rule": "Aarav is the policyholder on Plan B (Insurer2) and a dependent spouse on Plan A (Insurer1), so Plan B pays first.",
+        "order_rule_refs": [
+          "plan_b.sob.10.1",
+          "plan_a.sob.10.1"
+        ],
+        "billed_paise": 45000000,
+        "primary": {
+          "plan_id": "plan_b",
+          "insurer": "Insurer2",
+          "role": "primary",
+          "lines": [
+            {
+              "line_id": "acl-1",
+              "billed_paise": 35000000,
+              "eligible_paise": 35000000,
+              "not_covered_paise": 0,
+              "reason": null
+            },
+            {
+              "line_id": "acl-2",
+              "billed_paise": 10000000,
+              "eligible_paise": 10000000,
+              "not_covered_paise": 0,
+              "reason": null
+            }
+          ],
+          "eligible_paise": 45000000,
+          "deductible_applied_paise": 2000000,
+          "deductible_credit_paise": 0,
+          "coinsurance_member_paise": 4300000,
+          "limit_reductions_paise": 0,
+          "normal_liability_paise": 38700000,
+          "paid_paise": 38700000,
+          "steps": [
+            {
+              "step": 1,
+              "label": "Eligible expense",
+              "formula": "29888 + 29881",
+              "inputs": {},
+              "result_paise": 45000000,
+              "rule_refs": [],
+              "evidence_ids": []
+            },
+            {
+              "step": 2,
+              "label": "Apply deductible",
+              "formula": "20,000 − 0 met",
+              "inputs": {},
+              "result_paise": 2000000,
+              "rule_refs": [
+                "plan_b.sob.3.1"
+              ],
+              "evidence_ids": [
+                "ev-0014"
+              ]
+            },
+            {
+              "step": 3,
+              "label": "Plan share at 90%",
+              "formula": "4,30,000 × 90%",
+              "inputs": {},
+              "result_paise": 38700000,
+              "rule_refs": [
+                "plan_b.sob.4.2"
+              ],
+              "evidence_ids": [
+                "ev-0015"
+              ]
+            },
+            {
+              "step": 4,
+              "label": "Member coinsurance at 10%",
+              "formula": "4,30,000 × 10%",
+              "inputs": {},
+              "result_paise": 4300000,
+              "rule_refs": [],
+              "evidence_ids": []
+            },
+            {
+              "step": 5,
+              "label": "Out-of-pocket cap check",
+              "formula": "20,000 + 43,000 = 63,000 ≤ 75,000",
+              "inputs": {},
+              "result_paise": 0,
+              "rule_refs": [
+                "plan_b.sob.4.4"
+              ],
+              "evidence_ids": [
+                "ev-0016"
+              ]
+            },
+            {
+              "step": 6,
+              "label": "Sum insured",
+              "formula": "3,87,000 ≤ 4,00,000",
+              "inputs": {},
+              "result_paise": 0,
+              "rule_refs": [
+                "plan_b.sob.2.1"
+              ],
+              "evidence_ids": [
+                "ev-0013"
+              ]
+            },
+            {
+              "step": 7,
+              "label": "Plan B pays",
+              "formula": "primary benefit",
+              "inputs": {},
+              "result_paise": 38700000,
+              "rule_refs": [],
+              "evidence_ids": []
+            }
+          ]
+        },
+        "secondary": {
+          "plan_id": "plan_a",
+          "insurer": "Insurer1",
+          "role": "secondary",
+          "lines": [
+            {
+              "line_id": "acl-1",
+              "billed_paise": 35000000,
+              "eligible_paise": 35000000,
+              "not_covered_paise": 0,
+              "reason": null
+            },
+            {
+              "line_id": "acl-2",
+              "billed_paise": 10000000,
+              "eligible_paise": 10000000,
+              "not_covered_paise": 0,
+              "reason": null
+            }
+          ],
+          "eligible_paise": 45000000,
+          "deductible_applied_paise": 0,
+          "deductible_credit_paise": 1000000,
+          "coinsurance_member_paise": 6000000,
+          "limit_reductions_paise": 0,
+          "normal_liability_paise": 39000000,
+          "paid_paise": 6300000,
+          "steps": [
+            {
+              "step": 1,
+              "label": "Eligible expense",
+              "formula": "29888 + 29881",
+              "inputs": {},
+              "result_paise": 45000000,
+              "rule_refs": [],
+              "evidence_ids": []
+            },
+            {
+              "step": 2,
+              "label": "Cross-plan deductible credit",
+              "formula": "min(20,000 paid under Plan B, 10,000 remaining)",
+              "inputs": {},
+              "result_paise": 1000000,
+              "rule_refs": [
+                "plan_a.sob.6.2"
+              ],
+              "evidence_ids": [
+                "ev-0007"
+              ]
+            },
+            {
+              "step": 3,
+              "label": "Plan share at 80%",
+              "formula": "4,50,000 × 80% = 3,60,000 (member share 90,000)",
+              "inputs": {},
+              "result_paise": 36000000,
+              "rule_refs": [
+                "plan_a.sob.4.1"
+              ],
+              "evidence_ids": [
+                "ev-0004"
+              ]
+            },
+            {
+              "step": 4,
+              "label": "Out-of-pocket cap",
+              "formula": "member share capped at 60,000 → 4,50,000 − 60,000",
+              "inputs": {},
+              "result_paise": 39000000,
+              "rule_refs": [
+                "plan_a.sob.4.3"
+              ],
+              "evidence_ids": [
+                "ev-0005"
+              ]
+            },
+            {
+              "step": 5,
+              "label": "Family floater",
+              "formula": "3,90,000 ≤ 5,00,000 − 16,800",
+              "inputs": {},
+              "result_paise": 0,
+              "rule_refs": [
+                "plan_a.sob.2.1"
+              ],
+              "evidence_ids": [
+                "ev-0001"
+              ]
+            },
+            {
+              "step": 6,
+              "label": "Normal liability",
+              "formula": "as if primary",
+              "inputs": {},
+              "result_paise": 39000000,
+              "rule_refs": [],
+              "evidence_ids": []
+            },
+            {
+              "step": 7,
+              "label": "COB payment",
+              "formula": "min(3,90,000, 63,000 balance)",
+              "inputs": {},
+              "result_paise": 6300000,
+              "rule_refs": [
+                "plan_a.sob.6.1"
+              ],
+              "evidence_ids": [
+                "ev-0006"
+              ]
+            }
+          ]
+        },
+        "member_responsibility_paise": 0,
+        "member_breakdown": {
+          "coinsurance": 0,
+          "deductible": 0,
+          "not_covered": 0
+        },
+        "invariants": {
+          "sum_equals_billed": true,
+          "secondary_le_normal_liability": true,
+          "secondary_le_balance": true,
+          "non_negative": true,
+          "member_le_billed": true
+        }
+      }
+    ],
+    "household_oop_paise": 420000,
+    "scenarios": [
+      {
+        "label": "S1: clm-priya-pt Plan A → Plan B",
+        "mode": "standard_cob",
+        "claim_orders": {
+          "clm-priya-pt": [
+            "plan_a",
+            "plan_b"
+          ],
+          "clm-aarav-acl": [
+            "plan_b",
+            "plan_a"
+          ]
+        },
+        "household_oop_paise": 420000,
+        "floater_remaining_paise": {
+          "plan_a": 42020000
+        },
+        "recommended": false,
+        "rationale": "Policyholder plan pays first for each person."
+      },
+      {
+        "label": "S2: clm-priya-pt Plan B → Plan A",
+        "mode": "irdai_choice",
+        "claim_orders": {
+          "clm-priya-pt": [
+            "plan_b",
+            "plan_a"
+          ],
+          "clm-aarav-acl": [
+            "plan_b",
+            "plan_a"
+          ]
+        },
+        "household_oop_paise": 0,
+        "floater_remaining_paise": {
+          "plan_a": 41600000
+        },
+        "recommended": true,
+        "rationale": "Lowest household out-of-pocket (₹0); keeps ₹4,16,000 of the Plan A family floater."
+      },
+      {
+        "label": "S3: clm-aarav-acl Plan A → Plan B",
+        "mode": "irdai_choice",
+        "claim_orders": {
+          "clm-priya-pt": [
+            "plan_a",
+            "plan_b"
+          ],
+          "clm-aarav-acl": [
+            "plan_a",
+            "plan_b"
+          ]
+        },
+        "household_oop_paise": 420000,
+        "floater_remaining_paise": {
+          "plan_a": 9320000
+        },
+        "recommended": false,
+        "rationale": "Drains the family floater on the surgery."
+      },
+      {
+        "label": "S4: clm-priya-pt Plan B → Plan A, clm-aarav-acl Plan A → Plan B",
+        "mode": "irdai_choice",
+        "claim_orders": {
+          "clm-priya-pt": [
+            "plan_b",
+            "plan_a"
+          ],
+          "clm-aarav-acl": [
+            "plan_a",
+            "plan_b"
+          ]
+        },
+        "household_oop_paise": 0,
+        "floater_remaining_paise": {
+          "plan_a": 8900000
+        },
+        "recommended": false,
+        "rationale": "Ties S2 on out-of-pocket but leaves far less floater."
+      }
+    ],
+    "accumulators_after": [
+      {
+        "person_id": "priya",
+        "plan_id": "plan_a",
+        "plan_year": "2026",
+        "deductible_met_paise": 1000000,
+        "deductible_met_in_q4_paise": 600000,
+        "oop_met_paise": 1420000,
+        "sum_insured_used_paise": 7980000,
+        "physio_visits_used": 11,
+        "physio_paid_paise": 1680000
+      },
+      {
+        "person_id": "aarav",
+        "plan_id": "plan_a",
+        "plan_year": "2026",
+        "deductible_met_paise": 1000000,
+        "deductible_met_in_q4_paise": 1000000,
+        "oop_met_paise": 0,
+        "sum_insured_used_paise": 7980000,
+        "physio_visits_used": 0,
+        "physio_paid_paise": 0
+      },
+      {
+        "person_id": "aarav",
+        "plan_id": "plan_b",
+        "plan_year": "FY2026-27",
+        "deductible_met_paise": 2000000,
+        "deductible_met_in_q4_paise": 0,
+        "oop_met_paise": 6300000,
+        "sum_insured_used_paise": 38700000,
+        "physio_visits_used": 0,
+        "physio_paid_paise": 0
+      },
+      {
+        "person_id": "priya",
+        "plan_id": "plan_b",
+        "plan_year": "FY2026-27",
+        "deductible_met_paise": 2000000,
+        "deductible_met_in_q4_paise": 0,
+        "oop_met_paise": 0,
+        "sum_insured_used_paise": 0,
+        "physio_visits_used": 11,
+        "physio_paid_paise": 900000
+      }
+    ],
+    "carryover": [
+      {
+        "person_id": "priya",
+        "plan_id": "plan_a",
+        "amount_paise": 600000,
+        "next_plan_year": "2027",
+        "rule_refs": [
+          "plan_a.sob.3.4"
+        ]
+      },
+      {
+        "person_id": "aarav",
+        "plan_id": "plan_a",
+        "amount_paise": 1000000,
+        "next_plan_year": "2027",
+        "rule_refs": [
+          "plan_a.sob.3.4"
+        ]
+      }
+    ],
+    "non_claimable_costs": [
+      {
+        "description": "Hinged knee brace (excluded from package)",
+        "amount_paise": 850000,
+        "claim_id": "clm-aarav-acl",
+        "evidence_ids": [
+          "ev-0043"
+        ]
+      }
+    ]
+  },
+  "cost_flows": [
+    {
+      "claim_id": "clm-priya-pt",
+      "nodes": [
+        {
+          "id": "bill:clm-priya-pt",
+          "label": "Priya · physiotherapy",
+          "kind": "bill"
+        },
+        {
+          "id": "plan_a",
+          "label": "Insurer1 · Plan A",
+          "kind": "insurer"
+        },
+        {
+          "id": "plan_b",
+          "label": "Insurer2 · Plan B",
+          "kind": "insurer"
+        },
+        {
+          "id": "member:deductible",
+          "label": "Deductible",
+          "kind": "category"
+        },
+        {
+          "id": "member:coinsurance",
+          "label": "Coinsurance",
+          "kind": "category"
+        },
+        {
+          "id": "member:not_covered",
+          "label": "Not covered",
+          "kind": "not_covered"
+        },
+        {
+          "id": "member",
+          "label": "Priya pays",
+          "kind": "member"
+        }
+      ],
+      "links": [
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "plan_a",
+          "value_paise": 1680000,
+          "label": "Insurer1 pays (primary)"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "plan_b",
+          "value_paise": 900000,
+          "label": "Insurer2 pays (secondary)"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "member:deductible",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "member:coinsurance",
+          "value_paise": 420000,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "member:not_covered",
+          "value_paise": 0,
+          "label": "Not covered"
+        },
+        {
+          "source": "member:deductible",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "member:coinsurance",
+          "target": "member",
+          "value_paise": 420000,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "member:not_covered",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Not covered"
+        }
+      ]
+    },
+    {
+      "claim_id": "clm-aarav-acl",
+      "nodes": [
+        {
+          "id": "bill:clm-aarav-acl",
+          "label": "Aarav · ACL surgery",
+          "kind": "bill"
+        },
+        {
+          "id": "plan_a",
+          "label": "Insurer1 · Plan A",
+          "kind": "insurer"
+        },
+        {
+          "id": "plan_b",
+          "label": "Insurer2 · Plan B",
+          "kind": "insurer"
+        },
+        {
+          "id": "member:deductible",
+          "label": "Deductible",
+          "kind": "category"
+        },
+        {
+          "id": "member:coinsurance",
+          "label": "Coinsurance",
+          "kind": "category"
+        },
+        {
+          "id": "member:not_covered",
+          "label": "Not covered",
+          "kind": "not_covered"
+        },
+        {
+          "id": "member",
+          "label": "Aarav pays",
+          "kind": "member"
+        }
+      ],
+      "links": [
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "plan_b",
+          "value_paise": 38700000,
+          "label": "Insurer2 pays (primary)"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "plan_a",
+          "value_paise": 6300000,
+          "label": "Insurer1 pays (secondary)"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "member:deductible",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "member:coinsurance",
+          "value_paise": 0,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "member:not_covered",
+          "value_paise": 0,
+          "label": "Not covered"
+        },
+        {
+          "source": "member:deductible",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "member:coinsurance",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "member:not_covered",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Not covered"
+        }
+      ]
+    },
+    {
+      "claim_id": "household",
+      "nodes": [
+        {
+          "id": "bill:clm-priya-pt",
+          "label": "Priya · physiotherapy",
+          "kind": "bill"
+        },
+        {
+          "id": "bill:clm-aarav-acl",
+          "label": "Aarav · ACL surgery",
+          "kind": "bill"
+        },
+        {
+          "id": "plan_a",
+          "label": "Insurer1 · Plan A",
+          "kind": "insurer"
+        },
+        {
+          "id": "plan_b",
+          "label": "Insurer2 · Plan B",
+          "kind": "insurer"
+        },
+        {
+          "id": "member:deductible",
+          "label": "Deductible",
+          "kind": "category"
+        },
+        {
+          "id": "member:coinsurance",
+          "label": "Coinsurance",
+          "kind": "category"
+        },
+        {
+          "id": "member:not_covered",
+          "label": "Not covered",
+          "kind": "not_covered"
+        },
+        {
+          "id": "member",
+          "label": "Household pays",
+          "kind": "member"
+        }
+      ],
+      "links": [
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "plan_a",
+          "value_paise": 1680000,
+          "label": "Insurer1 pays (primary)"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "plan_b",
+          "value_paise": 900000,
+          "label": "Insurer2 pays (secondary)"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "member:deductible",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "member:coinsurance",
+          "value_paise": 420000,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "member:not_covered",
+          "value_paise": 0,
+          "label": "Not covered"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "plan_b",
+          "value_paise": 38700000,
+          "label": "Insurer2 pays (primary)"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "plan_a",
+          "value_paise": 6300000,
+          "label": "Insurer1 pays (secondary)"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "member:deductible",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "member:coinsurance",
+          "value_paise": 0,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "member:not_covered",
+          "value_paise": 0,
+          "label": "Not covered"
+        },
+        {
+          "source": "member:deductible",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "member:coinsurance",
+          "target": "member",
+          "value_paise": 420000,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "member:not_covered",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Not covered"
+        }
+      ]
+    }
+  ],
+  "preauth_requirements": [
+    {
+      "plan_id": "plan_b",
+      "insurer": "Insurer2",
+      "claim_id": "clm-aarav-acl",
+      "cpt": "29888",
+      "required": true,
+      "reason": "Planned inpatient arthroscopic surgery",
+      "rule_refs": [
+        "plan_b.sob.8.2"
+      ],
+      "evidence_ids": [
+        "ev-0020"
+      ]
+    },
+    {
+      "plan_id": "plan_b",
+      "insurer": "Insurer2",
+      "claim_id": "clm-aarav-acl",
+      "cpt": "29881",
+      "required": true,
+      "reason": "Planned inpatient arthroscopic surgery",
+      "rule_refs": [
+        "plan_b.sob.8.2"
+      ],
+      "evidence_ids": [
+        "ev-0020"
+      ]
+    },
+    {
+      "plan_id": "plan_a",
+      "insurer": "Insurer1",
+      "claim_id": "clm-aarav-acl",
+      "cpt": "29888",
+      "required": true,
+      "reason": "Planned inpatient arthroscopic surgery",
+      "rule_refs": [
+        "plan_a.sob.9.1"
+      ],
+      "evidence_ids": [
+        "ev-0010"
+      ]
+    },
+    {
+      "plan_id": "plan_a",
+      "insurer": "Insurer1",
+      "claim_id": "clm-aarav-acl",
+      "cpt": "29881",
+      "required": true,
+      "reason": "Planned inpatient arthroscopic surgery",
+      "rule_refs": [
+        "plan_a.sob.9.1"
+      ],
+      "evidence_ids": [
+        "ev-0010"
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "letter_id": "pa-clm-aarav-acl-plan_b",
+      "plan_id": "plan_b",
+      "insurer": "Insurer2",
+      "role": "primary",
+      "patient_id": "aarav",
+      "claim_id": "clm-aarav-acl",
+      "subject": "Pre-authorisation request: ACL reconstruction and medial meniscectomy (right knee)",
+      "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style>\nbody{font-family:Georgia,'Noto Serif',serif;color:#14213D;margin:40px 48px;line-height:1.55;font-size:14px;background:#fff}\nh1{font-size:17px;margin:0 0 4px} .muted{color:#5b6377;font-size:12px} table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}\ntd,th{border-bottom:1px solid #e3e5ea;padding:6px 4px;text-align:left} th{font-weight:600} .r{text-align:right;font-variant-numeric:tabular-nums}\n</style></head><body>\n<p class=\"muted\">4 December 2026 · Mumbai</p>\n<p>To: Pre-authorisation Desk, Insurer2<br>Re: Plan B (Corporate Health) · Member ID INS2-CHP-771093-01 · Aarav Sen</p>\n<h1>Request for pre-authorisation — planned arthroscopic knee surgery (primary plan)</h1>\n<p>We request pre-authorisation for Aarav Sen (DOB 14 Mar 1990) for planned surgery at Suncrest Orthopaedic &amp; Sports Injury Hospital, Powai,\nunder Dr. Vikram Deshpande, MS (Ortho). Admission 14 Dec 2026; tentative date of surgery 15 Dec 2026.</p>\n<table><tr><th>CPT</th><th>Procedure</th><th>Side</th><th class=\"r\">Estimate (₹)</th></tr>\n<tr><td>29888</td><td>Arthroscopically aided ACL reconstruction</td><td>Right</td><td class=\"r\">3,50,000</td></tr>\n<tr><td>29881</td><td>Knee arthroscopy with medial meniscectomy</td><td>Right</td><td class=\"r\">1,00,000</td></tr>\n<tr><td></td><td><b>Total</b></td><td></td><td class=\"r\"><b>4,50,000</b></td></tr></table>\n<p><b>Diagnosis.</b> S83.511A complete ACL tear, right knee; S83.231A complex medial meniscus tear, right knee (MRI 21 Nov 2026, Arcadia Imaging).</p>\n<p><b>Medical necessity.</b> Positive Lachman (grade 2) and anterior drawer with recurrent giving way in an active 36-year-old. The inner-zone meniscal tear is not repairable,\nsupporting partial meniscectomy. Both procedures are in the same knee under one anaesthetic.</p>\n<p><b>Coordination of benefits.</b> Aarav is the policyholder on Plan B, which is primary. Expected Plan B payment ₹3,87,000. This request is made under clause plan_b.sob.8.2.</p>\n<p>Enclosures: MRI report (2 pages), referral note (10 Nov 2026), surgeon's estimate SOSH/EST/26/03317.</p>\n<p>Yours faithfully,<br>Aarav Sen</p></body></html>",
+      "pdf_path": "letters/pa-clm-aarav-acl-plan_b.pdf",
+      "evidence_ids": [
+        "ev-0040",
+        "ev-0041",
+        "ev-0034",
+        "ev-0035",
+        "ev-0037",
+        "ev-0020"
+      ],
+      "verification": {
+        "passed": true,
+        "claims_checked": 14,
+        "unsupported": [],
+        "attempts": 2
+      },
+      "status": "submitted",
+      "submission": {
+        "reference_id": "INS2-PA-2026-118427",
+        "idempotency_key": "clm-aarav-acl:plan_b:v1",
+        "status": "received",
+        "submitted_at": "2026-12-04T10:31:13Z"
+      }
+    },
+    {
+      "letter_id": "pa-clm-aarav-acl-plan_a",
+      "plan_id": "plan_a",
+      "insurer": "Insurer1",
+      "role": "secondary",
+      "patient_id": "aarav",
+      "claim_id": "clm-aarav-acl",
+      "subject": "Pre-authorisation request (secondary cover): ACL reconstruction and medial meniscectomy (right knee)",
+      "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style>\nbody{font-family:Georgia,'Noto Serif',serif;color:#14213D;margin:40px 48px;line-height:1.55;font-size:14px;background:#fff}\nh1{font-size:17px;margin:0 0 4px} .muted{color:#5b6377;font-size:12px} table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}\ntd,th{border-bottom:1px solid #e3e5ea;padding:6px 4px;text-align:left} th{font-weight:600} .r{text-align:right;font-variant-numeric:tabular-nums}\n</style></head><body>\n<p class=\"muted\">4 December 2026 · Mumbai</p>\n<p>To: Pre-authorisation Desk, Insurer1<br>Re: Plan A (Group Health) · Member ID INS1-GMC-448812-02 · Aarav Sen</p>\n<h1>Request for pre-authorisation — planned arthroscopic knee surgery (secondary plan)</h1>\n<p>We request pre-authorisation for Aarav Sen (DOB 14 Mar 1990) for planned surgery at Suncrest Orthopaedic &amp; Sports Injury Hospital, Powai,\nunder Dr. Vikram Deshpande, MS (Ortho). Admission 14 Dec 2026; tentative date of surgery 15 Dec 2026.</p>\n<table><tr><th>CPT</th><th>Procedure</th><th>Side</th><th class=\"r\">Estimate (₹)</th></tr>\n<tr><td>29888</td><td>Arthroscopically aided ACL reconstruction</td><td>Right</td><td class=\"r\">3,50,000</td></tr>\n<tr><td>29881</td><td>Knee arthroscopy with medial meniscectomy</td><td>Right</td><td class=\"r\">1,00,000</td></tr>\n<tr><td></td><td><b>Total</b></td><td></td><td class=\"r\"><b>4,50,000</b></td></tr></table>\n<p><b>Diagnosis.</b> S83.511A complete ACL tear, right knee; S83.231A complex medial meniscus tear, right knee (MRI 21 Nov 2026, Arcadia Imaging).</p>\n<p><b>Medical necessity.</b> Positive Lachman (grade 2) and anterior drawer with recurrent giving way in an active 36-year-old. The inner-zone meniscal tear is not repairable,\nsupporting partial meniscectomy. Both procedures are in the same knee under one anaesthetic.</p>\n<p><b>Coordination of benefits.</b> Plan B (Insurer2) is primary; Plan A covers Aarav as a dependent spouse and is secondary. Expected Plan A payment after Plan B: ₹63,000. This request is made under clause plan_a.sob.9.1.</p>\n<p>Enclosures: MRI report (2 pages), referral note (10 Nov 2026), surgeon's estimate SOSH/EST/26/03317.</p>\n<p>Yours faithfully,<br>Aarav Sen</p></body></html>",
+      "pdf_path": "letters/pa-clm-aarav-acl-plan_a.pdf",
+      "evidence_ids": [
+        "ev-0040",
+        "ev-0041",
+        "ev-0034",
+        "ev-0035",
+        "ev-0010",
+        "ev-0048"
+      ],
+      "verification": {
+        "passed": true,
+        "claims_checked": 12,
+        "unsupported": [],
+        "attempts": 1
+      },
+      "status": "submitted",
+      "submission": {
+        "reference_id": "INS1-PRE-77310",
+        "idempotency_key": "clm-aarav-acl:plan_a:v1",
+        "status": "received",
+        "submitted_at": "2026-12-04T10:31:16Z"
+      }
+    }
+  ],
+  "briefings": [
+    {
+      "language": "en-IN",
+      "script": "Here is your coordination of benefits summary. For Aarav's ACL surgery, estimated at ₹4,50,000, Insurer2 Plan B pays first: ₹3,87,000. Insurer1 Plan A then pays the remaining ₹63,000, so Aarav pays nothing for the surgery itself. The knee brace, about ₹8,500, is not covered. For Priya's physiotherapy bill of ₹30,000, Plan A pays ₹16,800 and Plan B pays ₹9,000, leaving ₹4,200 for you. Tip: under IRDAI rules you can ask Plan B to settle Priya's claim first. That brings your household total to ₹0. Both pre-authorisation letters have been submitted. Please confirm whether the physiotherapy bill has been paid.",
+      "audio_path": null,
+      "duration_s": null,
+      "verification": {
+        "passed": true,
+        "claims_checked": 11,
+        "unsupported": [],
+        "attempts": 1
+      },
+      "status": "text_only"
+    },
+    {
+      "language": "hi-IN",
+      "script": "यह आपका कोऑर्डिनेशन ऑफ़ बेनिफ़िट्स सारांश है। आरव की ACL सर्जरी का अनुमान ₹4,50,000 है। पहले Insurer2 का Plan B ₹3,87,000 देगा, फिर Insurer1 का Plan A बाकी ₹63,000 देगा, इसलिए सर्जरी के लिए आरव को कुछ नहीं देना होगा। घुटने का ब्रेस, लगभग ₹8,500, कवर नहीं है। प्रिया के ₹30,000 के फ़िज़ियोथेरेपी बिल में Plan A ₹16,800 और Plan B ₹9,000 देगा, आपको ₹4,200 देने होंगे। सुझाव: IRDAI नियमों के तहत आप प्रिया का क्लेम पहले Plan B से करवा सकते हैं, तब आपका कुल खर्च ₹0 होगा।",
+      "audio_path": null,
+      "duration_s": null,
+      "verification": {
+        "passed": true,
+        "claims_checked": 9,
+        "unsupported": [],
+        "attempts": 1
+      },
+      "status": "text_only"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISS-001",
+      "severity": "warning",
+      "code": "BILL_UNPAID",
+      "message": "Priya's physiotherapy invoice is marked PAYMENT PENDING. Reimbursement claims normally need a paid receipt.",
+      "evidence_ids": [
+        "ev-0027"
+      ],
+      "resolution": null,
+      "needs_user": true,
+      "question": "Has the ₹30,000 physiotherapy bill been paid? If not, should we ask Kinetiq for direct settlement?"
+    },
+    {
+      "id": "ISS-002",
+      "severity": "info",
+      "code": "TOTAL_CORRECTED",
+      "message": "Printed total ₹32,700 is struck through; the initialled handwritten total ₹30,000 is used (11 → 10 sessions).",
+      "evidence_ids": [
+        "ev-0024",
+        "ev-0025",
+        "ev-0026"
+      ],
+      "resolution": "Used corrected total ₹30,000 after vision and OCR agreed on the correction.",
+      "needs_user": false,
+      "question": null
+    },
+    {
+      "id": "ISS-003",
+      "severity": "info",
+      "code": "BUNDLED_CODE",
+      "message": "Hot pack (97010) is bundled under Plan A and not separately payable; Plan B pays it.",
+      "evidence_ids": [
+        "ev-0009",
+        "ev-0032"
+      ],
+      "resolution": "Line kept on the claim; Plan A eligible amount reduced by ₹3,000.",
+      "needs_user": false,
+      "question": null
+    },
+    {
+      "id": "ISS-004",
+      "severity": "warning",
+      "code": "NOT_CLAIMABLE",
+      "message": "Hinged knee brace (about ₹8,500) is excluded from the hospital package and is not claimable.",
+      "evidence_ids": [
+        "ev-0043"
+      ],
+      "resolution": "Reported as an expected extra cost outside COB.",
+      "needs_user": false,
+      "question": null
+    },
+    {
+      "id": "ISS-005",
+      "severity": "warning",
+      "code": "DOS_TENTATIVE",
+      "message": "Surgery date 15 Dec 2026 is tentative and depends on pre-auth approval.",
+      "evidence_ids": [
+        "ev-0044"
+      ],
+      "resolution": null,
+      "needs_user": true,
+      "question": "Is 15 December 2026 still the planned surgery date?"
+    },
+    {
+      "id": "ISS-006",
+      "severity": "info",
+      "code": "OCR_VISION_MISMATCH",
+      "message": "OCR read the member ID as 'INS1-GMC-448B12'; vision read 'INS1-GMC-448812'. Household record confirms vision.",
+      "evidence_ids": [
+        "ev-0028"
+      ],
+      "resolution": "Resolved against household coverage record.",
+      "needs_user": false,
+      "question": null
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "A-COB-ORDER",
+      "category": "definition",
+      "text": "The plan covering a person as the employee/policyholder is primary; the plan covering them as a dependent spouse is secondary (plan_*.sob.10.1)."
+    },
+    {
+      "id": "A-COB-STANDARD",
+      "category": "definition",
+      "text": "When a plan is secondary it pays min(normal liability, remaining allowable balance). Normal liability is what the plan would pay if it were primary."
+    },
+    {
+      "id": "A-DED-CREDIT",
+      "category": "definition",
+      "text": "Plan A credits deductible the member paid under the primary for the same expense, up to its remaining deductible (plan_a.sob.6.2). Plan B gives no credit (plan_b.sob.6.3)."
+    },
+    {
+      "id": "A-DED-ROLLOVER",
+      "category": "definition",
+      "text": "Deductible satisfied in Oct–Dec on Plan A also counts toward the 2027 deductible, capped at that deductible (plan_a.sob.3.4)."
+    },
+    {
+      "id": "A-OOP",
+      "category": "definition",
+      "text": "The member's deductible plus coinsurance under a plan is capped at oop_max − oop_met. Non-covered amounts do not count toward it."
+    },
+    {
+      "id": "A-LIMITS",
+      "category": "definition",
+      "text": "Physiotherapy limits cap the plan payment. Visit limits count sessions (evaluation + therapy). The family floater is shared across members."
+    },
+    {
+      "id": "A-SECONDARY-ACC",
+      "category": "process",
+      "text": "Secondary processing adds its applied deductible to the secondary plan's deductible accumulator but not to its out-of-pocket accumulator."
+    },
+    {
+      "id": "A-PREAUTH",
+      "category": "process",
+      "text": "Pre-authorisation for 29888 and 29881 is obtained before the date of service on both plans."
+    },
+    {
+      "id": "A-CPT-97161",
+      "category": "coding",
+      "text": "Evaluation complexity is not stated on the invoice; low complexity (97161) is used as the defensible default."
+    },
+    {
+      "id": "A-CPT-97110-UNITS",
+      "category": "coding",
+      "text": "45-minute supervised exercise sessions are billed as 3 timed units each under the 8-minute rule (30 units for 10 sessions)."
+    },
+    {
+      "id": "A-MOCK-PLANS",
+      "category": "mock_data",
+      "text": "Plan schedules, accumulators and insurer APIs are synthetic and served by local mock services."
+    },
+    {
+      "id": "A-IRDAI-CHOICE",
+      "category": "regulatory",
+      "text": "Under IRDAI guidance the policyholder may choose which policy to claim from first; the standard COB order is used unless the user opts in."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-0001",
+      "kind": "rule",
+      "source": "plan_a.sob.2.1",
+      "page": null,
+      "quote": "Family floater sum insured of INR 5,00,000 per policy year shared by all insured members.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0002",
+      "kind": "rule",
+      "source": "plan_a.sob.3.1",
+      "page": null,
+      "quote": "An individual deductible of INR 10,000 applies per insured member per calendar year.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0003",
+      "kind": "rule",
+      "source": "plan_a.sob.3.4",
+      "page": null,
+      "quote": "Deductible amounts satisfied in October, November or December are credited toward the next calendar year's deductible.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0004",
+      "kind": "rule",
+      "source": "plan_a.sob.4.1",
+      "page": null,
+      "quote": "After the deductible, the plan pays 80% of eligible expenses; the member pays 20% coinsurance.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0005",
+      "kind": "rule",
+      "source": "plan_a.sob.4.3",
+      "page": null,
+      "quote": "Member out-of-pocket maximum of INR 60,000 per member per calendar year.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0006",
+      "kind": "rule",
+      "source": "plan_a.sob.6.1",
+      "page": null,
+      "quote": "When this plan is secondary, it pays the lesser of its normal benefit or the remaining allowable expense after the primary plan's payment.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0007",
+      "kind": "rule",
+      "source": "plan_a.sob.6.2",
+      "page": null,
+      "quote": "Deductible amounts the member paid under the primary plan for the same expense are credited toward this plan's deductible.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0008",
+      "kind": "rule",
+      "source": "plan_a.sob.7.2",
+      "page": null,
+      "quote": "Outpatient physiotherapy is covered on referral up to INR 25,000 of benefit and 20 visits per calendar year.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0009",
+      "kind": "rule",
+      "source": "plan_a.sob.7.3",
+      "page": null,
+      "quote": "Hot or cold pack application (CPT 97010) is bundled into other therapy services and is not separately payable.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0010",
+      "kind": "rule",
+      "source": "plan_a.sob.9.1",
+      "page": null,
+      "quote": "Planned inpatient surgery requires pre-authorisation at least 7 days before admission.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0011",
+      "kind": "rule",
+      "source": "plan_a.sob.9.4",
+      "page": null,
+      "quote": "Outpatient physiotherapy within the visit limit does not require pre-authorisation.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0012",
+      "kind": "rule",
+      "source": "plan_a.sob.10.1",
+      "page": null,
+      "quote": "COB order: the plan covering the person as the employee/policyholder is primary; the plan covering the person as a dependent spouse is secondary.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0013",
+      "kind": "rule",
+      "source": "plan_b.sob.2.1",
+      "page": null,
+      "quote": "Individual sum insured of INR 4,00,000 per insured member per policy year (April–March).",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0014",
+      "kind": "rule",
+      "source": "plan_b.sob.3.1",
+      "page": null,
+      "quote": "An individual deductible of INR 20,000 applies per insured member per policy year.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0015",
+      "kind": "rule",
+      "source": "plan_b.sob.4.2",
+      "page": null,
+      "quote": "After the deductible, the plan pays 90% of eligible expenses; the member pays 10% coinsurance.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0016",
+      "kind": "rule",
+      "source": "plan_b.sob.4.4",
+      "page": null,
+      "quote": "Member out-of-pocket maximum of INR 75,000 per member per policy year.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0017",
+      "kind": "rule",
+      "source": "plan_b.sob.6.1",
+      "page": null,
+      "quote": "When this plan is secondary, it pays the lesser of its normal benefit or the remaining allowable expense after the primary plan's payment.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0018",
+      "kind": "rule",
+      "source": "plan_b.sob.6.3",
+      "page": null,
+      "quote": "Deductible amounts paid under another plan are not credited toward this plan's deductible.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0019",
+      "kind": "rule",
+      "source": "plan_b.sob.7.1",
+      "page": null,
+      "quote": "Outpatient physiotherapy is covered on referral up to INR 15,000 of benefit and 12 visits per policy year.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0020",
+      "kind": "rule",
+      "source": "plan_b.sob.8.2",
+      "page": null,
+      "quote": "All planned surgical admissions require pre-authorisation before admission; emergency admissions within 24 hours.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0021",
+      "kind": "rule",
+      "source": "plan_b.sob.8.5",
+      "page": null,
+      "quote": "Outpatient physiotherapy within the visit limit does not require pre-authorisation.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0022",
+      "kind": "rule",
+      "source": "plan_b.sob.10.1",
+      "page": null,
+      "quote": "COB order: the plan covering the person as the employee/policyholder is primary; the plan covering the person as a dependent spouse is secondary.",
+      "bbox": null,
+      "method": "plan-schedule-api",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0023",
+      "kind": "regulation",
+      "source": "irdai.hlt.2024.multiple_policies",
+      "page": null,
+      "quote": "Where an insured has multiple policies, the policyholder has the right to choose the policy under which the claim is settled.",
+      "bbox": null,
+      "method": "knowledge-base",
+      "confidence": null,
+      "url": "https://irdai.gov.in",
+      "detail": {}
+    },
+    {
+      "id": "ev-0024",
+      "kind": "document",
+      "source": "priya_pt_invoice.png",
+      "page": 1,
+      "quote": "Balance due corrected and circled: Rs 30,000/-",
+      "bbox": [
+        0.58,
+        0.71,
+        0.92,
+        0.76
+      ],
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.93,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0025",
+      "kind": "document",
+      "source": "priya_pt_invoice.png",
+      "page": 1,
+      "quote": "TOTAL 32,700.00 (struck through)",
+      "bbox": [
+        0.58,
+        0.66,
+        0.92,
+        0.7
+      ],
+      "method": "ocr:rapidocr",
+      "confidence": 0.88,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0026",
+      "kind": "document",
+      "source": "priya_pt_invoice.png",
+      "page": 1,
+      "quote": "Sessions 11 -> 10 (items 2 and 3)",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.9,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0027",
+      "kind": "document",
+      "source": "priya_pt_invoice.png",
+      "page": 1,
+      "quote": "PAYMENT PENDING",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.97,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0028",
+      "kind": "document",
+      "source": "priya_pt_invoice.png",
+      "page": 1,
+      "quote": "Policy / Member ID: INS1-GMC-448812 / 01 (self)",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.86,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0029",
+      "kind": "document",
+      "source": "priya_pt_invoice.png",
+      "page": 1,
+      "quote": "Dx for claim: chronic low back pain (mech.) ~6 mths",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.84,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0030",
+      "kind": "document",
+      "source": "priya_pt_invoice.png",
+      "page": 1,
+      "quote": "Physiotherapy Evaluation — initial assessment  1 x 3,000.00",
+      "bbox": null,
+      "method": "ocr:rapidocr",
+      "confidence": 0.95,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0031",
+      "kind": "document",
+      "source": "priya_pt_invoice.png",
+      "page": 1,
+      "quote": "Therapeutic Exercise — supervised, 45 min  10 x 2,400 = 24,000/-",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.91,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0032",
+      "kind": "document",
+      "source": "priya_pt_invoice.png",
+      "page": 1,
+      "quote": "Moist Heat Pack — lumbar, 15 min  10 x 300 = 3,000/-",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.9,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0033",
+      "kind": "document",
+      "source": "priya_pt_invoice.png",
+      "page": 1,
+      "quote": "Kinetiq Physiotherapy & Spine Rehab Centre, Andheri (West)",
+      "bbox": null,
+      "method": "ocr:rapidocr",
+      "confidence": 0.98,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0034",
+      "kind": "document",
+      "source": "aarav_mri_report.pdf",
+      "page": 1,
+      "quote": "Complete (full-thickness) tear of the anterior cruciate ligament with empty-notch sign.",
+      "bbox": null,
+      "method": "pdf-text",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0035",
+      "kind": "document",
+      "source": "aarav_mri_report.pdf",
+      "page": 1,
+      "quote": "Complex tear of the posterior horn and body of the medial meniscus, inner (white-white) zone.",
+      "bbox": null,
+      "method": "pdf-text",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0036",
+      "kind": "document",
+      "source": "aarav_mri_report.pdf",
+      "page": 1,
+      "quote": "No fracture. PCL is intact (buckled).",
+      "bbox": null,
+      "method": "pdf-text",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0037",
+      "kind": "document",
+      "source": "aarav_mri_report.pdf",
+      "page": 3,
+      "quote": "Lachman +ve (gr 2, soft end-pt). Ant. drawer +ve. McMurray (M) +ve.",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.82,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0038",
+      "kind": "document",
+      "source": "aarav_mri_report.pdf",
+      "page": 3,
+      "quote": "Dr. Vikram Deshpande, MS (Ortho) — 10/11/26: ? ACL tear (R) +/- MM tear",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.79,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0039",
+      "kind": "document",
+      "source": "aarav_mri_report.pdf",
+      "page": 1,
+      "quote": "MRI RIGHT KNEE (PLAIN), 3.0T",
+      "bbox": null,
+      "method": "pdf-text",
+      "confidence": 1.0,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0040",
+      "kind": "document",
+      "source": "surgeon_estimate.jpg",
+      "page": 1,
+      "quote": "29888  Arthroscopically aided ACL reconstruction (R)  3,50,000.00",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.94,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0041",
+      "kind": "document",
+      "source": "surgeon_estimate.jpg",
+      "page": 1,
+      "quote": "29881  Arthroscopy, knee, with meniscectomy (medial)  1,00,000.00",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.94,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0042",
+      "kind": "document",
+      "source": "surgeon_estimate.jpg",
+      "page": 1,
+      "quote": "TOTAL ESTIMATE  4,50,000.00",
+      "bbox": null,
+      "method": "ocr:rapidocr",
+      "confidence": 0.9,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0043",
+      "kind": "document",
+      "source": "surgeon_estimate.jpg",
+      "page": 1,
+      "quote": "<- brace approx Rs 8,500 extra",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.77,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0044",
+      "kind": "document",
+      "source": "surgeon_estimate.jpg",
+      "page": 1,
+      "quote": "DOS 15/12 tentative — after pre-auth approval. VD",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.81,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0045",
+      "kind": "document",
+      "source": "surgeon_estimate.jpg",
+      "page": 1,
+      "quote": "Pt has dual cover — TPA desk to confirm primary before filing.",
+      "bbox": null,
+      "method": "vision:claude-opus-5-5",
+      "confidence": 0.8,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0046",
+      "kind": "user",
+      "source": "user_query.txt",
+      "page": null,
+      "quote": "Can you help us figure out which plan pays first for my surgery and her bills?",
+      "bbox": null,
+      "method": "text",
+      "confidence": null,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0047",
+      "kind": "calculation",
+      "source": "cob_engine:clm-priya-pt",
+      "page": null,
+      "quote": "16,800 + 9,000 + 4,200 = 30,000",
+      "bbox": null,
+      "method": "cob-engine",
+      "confidence": null,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0048",
+      "kind": "calculation",
+      "source": "cob_engine:clm-aarav-acl",
+      "page": null,
+      "quote": "3,87,000 + 63,000 + 0 = 4,50,000",
+      "bbox": null,
+      "method": "cob-engine",
+      "confidence": null,
+      "url": null,
+      "detail": {}
+    },
+    {
+      "id": "ev-0049",
+      "kind": "api",
+      "source": "GET http://127.0.0.1:8101/plans/plan_a/schedule",
+      "page": null,
+      "quote": null,
+      "bbox": null,
+      "method": "insurer-api",
+      "confidence": null,
+      "url": null,
+      "detail": {
+        "status": 200,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "ev-0050",
+      "kind": "api",
+      "source": "GET http://127.0.0.1:8102/plans/plan_b/schedule",
+      "page": null,
+      "quote": null,
+      "bbox": null,
+      "method": "insurer-api",
+      "confidence": null,
+      "url": null,
+      "detail": {
+        "status": 200,
+        "attempts": 3
+      }
+    },
+    {
+      "id": "ev-0051",
+      "kind": "api",
+      "source": "POST http://127.0.0.1:8102/preauth",
+      "page": null,
+      "quote": null,
+      "bbox": null,
+      "method": "insurer-api",
+      "confidence": null,
+      "url": null,
+      "detail": {
+        "status": 201,
+        "attempts": 2
+      }
+    },
+    {
+      "id": "ev-0052",
+      "kind": "api",
+      "source": "POST http://127.0.0.1:8101/preauth",
+      "page": null,
+      "quote": null,
+      "bbox": null,
+      "method": "insurer-api",
+      "confidence": null,
+      "url": null,
+      "detail": {
+        "status": 201,
+        "attempts": 1
+      }
+    }
+  ],
+  "trace": [
+    {
+      "seq": 1,
+      "ts": "2026-12-04T10:30:02.300000Z",
+      "node": "supervisor",
+      "kind": "node_start",
+      "message": "Run started in standard_cob mode with 4 inputs",
+      "data": {}
+    },
+    {
+      "seq": 2,
+      "ts": "2026-12-04T10:30:02.600000Z",
+      "node": "intake",
+      "kind": "node_start",
+      "message": "Classifying inputs",
+      "data": {}
+    },
+    {
+      "seq": 3,
+      "ts": "2026-12-04T10:30:03Z",
+      "node": "intake",
+      "kind": "tool_call",
+      "message": "Classified 4 files: pt_invoice, radiology_report, surgical_estimate, user_query",
+      "data": {
+        "files": 4
+      }
+    },
+    {
+      "seq": 4,
+      "ts": "2026-12-04T10:30:03.300000Z",
+      "node": "intake",
+      "kind": "node_end",
+      "message": "Intake complete",
+      "data": {}
+    },
+    {
+      "seq": 5,
+      "ts": "2026-12-04T10:30:03.600000Z",
+      "node": "extract.pt_invoice",
+      "kind": "node_start",
+      "message": "Extracting physiotherapy invoice (image)",
+      "data": {}
+    },
+    {
+      "seq": 6,
+      "ts": "2026-12-04T10:30:04Z",
+      "node": "extract.pt_invoice",
+      "kind": "tool_call",
+      "message": "OCR pass with rapidocr",
+      "data": {
+        "tool": "ocr:rapidocr",
+        "boxes": 142
+      }
+    },
+    {
+      "seq": 7,
+      "ts": "2026-12-04T10:30:07.100000Z",
+      "node": "extract.pt_invoice",
+      "kind": "llm_call",
+      "message": "Vision extraction of line items and handwritten corrections",
+      "data": {
+        "model": "claude-opus-5-5",
+        "tokens_in": 6120,
+        "tokens_out": 1480
+      }
+    },
+    {
+      "seq": 8,
+      "ts": "2026-12-04T10:30:07.400000Z",
+      "node": "extract.pt_invoice",
+      "kind": "validation_fail",
+      "message": "Line items sum to ₹30,000 but printed total reads ₹32,700",
+      "data": {
+        "sum_paise": 3000000,
+        "printed_paise": 3270000
+      }
+    },
+    {
+      "seq": 9,
+      "ts": "2026-12-04T10:30:09.600000Z",
+      "node": "extract.pt_invoice",
+      "kind": "reextract",
+      "message": "Re-extracting totals region with handwriting focus",
+      "data": {
+        "attempt": 2,
+        "region": "totals"
+      }
+    },
+    {
+      "seq": 10,
+      "ts": "2026-12-04T10:30:09.900000Z",
+      "node": "extract.pt_invoice",
+      "kind": "decision",
+      "message": "Accepted initialled handwritten total ₹30,000; printed total struck through",
+      "data": {
+        "evidence": [
+          "ev-0024",
+          "ev-0025"
+        ]
+      }
+    },
+    {
+      "seq": 11,
+      "ts": "2026-12-04T10:30:10.200000Z",
+      "node": "extract.pt_invoice",
+      "kind": "node_end",
+      "message": "10 fields, 3 line items, 2 issues",
+      "data": {}
+    },
+    {
+      "seq": 12,
+      "ts": "2026-12-04T10:30:10.500000Z",
+      "node": "extract.mri_report",
+      "kind": "node_start",
+      "message": "Extracting MRI report (3 pages; page 3 image-only)",
+      "data": {}
+    },
+    {
+      "seq": 13,
+      "ts": "2026-12-04T10:30:10.900000Z",
+      "node": "extract.mri_report",
+      "kind": "tool_call",
+      "message": "Text layer read for pages 1–2",
+      "data": {
+        "tool": "pdf-text",
+        "chars": 4600
+      }
+    },
+    {
+      "seq": 14,
+      "ts": "2026-12-04T10:30:14Z",
+      "node": "extract.mri_report",
+      "kind": "llm_call",
+      "message": "Vision read of handwritten referral on page 3",
+      "data": {
+        "model": "claude-opus-5-5",
+        "page": 3
+      }
+    },
+    {
+      "seq": 15,
+      "ts": "2026-12-04T10:30:14.300000Z",
+      "node": "extract.mri_report",
+      "kind": "decision",
+      "message": "Dropped 12 negated findings (e.g. 'No fracture', 'PCL intact')",
+      "data": {
+        "negated": 12
+      }
+    },
+    {
+      "seq": 16,
+      "ts": "2026-12-04T10:30:14.600000Z",
+      "node": "extract.mri_report",
+      "kind": "node_end",
+      "message": "2 diagnoses, 1 exam-sign finding",
+      "data": {}
+    },
+    {
+      "seq": 17,
+      "ts": "2026-12-04T10:30:14.900000Z",
+      "node": "extract.surgeon_estimate",
+      "kind": "node_start",
+      "message": "Extracting surgeon's estimate (phone photo)",
+      "data": {}
+    },
+    {
+      "seq": 18,
+      "ts": "2026-12-04T10:30:18Z",
+      "node": "extract.surgeon_estimate",
+      "kind": "llm_call",
+      "message": "Vision extraction with perspective correction",
+      "data": {
+        "model": "claude-opus-5-5"
+      }
+    },
+    {
+      "seq": 19,
+      "ts": "2026-12-04T10:30:18.300000Z",
+      "node": "extract.surgeon_estimate",
+      "kind": "decision",
+      "message": "Brace ₹8,500 is handwritten and excluded; not added to ₹4,50,000",
+      "data": {}
+    },
+    {
+      "seq": 20,
+      "ts": "2026-12-04T10:30:18.600000Z",
+      "node": "extract.surgeon_estimate",
+      "kind": "node_end",
+      "message": "6 fields, 2 line items",
+      "data": {}
+    },
+    {
+      "seq": 21,
+      "ts": "2026-12-04T10:30:18.900000Z",
+      "node": "coding",
+      "kind": "node_start",
+      "message": "Assigning CPT / ICD-10-CM codes",
+      "data": {}
+    },
+    {
+      "seq": 22,
+      "ts": "2026-12-04T10:30:19.200000Z",
+      "node": "coding",
+      "kind": "decision",
+      "message": "97110 × 30 units (45 min × 10 sessions, 8-minute rule)",
+      "data": {
+        "cpt": "97110",
+        "units": 30
+      }
+    },
+    {
+      "seq": 23,
+      "ts": "2026-12-04T10:30:19.500000Z",
+      "node": "coding",
+      "kind": "node_end",
+      "message": "5 service lines coded, 3 diagnoses",
+      "data": {}
+    },
+    {
+      "seq": 24,
+      "ts": "2026-12-04T10:30:19.800000Z",
+      "node": "insurers",
+      "kind": "node_start",
+      "message": "Fetching plan schedules and accumulators",
+      "data": {}
+    },
+    {
+      "seq": 25,
+      "ts": "2026-12-04T10:30:20.200000Z",
+      "node": "insurers",
+      "kind": "tool_call",
+      "message": "GET Insurer1 /plans/plan_a/schedule → 200",
+      "data": {
+        "status": 200,
+        "ms": 84
+      }
+    },
+    {
+      "seq": 26,
+      "ts": "2026-12-04T10:30:20.800000Z",
+      "node": "insurers",
+      "kind": "retry",
+      "message": "Insurer2 /plans/plan_b/schedule returned 503; retrying in 0.4s",
+      "data": {
+        "attempt": 1,
+        "status": 503,
+        "backoff_s": 0.4
+      }
+    },
+    {
+      "seq": 27,
+      "ts": "2026-12-04T10:30:21.400000Z",
+      "node": "insurers",
+      "kind": "retry",
+      "message": "Insurer2 /plans/plan_b/schedule returned 503; retrying in 0.8s",
+      "data": {
+        "attempt": 2,
+        "status": 503,
+        "backoff_s": 0.8
+      }
+    },
+    {
+      "seq": 28,
+      "ts": "2026-12-04T10:30:21.800000Z",
+      "node": "insurers",
+      "kind": "tool_call",
+      "message": "GET Insurer2 /plans/plan_b/schedule → 200",
+      "data": {
+        "status": 200,
+        "attempts": 3
+      }
+    },
+    {
+      "seq": 29,
+      "ts": "2026-12-04T10:30:22.100000Z",
+      "node": "insurers",
+      "kind": "circuit_open",
+      "message": "Insurer2 /accumulators circuit opened after 3 consecutive timeouts",
+      "data": {
+        "failures": 3,
+        "cooldown_s": 5
+      }
+    },
+    {
+      "seq": 30,
+      "ts": "2026-12-04T10:30:22.400000Z",
+      "node": "insurers",
+      "kind": "fallback",
+      "message": "Using household accumulator snapshot as of 2026-11-01",
+      "data": {
+        "source": "data/plans/household.yaml"
+      }
+    },
+    {
+      "seq": 31,
+      "ts": "2026-12-04T10:30:22.700000Z",
+      "node": "insurers",
+      "kind": "circuit_close",
+      "message": "Insurer2 circuit closed after half-open probe succeeded",
+      "data": {}
+    },
+    {
+      "seq": 32,
+      "ts": "2026-12-04T10:30:23Z",
+      "node": "insurers",
+      "kind": "node_end",
+      "message": "Both schedules loaded",
+      "data": {}
+    },
+    {
+      "seq": 33,
+      "ts": "2026-12-04T10:30:23.300000Z",
+      "node": "cob",
+      "kind": "node_start",
+      "message": "Adjudicating claims in date-of-service order",
+      "data": {}
+    },
+    {
+      "seq": 34,
+      "ts": "2026-12-04T10:30:23.600000Z",
+      "node": "cob",
+      "kind": "decision",
+      "message": "clm-priya-pt: Plan A primary (policyholder), Plan B secondary",
+      "data": {
+        "order": [
+          "plan_a",
+          "plan_b"
+        ]
+      }
+    },
+    {
+      "seq": 35,
+      "ts": "2026-12-04T10:30:23.900000Z",
+      "node": "cob",
+      "kind": "decision",
+      "message": "clm-aarav-acl: Plan B primary (policyholder), Plan A secondary",
+      "data": {
+        "order": [
+          "plan_b",
+          "plan_a"
+        ]
+      }
+    },
+    {
+      "seq": 36,
+      "ts": "2026-12-04T10:30:24.200000Z",
+      "node": "cob",
+      "kind": "decision",
+      "message": "All invariants hold: payments + member = billed for both claims",
+      "data": {}
+    },
+    {
+      "seq": 37,
+      "ts": "2026-12-04T10:30:24.500000Z",
+      "node": "cob",
+      "kind": "decision",
+      "message": "Scenario S2 recommended: household pays ₹0 and keeps ₹4,16,000 floater",
+      "data": {
+        "scenarios": 4
+      }
+    },
+    {
+      "seq": 38,
+      "ts": "2026-12-04T10:30:24.800000Z",
+      "node": "cob",
+      "kind": "node_end",
+      "message": "Household out-of-pocket ₹4,200 in standard order",
+      "data": {}
+    },
+    {
+      "seq": 39,
+      "ts": "2026-12-04T10:30:25.100000Z",
+      "node": "letters",
+      "kind": "node_start",
+      "message": "Drafting pre-authorisation letters",
+      "data": {}
+    },
+    {
+      "seq": 40,
+      "ts": "2026-12-04T10:30:28.200000Z",
+      "node": "letters",
+      "kind": "llm_call",
+      "message": "Drafted letter for Insurer2 (primary)",
+      "data": {
+        "letter": "pa-clm-aarav-acl-plan_b"
+      }
+    },
+    {
+      "seq": 41,
+      "ts": "2026-12-04T10:30:28.500000Z",
+      "node": "verifier",
+      "kind": "verifier_fail",
+      "message": "Letter pa-clm-aarav-acl-plan_b states '₹3,50,000 payable by Plan B' — unsupported amount",
+      "data": {
+        "unsupported": [
+          {
+            "kind": "amount",
+            "value": "₹3,50,000"
+          }
+        ]
+      }
+    },
+    {
+      "seq": 42,
+      "ts": "2026-12-04T10:30:31.600000Z",
+      "node": "letters",
+      "kind": "llm_call",
+      "message": "Redrafted Insurer2 letter with verifier feedback",
+      "data": {
+        "attempt": 2
+      }
+    },
+    {
+      "seq": 43,
+      "ts": "2026-12-04T10:30:31.900000Z",
+      "node": "verifier",
+      "kind": "verifier_pass",
+      "message": "Letter pa-clm-aarav-acl-plan_b: 14 claims checked, all supported",
+      "data": {
+        "claims_checked": 14
+      }
+    },
+    {
+      "seq": 44,
+      "ts": "2026-12-04T10:30:35Z",
+      "node": "letters",
+      "kind": "llm_call",
+      "message": "Drafted letter for Insurer1 (secondary)",
+      "data": {
+        "letter": "pa-clm-aarav-acl-plan_a"
+      }
+    },
+    {
+      "seq": 45,
+      "ts": "2026-12-04T10:30:35.300000Z",
+      "node": "verifier",
+      "kind": "verifier_pass",
+      "message": "Letter pa-clm-aarav-acl-plan_a: 12 claims checked, all supported",
+      "data": {
+        "claims_checked": 12
+      }
+    },
+    {
+      "seq": 46,
+      "ts": "2026-12-04T10:30:35.900000Z",
+      "node": "submit",
+      "kind": "retry",
+      "message": "Insurer2 /preauth returned 429; retrying with same idempotency key",
+      "data": {
+        "attempt": 1,
+        "status": 429
+      }
+    },
+    {
+      "seq": 47,
+      "ts": "2026-12-04T10:30:36.300000Z",
+      "node": "submit",
+      "kind": "tool_call",
+      "message": "Submitted to Insurer2 → INS2-PA-2026-118427",
+      "data": {
+        "reference_id": "INS2-PA-2026-118427"
+      }
+    },
+    {
+      "seq": 48,
+      "ts": "2026-12-04T10:30:36.700000Z",
+      "node": "submit",
+      "kind": "tool_call",
+      "message": "Submitted to Insurer1 → INS1-PRE-77310",
+      "data": {
+        "reference_id": "INS1-PRE-77310"
+      }
+    },
+    {
+      "seq": 49,
+      "ts": "2026-12-04T10:30:37Z",
+      "node": "briefing",
+      "kind": "node_start",
+      "message": "Generating audio briefings (en-IN, hi-IN)",
+      "data": {}
+    },
+    {
+      "seq": 50,
+      "ts": "2026-12-04T10:30:37.300000Z",
+      "node": "verifier",
+      "kind": "verifier_pass",
+      "message": "Briefing scripts: 20 claims checked, all supported",
+      "data": {
+        "claims_checked": 20
+      }
+    },
+    {
+      "seq": 51,
+      "ts": "2026-12-04T10:30:37.600000Z",
+      "node": "briefing",
+      "kind": "degraded",
+      "message": "Sarvam TTS unavailable; briefings delivered as text only",
+      "data": {
+        "provider": "sarvam",
+        "status": 503
+      }
+    },
+    {
+      "seq": 52,
+      "ts": "2026-12-04T10:30:37.900000Z",
+      "node": "briefing",
+      "kind": "node_end",
+      "message": "2 scripts ready (text only)",
+      "data": {}
+    },
+    {
+      "seq": 53,
+      "ts": "2026-12-04T10:30:38.200000Z",
+      "node": "supervisor",
+      "kind": "user_question",
+      "message": "Has the ₹30,000 physiotherapy bill been paid?",
+      "data": {
+        "issue": "ISS-001"
+      }
+    },
+    {
+      "seq": 54,
+      "ts": "2026-12-04T10:30:38.500000Z",
+      "node": "supervisor",
+      "kind": "node_end",
+      "message": "Run completed with warnings",
+      "data": {}
+    }
+  ],
+  "degradations": [
+    "Audio briefing generated as text only (TTS unavailable)."
+  ]
+}
