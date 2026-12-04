@@ -194,3 +194,22 @@ def test_cancelled_date_removed_from_dates_of_service(invoice, ledger, trace):
     out, issues = reconcile([invoice], ledger=ledger, trace=trace)
     assert "2026-11-19" not in out[0].fields["dates_of_service"].value
     assert by_code(issues, "CANCELLED_DATE_REMOVED")
+
+
+def test_uncoded_line_outside_printed_total_is_removed(estimate, ledger, trace):
+    estimate.handwritten_notes = []
+    estimate.line_items.append(ExtractedLineItem(description="Cryo-cuff", units_final=1,
+                                                 amount_final_paise=rupees(6000)))
+    out, issues = reconcile([estimate], ledger=ledger, trace=trace)
+    assert len(out[0].line_items) == 2
+    assert by_code(issues, "DECOY_LINE_REMOVED")
+    assert "ESTIMATE_TOTAL_MISMATCH" not in codes(issues)
+
+
+def test_abbreviated_laterality_is_understood(mri, estimate, ledger, trace):
+    mri.fields["laterality"] = ExtractedValue(value="RT")
+    _, issues = reconcile([mri, estimate], ledger=ledger, trace=trace)
+    assert "LATERALITY_MISMATCH" not in codes(issues)
+    mri.fields["laterality"] = ExtractedValue(value="Lt knee")
+    _, issues = reconcile([mri, estimate], ledger=ledger, trace=trace)
+    assert by_code(issues, "LATERALITY_MISMATCH")

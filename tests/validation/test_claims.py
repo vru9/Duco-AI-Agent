@@ -144,3 +144,13 @@ def test_issues_default_to_source_document(invoice, docs, household, knowledge, 
     del knowledge.codes["CPT:97161"]
     build_claims(docs, household, knowledge=knowledge, ledger=ledger, trace=trace)
     assert any(i.code == "CODE_UNMAPPED" for i in invoice.issues)
+
+
+def test_missing_knowledge_degrades_without_inventing_codes(docs, household, ledger, trace):
+    issues = []
+    claims = {c.claim_id: c for c in build_claims(docs, household, knowledge=None, ledger=ledger, trace=trace,
+                                                   issues=issues)}
+    assert all(ln.cpt is None for ln in claims["clm-priya-pt"].lines)
+    assert [ln.cpt for ln in claims["clm-aarav-acl"].lines] == ["29888", "29881"]
+    assert any(i.code == "CODE_UNMAPPED" for i in issues)
+    assert any(e.kind == "degraded" for e in trace.events)
