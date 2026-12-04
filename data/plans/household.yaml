@@ -1,0 +1,14 @@
+# MOCK household, coverages and year-to-date accumulators as of 2026-11-01.
+people:
+  - {id: priya, name: "Priya Sen", sex: F}
+  - {id: aarav, name: "Aarav Sen", sex: M, dob: 1990-03-14}
+coverages:
+  - {person_id: priya, plan_id: plan_a, insurer: Insurer1, member_id: "INS1-GMC-448812-01", relationship: self,   policyholder_id: priya}
+  - {person_id: aarav, plan_id: plan_a, insurer: Insurer1, member_id: "INS1-GMC-448812-02", relationship: spouse, policyholder_id: priya}
+  - {person_id: aarav, plan_id: plan_b, insurer: Insurer2, member_id: "INS2-CHP-771093-01", relationship: self,   policyholder_id: aarav}
+  - {person_id: priya, plan_id: plan_b, insurer: Insurer2, member_id: "INS2-CHP-771093-02", relationship: spouse, policyholder_id: aarav}
+accumulators:   # amounts in paise
+  - {person_id: priya, plan_id: plan_a, plan_year: "2026",       deductible_met_paise: 400000, deductible_met_in_q4_paise: 0, oop_met_paise: 400000, sum_insured_used_paise: 0, physio_visits_used: 0}
+  - {person_id: aarav, plan_id: plan_a, plan_year: "2026",       deductible_met_paise: 0,      deductible_met_in_q4_paise: 0, oop_met_paise: 0,      sum_insured_used_paise: 0, physio_visits_used: 0}
+  - {person_id: aarav, plan_id: plan_b, plan_year: "FY2026-27",  deductible_met_paise: 0,      deductible_met_in_q4_paise: 0, oop_met_paise: 0,      sum_insured_used_paise: 0, physio_visits_used: 0}
+  - {person_id: priya, plan_id: plan_b, plan_year: "FY2026-27",  deductible_met_paise: 0,      deductible_met_in_q4_paise: 0, oop_met_paise: 0,      sum_insured_used_paise: 0, physio_visits_used: 0}
