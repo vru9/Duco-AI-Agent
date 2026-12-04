@@ -24,7 +24,7 @@ from ..money import format_inr, pct_of, rupees
 
 Mode = Literal["standard_cob", "irdai_choice"]
 EVALUATION_CPTS = {"97161", "97162", "97163", "97164"}
-BREAKDOWN_KEYS = ("deductible", "coinsurance", "not_covered", "over_limit")
+BREAKDOWN_KEYS = ("deductible", "coinsurance", "not_covered")
 
 _CLAUSE_PATTERNS = {
     "order": r"COB order",
@@ -303,6 +303,8 @@ def _process_claim(claim: Claim, household: Household, plans: Mapping[str, PlanS
                                  deductible_paid_under_primary=primary.deductible_applied_paise)
 
     billed = claim.billed_total_paise
+    if sum(line.billed_paise for line in claim.lines) != billed:
+        raise AssertionError(f"{claim.claim_id}: service lines do not sum to billed_total_paise")
     allowable = sum(line.billed_paise for line, pl, sl in zip(claim.lines, primary.lines, secondary.lines)
                     if pl.eligible_paise or sl.eligible_paise)
     balance = max(0, allowable - primary.paid_paise)
@@ -333,8 +335,7 @@ def _process_claim(claim: Claim, household: Household, plans: Mapping[str, PlanS
     primary_breakdown = {
         "deductible": primary.deductible_applied_paise,
         "coinsurance": primary.coinsurance_member_paise,
-        "not_covered": billed - primary.eligible_paise,
-        "over_limit": primary.limit_reductions_paise,
+        "not_covered": billed - primary.eligible_paise + primary.limit_reductions_paise,
     }
     covered = _allocate(secondary.paid_paise, primary_breakdown)
     breakdown = {k: primary_breakdown[k] - covered[k] for k in BREAKDOWN_KEYS}
@@ -444,7 +445,7 @@ def adjudicate(
         if sc.household_oop_paise > best.household_oop_paise:
             sc.rationale = f"Household pays {format_inr(sc.household_oop_paise - best.household_oop_paise)} more."
         else:
-            sc.rationale = "Same out-of-pocket, but leaves less sum insured for the rest of the year."
+            sc.rationale = "Same out-of-pocket; ranked lower on remaining sum insured or order."
 
     chosen_mask = best_mask if mode == "irdai_choice" else 0
     _, results, state = runs[chosen_mask]

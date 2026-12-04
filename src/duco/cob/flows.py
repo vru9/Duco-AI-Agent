@@ -10,7 +10,6 @@ _CATEGORY_LABELS = {
     "deductible": "Deductible",
     "coinsurance": "Coinsurance",
     "not_covered": "Not covered",
-    "over_limit": "Over benefit limit",
 }
 
 
@@ -41,7 +40,7 @@ class _Builder:
             value = r.member_breakdown.get(key, 0)
             if value <= 0:
                 continue
-            kind = "not_covered" if key in ("not_covered", "over_limit") else "category"
+            kind = "not_covered" if key == "not_covered" else "category"
             cat = self.node(f"member:{key}", _CATEGORY_LABELS[key], kind)
             self.link(bill, cat, value)
             self.link(cat, member, value)
