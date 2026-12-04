@@ -25,6 +25,9 @@ from ..money import format_inr, pct_of, rupees
 Mode = Literal["standard_cob", "irdai_choice"]
 EVALUATION_CPTS = {"97161", "97162", "97163", "97164"}
 BREAKDOWN_KEYS = ("deductible", "coinsurance", "not_covered")
+ALLOCATION_ORDER = ("not_covered", "deductible", "coinsurance")
+MEMBER_BREAKDOWN_RULE = ("The secondary payment is applied to the primary's not-covered amount first, then its "
+                         "deductible, then its coinsurance; the remainder is what the member pays.")
 
 _CLAUSE_PATTERNS = {
     "order": r"COB order",
@@ -272,16 +275,12 @@ def standard_order(claim: Claim, household: Household) -> tuple[list[str], str, 
     return [p.plan_id, s.plan_id], rule, [f"{p.plan_id}.sob.10.1", f"{s.plan_id}.sob.10.1"]
 
 
-def _allocate(total: int, weights: dict[str, int]) -> dict[str, int]:
-    """Split ``total`` across ``weights`` proportionally (largest remainder), exact in integers."""
-    wsum = sum(weights.values())
-    if wsum <= 0 or total <= 0:
-        return {k: 0 for k in weights}
-    floors = {k: total * w // wsum for k, w in weights.items()}
-    rema = sorted(weights, key=lambda k: (-(total * weights[k] % wsum), list(weights).index(k)))
-    for k in rema[: total - sum(floors.values())]:
-        floors[k] += 1
-    return floors
+def _allocate(total: int, amounts: dict[str, int]) -> dict[str, int]:
+    out = {}
+    for key in ALLOCATION_ORDER:
+        out[key] = min(total, amounts[key])
+        total -= out[key]
+    return out
 
 
 def _process_claim(claim: Claim, household: Household, plans: Mapping[str, PlanSchedule],
@@ -341,6 +340,11 @@ def _process_claim(claim: Claim, household: Household, plans: Mapping[str, PlanS
     breakdown = {k: primary_breakdown[k] - covered[k] for k in BREAKDOWN_KEYS}
     if sum(breakdown.values()) != member:
         raise AssertionError(f"member breakdown does not sum to member responsibility for {claim.claim_id}")
+    secondary.steps.append(AdjudicationStep(
+        step=len(secondary.steps) + 1, label="Member breakdown", formula=MEMBER_BREAKDOWN_RULE,
+        inputs={f"secondary_covers_{k}": covered[k] for k in ALLOCATION_ORDER}
+        | {f"member_{k}": breakdown[k] for k in ALLOCATION_ORDER},
+        result_paise=member))
 
     q4_p, q4_s = in_q4(p_plan, d), in_q4(s_plan, d)
     outpatient = claim.claim_type == "outpatient_reimbursement"
@@ -452,6 +456,7 @@ def adjudicate(
     chosen_id = f"S{chosen_mask + 1}"
 
     if ledger is not None:
+        ledger.assume("A-MEMBER-BREAKDOWN", "definition", MEMBER_BREAKDOWN_RULE)
         for r in results:
             eid = ledger.add(kind="calculation", source=f"cob:{r.claim_id}:{chosen_id}", method="cob-engine",
                              detail={"order": r.order, "billed_paise": r.billed_paise,

@@ -42,7 +42,8 @@ def test_s1_priya_pt(claims, household, plans):
     assert b.paid_paise == r(9000)
     assert pt.member_responsibility_paise == r(4200)
     assert a.paid_paise + b.paid_paise + pt.member_responsibility_paise == r(30000)
-    assert sum(pt.member_breakdown.values()) == r(4200)
+    assert pt.member_breakdown == {"deductible": 0, "coinsurance": r(4200), "not_covered": 0}
+    assert b.steps[-1].label == "Member breakdown" and "not-covered amount first" in b.steps[-1].formula
     assert all(pt.invariants.values())
 
 
@@ -63,6 +64,7 @@ def test_s1_aarav_acl(claims, household, plans):
     assert _step(a, "Allowable balance") == r(63000)
     assert a.paid_paise == r(63000)
     assert acl.member_responsibility_paise == 0
+    assert acl.member_breakdown == {"deductible": 0, "coinsurance": 0, "not_covered": 0}
     assert all(acl.invariants.values())
 
 
@@ -161,6 +163,7 @@ def test_ledger_and_trace(claims, household, plans):
     assert all(s.evidence_ids for c in cob.claims for s in c.primary.steps + c.secondary.steps)
     assert trace.events and all(e.kind == "decision" for e in trace.events)
     assert cob.non_claimable_costs[0]["amount_paise"] == r(8500)
+    assert [a.id for a in ledger.assumptions] == ["A-MEMBER-BREAKDOWN"]
 
 
 def test_cost_flows(claims, household, plans):
@@ -179,3 +182,4 @@ def test_cost_flows(claims, household, plans):
             by_target[link.target] = by_target.get(link.target, 0) + link.value_paise
     assert by_target["plan_a"] == r(79800) and by_target["plan_b"] == r(396000)
     assert sum(link.value_paise for link in hh.links if link.target == "member") == r(4200)
+    assert {(link.source, link.target): link.value_paise for link in hh.links}[("member:coinsurance", "member")] == r(4200)
