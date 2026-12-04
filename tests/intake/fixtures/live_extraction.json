@@ -1,0 +1,1387 @@
+[
+ {
+  "doc_id": "pt_invoice",
+  "file": "priya_pt_invoice.png",
+  "doc_type": "pt_invoice",
+  "media_type": "image/png",
+  "pages": [
+   {
+    "page": 1,
+    "kind": "image",
+    "chars": 0
+   }
+  ],
+  "fields": {
+   "patient_name": {
+    "value": "Mrs. Priya Sen",
+    "evidence_ids": [
+     "ev-0191",
+     "ev-0192"
+    ],
+    "confidence": 0.97,
+    "status": "verified"
+   },
+   "invoice_number": {
+    "value": "KPS/26-27/1184",
+    "evidence_ids": [
+     "ev-0193",
+     "ev-0194"
+    ],
+    "confidence": 0.96,
+    "status": "verified"
+   },
+   "invoice_date": {
+    "value": "2026-11-29",
+    "evidence_ids": [
+     "ev-0195",
+     "ev-0196"
+    ],
+    "confidence": 0.96,
+    "status": "verified"
+   },
+   "provider_name": {
+    "value": "KINETIQ Physiotherapy & Spine Rehab Centre",
+    "evidence_ids": [
+     "ev-0197",
+     "ev-0198"
+    ],
+    "confidence": 0.9,
+    "status": "verified"
+   },
+   "treating_therapist": {
+    "value": "Dr. Neha Kulkarni (PT)",
+    "evidence_ids": [
+     "ev-0199",
+     "ev-0200"
+    ],
+    "confidence": 0.96,
+    "status": "verified"
+   },
+   "referring_physician": {
+    "value": "Dr. Sameer Joshi, MS (Ortho)",
+    "evidence_ids": [
+     "ev-0201",
+     "ev-0202"
+    ],
+    "confidence": 0.96,
+    "status": "verified"
+   },
+   "insurer_written": {
+    "value": "Insurer1 — Plan A (corporate)",
+    "evidence_ids": [
+     "ev-0203"
+    ],
+    "confidence": 0.85,
+    "status": "single_source"
+   },
+   "member_id_written": {
+    "value": "INS1-GMC-448812 / 01 (self)",
+    "evidence_ids": [
+     "ev-0204",
+     "ev-0205"
+    ],
+    "confidence": 0.82,
+    "status": "verified"
+   },
+   "payment_status": {
+    "value": "unpaid",
+    "evidence_ids": [
+     "ev-0206",
+     "ev-0207"
+    ],
+    "confidence": 0.95,
+    "status": "verified"
+   },
+   "total_printed_paise": {
+    "value": 3270000,
+    "evidence_ids": [
+     "ev-0208",
+     "ev-0209"
+    ],
+    "confidence": 0.9,
+    "status": "verified"
+   },
+   "total_final_paise": {
+    "value": 3000000,
+    "evidence_ids": [
+     "ev-0210",
+     "ev-0211"
+    ],
+    "confidence": 0.92,
+    "status": "verified"
+   },
+   "amount_received_paise": {
+    "value": 0,
+    "evidence_ids": [
+     "ev-0212",
+     "ev-0213"
+    ],
+    "confidence": 0.9,
+    "status": "verified"
+   },
+   "period_start": {
+    "value": "2026-11-03",
+    "evidence_ids": [
+     "ev-0214",
+     "ev-0215"
+    ],
+    "confidence": 0.95,
+    "status": "verified"
+   },
+   "period_end": {
+    "value": "2026-11-28",
+    "evidence_ids": [
+     "ev-0216",
+     "ev-0217"
+    ],
+    "confidence": 0.95,
+    "status": "verified"
+   },
+   "dates_of_service": {
+    "value": "2026-11-03,2026-11-05,2026-11-07,2026-11-10,2026-11-12,2026-11-14,2026-11-17,2026-11-21,2026-11-24,2026-11-26,2026-11-28",
+    "evidence_ids": [
+     "ev-0218"
+    ],
+    "confidence": 0.88,
+    "status": "single_source"
+   },
+   "cancelled_dates": {
+    "value": "2026-11-19",
+    "evidence_ids": [
+     "ev-0219"
+    ],
+    "confidence": 0.9,
+    "status": "single_source"
+   },
+   "chief_complaint": {
+    "value": "Low back pain",
+    "evidence_ids": [
+     "ev-0220",
+     "ev-0221"
+    ],
+    "confidence": 0.96,
+    "status": "verified"
+   },
+   "diagnosis_text": {
+    "value": "chronic low back pain (mech.) ~6 mths",
+    "evidence_ids": [
+     "ev-0222",
+     "ev-0223"
+    ],
+    "confidence": 0.88,
+    "status": "verified"
+   }
+  },
+  "line_items": [
+   {
+    "description": "Physiotherapy Evaluation — initial assessment",
+    "code_on_document": null,
+    "units_printed": 1,
+    "units_final": 1,
+    "rate_paise": 300000,
+    "amount_printed_paise": 300000,
+    "amount_final_paise": 300000,
+    "corrected_by_hand": false,
+    "laterality": null,
+    "evidence_ids": [
+     "ev-0224",
+     "ev-0225",
+     "ev-0226"
+    ],
+    "confidence": 0.95
+   },
+   {
+    "description": "Therapeutic Exercise — supervised, 45 min",
+    "code_on_document": null,
+    "units_printed": 11,
+    "units_final": 10,
+    "rate_paise": 240000,
+    "amount_printed_paise": 2640000,
+    "amount_final_paise": 2400000,
+    "corrected_by_hand": true,
+    "laterality": null,
+    "evidence_ids": [
+     "ev-0227",
+     "ev-0228",
+     "ev-0229"
+    ],
+    "confidence": 0.9
+   },
+   {
+    "description": "Moist Heat Pack — lumbar, 15 min",
+    "code_on_document": null,
+    "units_printed": 11,
+    "units_final": 10,
+    "rate_paise": 30000,
+    "amount_printed_paise": 330000,
+    "amount_final_paise": 300000,
+    "corrected_by_hand": true,
+    "laterality": null,
+    "evidence_ids": [
+     "ev-0230",
+     "ev-0231"
+    ],
+    "confidence": 0.9
+   }
+  ],
+  "findings": [
+   {
+    "text": "Low back pain",
+    "negated": false,
+    "laterality": null,
+    "category": "history",
+    "evidence_ids": [
+     "ev-0232",
+     "ev-0233"
+    ]
+   },
+   {
+    "text": "chronic low back pain (mechanical)",
+    "negated": false,
+    "laterality": null,
+    "category": "diagnosis",
+    "evidence_ids": [
+     "ev-0234",
+     "ev-0235"
+    ]
+   }
+  ],
+  "handwritten_notes": [
+   {
+    "value": "Orig. + Rx copy given to pt. 29/11",
+    "evidence_ids": [
+     "ev-0236",
+     "ev-0237"
+    ],
+    "confidence": 0.85,
+    "status": "verified"
+   },
+   {
+    "value": "Reimb. (ins. claim)",
+    "evidence_ids": [
+     "ev-0238",
+     "ev-0239"
+    ],
+    "confidence": 0.85,
+    "status": "verified"
+   },
+   {
+    "value": "Insurer1 — Plan A (corporate)",
+    "evidence_ids": [
+     "ev-0240"
+    ],
+    "confidence": 0.85,
+    "status": "single_source"
+   },
+   {
+    "value": "INS1-GMC-448812 / 01 (self)",
+    "evidence_ids": [
+     "ev-0241",
+     "ev-0242"
+    ],
+    "confidence": 0.82,
+    "status": "verified"
+   },
+   {
+    "value": "11 → 10 (Therapeutic Exercise sessions)",
+    "evidence_ids": [
+     "ev-0243"
+    ],
+    "confidence": 0.85,
+    "status": "single_source"
+   },
+   {
+    "value": "24,000/-",
+    "evidence_ids": [
+     "ev-0244",
+     "ev-0245"
+    ],
+    "confidence": 0.88,
+    "status": "verified"
+   },
+   {
+    "value": "11 → 10 (Moist Heat Pack sessions)",
+    "evidence_ids": [
+     "ev-0246"
+    ],
+    "confidence": 0.85,
+    "status": "single_source"
+   },
+   {
+    "value": "3,000/-",
+    "evidence_ids": [
+     "ev-0247"
+    ],
+    "confidence": 0.88,
+    "status": "single_source"
+   },
+   {
+    "value": "19/11 — pt. absent, not charged. RK",
+    "evidence_ids": [
+     "ev-0248"
+    ],
+    "confidence": 0.88,
+    "status": "single_source"
+   },
+   {
+    "value": "Dx for claim: chronic low back pain (mech.) ~6 mths",
+    "evidence_ids": [
+     "ev-0249",
+     "ev-0250"
+    ],
+    "confidence": 0.88,
+    "status": "verified"
+   },
+   {
+    "value": "₹ 30,000/- (circled)",
+    "evidence_ids": [
+     "ev-0251",
+     "ev-0252"
+    ],
+    "confidence": 0.9,
+    "status": "verified"
+   },
+   {
+    "value": "Rs. Thirty thousand only — RK 29/11",
+    "evidence_ids": [
+     "ev-0253",
+     "ev-0254"
+    ],
+    "confidence": 0.88,
+    "status": "verified"
+   },
+   {
+    "value": "Pt. claiming from Insurer1 (Plan A, self) — will clear bal. after settlement.",
+    "evidence_ids": [
+     "ev-0255"
+    ],
+    "confidence": 0.85,
+    "status": "single_source"
+   },
+   {
+    "value": "F/up call 15/12. — Rekha K. (billing)",
+    "evidence_ids": [
+     "ev-0256"
+    ],
+    "confidence": 0.85,
+    "status": "single_source"
+   }
+  ],
+  "issues": [],
+  "methods_used": [
+   "magic:image/png",
+   "opencv:quad-warp",
+   "opencv:clahe",
+   "ocr:rapidocr",
+   "vision:claude-opus-5-5"
+  ]
+ },
+ {
+  "doc_id": "mri_report",
+  "file": "aarav_mri_report.pdf",
+  "doc_type": "radiology_report",
+  "media_type": "application/pdf",
+  "pages": [
+   {
+    "page": 1,
+    "kind": "text",
+    "chars": 3862
+   },
+   {
+    "page": 2,
+    "kind": "text",
+    "chars": 1341
+   },
+   {
+    "page": 3,
+    "kind": "image",
+    "chars": 0
+   }
+  ],
+  "fields": {
+   "patient_name": {
+    "value": "AARAV SEN",
+    "evidence_ids": [
+     "ev-0058",
+     "ev-0059"
+    ],
+    "confidence": 0.97,
+    "status": "verified"
+   },
+   "dob": {
+    "value": "1990-03-14",
+    "evidence_ids": [
+     "ev-0060",
+     "ev-0061"
+    ],
+    "confidence": 0.97,
+    "status": "verified"
+   },
+   "uhid": {
+    "value": "AID-0076213",
+    "evidence_ids": [
+     "ev-0062",
+     "ev-0063"
+    ],
+    "confidence": 0.98,
+    "status": "verified"
+   },
+   "accession": {
+    "value": "MR26-118294",
+    "evidence_ids": [
+     "ev-0064",
+     "ev-0065"
+    ],
+    "confidence": 0.98,
+    "status": "verified"
+   },
+   "study_date": {
+    "value": "2026-11-21",
+    "evidence_ids": [
+     "ev-0066",
+     "ev-0067"
+    ],
+    "confidence": 0.95,
+    "status": "verified"
+   },
+   "report_date": {
+    "value": "2026-11-21",
+    "evidence_ids": [
+     "ev-0068",
+     "ev-0069"
+    ],
+    "confidence": 0.95,
+    "status": "verified"
+   },
+   "modality": {
+    "value": "MRI 3.0T",
+    "evidence_ids": [
+     "ev-0070",
+     "ev-0071"
+    ],
+    "confidence": 0.95,
+    "status": "verified"
+   },
+   "body_part": {
+    "value": "knee",
+    "evidence_ids": [
+     "ev-0072",
+     "ev-0073"
+    ],
+    "confidence": 0.97,
+    "status": "verified"
+   },
+   "laterality": {
+    "value": "right",
+    "evidence_ids": [
+     "ev-0074",
+     "ev-0075"
+    ],
+    "confidence": 0.97,
+    "status": "verified"
+   },
+   "contrast": {
+    "value": false,
+    "evidence_ids": [
+     "ev-0076",
+     "ev-0077"
+    ],
+    "confidence": 0.97,
+    "status": "verified"
+   },
+   "referring_physician": {
+    "value": "DR. VIKRAM DESHPANDE, MS (ORTHO)",
+    "evidence_ids": [
+     "ev-0078",
+     "ev-0079"
+    ],
+    "confidence": 0.96,
+    "status": "verified"
+   },
+   "radiologist": {
+    "value": "Dr. Ananya Rao",
+    "evidence_ids": [
+     "ev-0080",
+     "ev-0081"
+    ],
+    "confidence": 0.96,
+    "status": "verified"
+   },
+   "date_of_injury": {
+    "value": "2026-11-08",
+    "evidence_ids": [
+     "ev-0082",
+     "ev-0083"
+    ],
+    "confidence": 0.94,
+    "status": "verified"
+   },
+   "mechanism": {
+    "value": "Twisting (non-contact pivoting) injury while playing football",
+    "evidence_ids": [
+     "ev-0084",
+     "ev-0085"
+    ],
+    "confidence": 0.92,
+    "status": "verified"
+   },
+   "impression": {
+    "value": "Complete (full-thickness) tear of the anterior cruciate ligament (ACL) with empty-notch sign; complex tear of the posterior horn and body of the medial meniscus; kissing bone contusions; Grade I MCL sprain. Moderate joint effusion.",
+    "evidence_ids": [
+     "ev-0086",
+     "ev-0087"
+    ],
+    "confidence": 0.88,
+    "status": "verified"
+   },
+   "referral_date": {
+    "value": "2026-11-10",
+    "evidence_ids": [
+     "ev-0088",
+     "ev-0089"
+    ],
+    "confidence": 0.9,
+    "status": "verified"
+   }
+  },
+  "line_items": [],
+  "findings": [
+   {
+    "text": "ACL complete tear",
+    "negated": false,
+    "laterality": "right",
+    "category": "diagnosis",
+    "evidence_ids": [
+     "ev-0090",
+     "ev-0091"
+    ]
+   },
+   {
+    "text": "empty notch sign",
+    "negated": false,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0092",
+     "ev-0093"
+    ]
+   },
+   {
+    "text": "anterior tibial translation ~7 mm",
+    "negated": false,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0094",
+     "ev-0095"
+    ]
+   },
+   {
+    "text": "uncovering of posterior horn of lateral meniscus",
+    "negated": false,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0096",
+     "ev-0097"
+    ]
+   },
+   {
+    "text": "PCL tear",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0098",
+     "ev-0099"
+    ]
+   },
+   {
+    "text": "PCL mild buckling",
+    "negated": false,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0100",
+     "ev-0101"
+    ]
+   },
+   {
+    "text": "MCL grade I sprain",
+    "negated": false,
+    "laterality": "right",
+    "category": "diagnosis",
+    "evidence_ids": [
+     "ev-0102",
+     "ev-0103"
+    ]
+   },
+   {
+    "text": "LCL / posterolateral corner injury",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0104",
+     "ev-0105"
+    ]
+   },
+   {
+    "text": "medial meniscus complex tear, posterior horn and body",
+    "negated": false,
+    "laterality": "right",
+    "category": "diagnosis",
+    "evidence_ids": [
+     "ev-0106",
+     "ev-0107"
+    ]
+   },
+   {
+    "text": "displaced meniscal fragment",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0108",
+     "ev-0109"
+    ]
+   },
+   {
+    "text": "bucket-handle component",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0110",
+     "ev-0111"
+    ]
+   },
+   {
+    "text": "meniscocapsular junction injury",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0112",
+     "ev-0113"
+    ]
+   },
+   {
+    "text": "lateral meniscus tear",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0114",
+     "ev-0115"
+    ]
+   },
+   {
+    "text": "kissing bone contusions lateral femoral condyle and posterolateral tibial plateau",
+    "negated": false,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0116",
+     "ev-0117"
+    ]
+   },
+   {
+    "text": "fracture",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0118",
+     "ev-0119"
+    ]
+   },
+   {
+    "text": "osteochondral defect",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0120",
+     "ev-0121"
+    ]
+   },
+   {
+    "text": "Segond fracture",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0122",
+     "ev-0123"
+    ]
+   },
+   {
+    "text": "full-thickness chondral defect",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0124",
+     "ev-0125"
+    ]
+   },
+   {
+    "text": "quadriceps and patellar tendon injury",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0126",
+     "ev-0127"
+    ]
+   },
+   {
+    "text": "medial patellofemoral ligament injury",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0128",
+     "ev-0129"
+    ]
+   },
+   {
+    "text": "moderate joint effusion",
+    "negated": false,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0130",
+     "ev-0131"
+    ]
+   },
+   {
+    "text": "Hoffa's fat pad oedema",
+    "negated": false,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0132",
+     "ev-0133"
+    ]
+   },
+   {
+    "text": "loose body",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0134",
+     "ev-0135"
+    ]
+   },
+   {
+    "text": "Baker's cyst",
+    "negated": true,
+    "laterality": "right",
+    "category": "imaging",
+    "evidence_ids": [
+     "ev-0136",
+     "ev-0137"
+    ]
+   },
+   {
+    "text": "twisting non-contact football injury",
+    "negated": false,
+    "laterality": "right",
+    "category": "history",
+    "evidence_ids": [
+     "ev-0138",
+     "ev-0139"
+    ]
+   },
+   {
+    "text": "knee giving way",
+    "negated": false,
+    "laterality": "right",
+    "category": "history",
+    "evidence_ids": [
+     "ev-0140",
+     "ev-0141"
+    ]
+   },
+   {
+    "text": "prior X-ray no fracture",
+    "negated": false,
+    "laterality": "right",
+    "category": "history",
+    "evidence_ids": [
+     "ev-0142",
+     "ev-0143"
+    ]
+   },
+   {
+    "text": "knee pain, swelling, giving way x 2 days",
+    "negated": false,
+    "laterality": "right",
+    "category": "history",
+    "evidence_ids": [
+     "ev-0144",
+     "ev-0145"
+    ]
+   },
+   {
+    "text": "football injury, twisting, non-contact",
+    "negated": false,
+    "laterality": "right",
+    "category": "history",
+    "evidence_ids": [
+     "ev-0146",
+     "ev-0147"
+    ]
+   },
+   {
+    "text": "heard pop",
+    "negated": false,
+    "laterality": "right",
+    "category": "history",
+    "evidence_ids": [
+     "ev-0148",
+     "ev-0149"
+    ]
+   },
+   {
+    "text": "Effusion ++",
+    "negated": false,
+    "laterality": "right",
+    "category": "exam_sign",
+    "evidence_ids": [
+     "ev-0150"
+    ]
+   },
+   {
+    "text": "ROM 10°-90° (painful)",
+    "negated": false,
+    "laterality": "right",
+    "category": "exam_sign",
+    "evidence_ids": [
+     "ev-0151",
+     "ev-0152"
+    ]
+   },
+   {
+    "text": "Lachman positive, grade 2, soft end-point",
+    "negated": false,
+    "laterality": "right",
+    "category": "exam_sign",
+    "evidence_ids": [
+     "ev-0153",
+     "ev-0154"
+    ]
+   },
+   {
+    "text": "Anterior drawer positive",
+    "negated": false,
+    "laterality": "right",
+    "category": "exam_sign",
+    "evidence_ids": [
+     "ev-0155"
+    ]
+   },
+   {
+    "text": "Pivot shift - guarding",
+    "negated": false,
+    "laterality": "right",
+    "category": "exam_sign",
+    "evidence_ids": [
+     "ev-0156",
+     "ev-0157"
+    ]
+   },
+   {
+    "text": "McMurray (medial) positive",
+    "negated": false,
+    "laterality": "right",
+    "category": "exam_sign",
+    "evidence_ids": [
+     "ev-0158",
+     "ev-0159"
+    ]
+   },
+   {
+    "text": "medial joint-line tenderness",
+    "negated": false,
+    "laterality": "right",
+    "category": "exam_sign",
+    "evidence_ids": [
+     "ev-0160",
+     "ev-0161"
+    ]
+   },
+   {
+    "text": "? ACL tear",
+    "negated": false,
+    "laterality": "right",
+    "category": "diagnosis",
+    "evidence_ids": [
+     "ev-0162",
+     "ev-0163"
+    ]
+   },
+   {
+    "text": "± medial meniscus tear",
+    "negated": false,
+    "laterality": "right",
+    "category": "diagnosis",
+    "evidence_ids": [
+     "ev-0164",
+     "ev-0165"
+    ]
+   }
+  ],
+  "handwritten_notes": [
+   {
+    "value": "Date: 10/11/26",
+    "evidence_ids": [
+     "ev-0166",
+     "ev-0167"
+    ],
+    "confidence": 0.9,
+    "status": "verified"
+   },
+   {
+    "value": "Mr. Aarav Sen 36 / M",
+    "evidence_ids": [
+     "ev-0168",
+     "ev-0169"
+    ],
+    "confidence": 0.9,
+    "status": "verified"
+   },
+   {
+    "value": "c/o: R knee pain, swelling, \"giving way\"x 2 days",
+    "evidence_ids": [
+     "ev-0170",
+     "ev-0171"
+    ],
+    "confidence": 0.85,
+    "status": "verified"
+   },
+   {
+    "value": "football inj. 8/11 – twisting, non-contact, heard \"pop\"",
+    "evidence_ids": [
+     "ev-0172",
+     "ev-0173"
+    ],
+    "confidence": 0.85,
+    "status": "verified"
+   },
+   {
+    "value": "O/E: Effusion ++, ROM 10° – 90° (painful)",
+    "evidence_ids": [
+     "ev-0174"
+    ],
+    "confidence": 0.85,
+    "status": "single_source"
+   },
+   {
+    "value": "Lachman +ve (Gr 2, soft end-pt)",
+    "evidence_ids": [
+     "ev-0175",
+     "ev-0176"
+    ],
+    "confidence": 0.85,
+    "status": "verified"
+   },
+   {
+    "value": "Ant. drawer +ve · Pivot shift – guarding",
+    "evidence_ids": [
+     "ev-0177"
+    ],
+    "confidence": 0.8,
+    "status": "single_source"
+   },
+   {
+    "value": "McMurray (med) +ve, med. JLT +",
+    "evidence_ids": [
+     "ev-0178",
+     "ev-0179"
+    ],
+    "confidence": 0.85,
+    "status": "verified"
+   },
+   {
+    "value": "Imp: ? ACL tear (R) ± med. meniscus tear",
+    "evidence_ids": [
+     "ev-0180",
+     "ev-0181"
+    ],
+    "confidence": 0.85,
+    "status": "verified"
+   },
+   {
+    "value": "Adv. MRI R knee (plain) – urgent",
+    "evidence_ids": [
+     "ev-0182",
+     "ev-0183"
+    ],
+    "confidence": 0.85,
+    "status": "verified"
+   },
+   {
+    "value": "Knee brace, cryo, T. Etoricoxib 90 OD x 5d",
+    "evidence_ids": [
+     "ev-0184"
+    ],
+    "confidence": 0.85,
+    "status": "single_source"
+   },
+   {
+    "value": "Review with MRI → plan arthroscopy",
+    "evidence_ids": [
+     "ev-0185",
+     "ev-0186"
+    ],
+    "confidence": 0.85,
+    "status": "verified"
+   },
+   {
+    "value": "V Deshpande (signature)",
+    "evidence_ids": [
+     "ev-0187",
+     "ev-0188"
+    ],
+    "confidence": 0.7,
+    "status": "verified"
+   },
+   {
+    "value": "(Dr. V. Deshpande)",
+    "evidence_ids": [
+     "ev-0189",
+     "ev-0190"
+    ],
+    "confidence": 0.85,
+    "status": "verified"
+   }
+  ],
+  "issues": [],
+  "methods_used": [
+   "magic:application/pdf",
+   "pdf-text",
+   "opencv:deskew",
+   "opencv:clahe",
+   "ocr:rapidocr",
+   "vision:claude-opus-5-5"
+  ]
+ },
+ {
+  "doc_id": "surgeon_estimate",
+  "file": "surgeon_estimate.jpg",
+  "doc_type": "surgical_estimate",
+  "media_type": "image/jpeg",
+  "pages": [
+   {
+    "page": 1,
+    "kind": "image",
+    "chars": 0
+   }
+  ],
+  "fields": {
+   "patient_name": {
+    "value": "Mr. Aarav Sen",
+    "evidence_ids": [
+     "ev-0013",
+     "ev-0014"
+    ],
+    "confidence": 0.95,
+    "status": "verified"
+   },
+   "hospital": {
+    "value": "Suncrest Orthopaedic & Sports Injury Hospital",
+    "evidence_ids": [
+     "ev-0015",
+     "ev-0016"
+    ],
+    "confidence": 0.93,
+    "status": "verified"
+   },
+   "surgeon": {
+    "value": "Dr. Vikram Deshpande, MS (Ortho)",
+    "evidence_ids": [
+     "ev-0017",
+     "ev-0018"
+    ],
+    "confidence": 0.94,
+    "status": "verified"
+   },
+   "estimate_number": {
+    "value": "SOSH/EST/26/03317",
+    "evidence_ids": [
+     "ev-0019",
+     "ev-0020"
+    ],
+    "confidence": 0.94,
+    "status": "verified"
+   },
+   "estimate_date": {
+    "value": "2026-11-24",
+    "evidence_ids": [
+     "ev-0021",
+     "ev-0022"
+    ],
+    "confidence": 0.94,
+    "status": "verified"
+   },
+   "proposed_doa": {
+    "value": "2026-12-14",
+    "evidence_ids": [
+     "ev-0023",
+     "ev-0024"
+    ],
+    "confidence": 0.93,
+    "status": "verified"
+   },
+   "proposed_dos": {
+    "value": "2026-12-15",
+    "evidence_ids": [
+     "ev-0025",
+     "ev-0026"
+    ],
+    "confidence": 0.93,
+    "status": "verified"
+   },
+   "expected_los_days": {
+    "value": 2,
+    "evidence_ids": [
+     "ev-0027",
+     "ev-0028"
+    ],
+    "confidence": 0.9,
+    "status": "verified"
+   },
+   "room_category": {
+    "value": "Twin sharing",
+    "evidence_ids": [
+     "ev-0029",
+     "ev-0030"
+    ],
+    "confidence": 0.94,
+    "status": "verified"
+   },
+   "anaesthesia": {
+    "value": "Spinal + adductor canal block",
+    "evidence_ids": [
+     "ev-0031",
+     "ev-0032"
+    ],
+    "confidence": 0.94,
+    "status": "verified"
+   },
+   "diagnosis_text": {
+    "value": "Complete ACL tear with complex medial meniscus tear — Right knee",
+    "evidence_ids": [
+     "ev-0033",
+     "ev-0034"
+    ],
+    "confidence": 0.92,
+    "status": "verified"
+   },
+   "procedure_text": {
+    "value": "Arthroscopic ACL reconstruction + partial medial meniscectomy — Right knee",
+    "evidence_ids": [
+     "ev-0035"
+    ],
+    "confidence": 0.92,
+    "status": "single_source"
+   },
+   "graft": {
+    "value": "ST-G hamstring autograft (R)",
+    "evidence_ids": [
+     "ev-0036",
+     "ev-0037"
+    ],
+    "confidence": 0.88,
+    "status": "verified"
+   },
+   "total_paise": {
+    "value": 45000000,
+    "evidence_ids": [
+     "ev-0038",
+     "ev-0039"
+    ],
+    "confidence": 0.94,
+    "status": "verified"
+   },
+   "validity_days": {
+    "value": 30,
+    "evidence_ids": [
+     "ev-0040",
+     "ev-0041"
+    ],
+    "confidence": 0.93,
+    "status": "verified"
+   }
+  },
+  "line_items": [
+   {
+    "description": "Arthroscopically aided anterior cruciate ligament (ACL) reconstruction",
+    "code_on_document": "29888",
+    "units_printed": null,
+    "units_final": 1,
+    "rate_paise": null,
+    "amount_printed_paise": null,
+    "amount_final_paise": 35000000,
+    "corrected_by_hand": false,
+    "laterality": "right",
+    "evidence_ids": [
+     "ev-0042",
+     "ev-0043",
+     "ev-0044"
+    ],
+    "confidence": 0.92
+   },
+   {
+    "description": "Arthroscopy, knee, surgical; with meniscectomy (medial)",
+    "code_on_document": "29881",
+    "units_printed": null,
+    "units_final": 1,
+    "rate_paise": null,
+    "amount_printed_paise": null,
+    "amount_final_paise": 10000000,
+    "corrected_by_hand": false,
+    "laterality": "right",
+    "evidence_ids": [
+     "ev-0045",
+     "ev-0046",
+     "ev-0047"
+    ],
+    "confidence": 0.92
+   }
+  ],
+  "findings": [
+   {
+    "text": "Complete ACL tear",
+    "negated": false,
+    "laterality": "right",
+    "category": "diagnosis",
+    "evidence_ids": [
+     "ev-0048",
+     "ev-0049"
+    ]
+   },
+   {
+    "text": "complex medial meniscus tear",
+    "negated": false,
+    "laterality": "right",
+    "category": "diagnosis",
+    "evidence_ids": [
+     "ev-0050",
+     "ev-0051"
+    ]
+   }
+  ],
+  "handwritten_notes": [
+   {
+    "value": "Graft: ST-G hamstring autograft (R)",
+    "evidence_ids": [
+     "ev-0052",
+     "ev-0053"
+    ],
+    "confidence": 0.88,
+    "status": "verified"
+   },
+   {
+    "value": "← brace approx ₹ 8,500 extra",
+    "evidence_ids": [
+     "ev-0054"
+    ],
+    "confidence": 0.85,
+    "status": "single_source"
+   },
+   {
+    "value": "Pt has dual cover — TPA desk to confirm primary before filing.",
+    "evidence_ids": [
+     "ev-0055",
+     "ev-0056"
+    ],
+    "confidence": 0.85,
+    "status": "verified"
+   },
+   {
+    "value": "DOS 15/12 tentative — after pre-auth approval. VD",
+    "evidence_ids": [
+     "ev-0057"
+    ],
+    "confidence": 0.85,
+    "status": "single_source"
+   }
+  ],
+  "issues": [],
+  "methods_used": [
+   "magic:image/jpeg",
+   "opencv:quad-warp",
+   "opencv:clahe",
+   "ocr:rapidocr",
+   "vision:claude-opus-5-5"
+  ]
+ },
+ {
+  "doc_id": "user_query",
+  "file": "user_query.txt",
+  "doc_type": "user_query",
+  "media_type": "text/plain",
+  "pages": [
+   {
+    "page": 1,
+    "kind": "text",
+    "chars": 419
+   }
+  ],
+  "fields": {
+   "speaker": {
+    "value": "Aarav Sen",
+    "evidence_ids": [
+     "ev-0001",
+     "ev-0002"
+    ],
+    "confidence": 0.7,
+    "status": "single_source"
+   },
+   "speaker_role": {
+    "value": "surgical_patient",
+    "evidence_ids": [
+     "ev-0003",
+     "ev-0004"
+    ],
+    "confidence": 0.9,
+    "status": "verified"
+   },
+   "intents": {
+    "value": "determine_primary_secondary_for_aarav_surgery,determine_primary_secondary_for_priya_pt,estimate_out_of_pocket,generate_preauth_letters_both_insurers,avoid_claim_rejection",
+    "evidence_ids": [
+     "ev-0005",
+     "ev-0006",
+     "ev-0009",
+     "ev-0010",
+     "ev-0011",
+     "ev-0012"
+    ],
+    "confidence": 0.9,
+    "status": "verified"
+   },
+   "insurers_mentioned": {
+    "value": "Insurer1 (Plan A),Insurer2 (Plan B)",
+    "evidence_ids": [
+     "ev-0007",
+     "ev-0008"
+    ],
+    "confidence": 0.95,
+    "status": "verified"
+   }
+  },
+  "line_items": [],
+  "findings": [],
+  "handwritten_notes": [],
+  "issues": [],
+  "methods_used": [
+   "magic:text/plain",
+   "vision:claude-opus-5-5"
+  ]
+ }
+]

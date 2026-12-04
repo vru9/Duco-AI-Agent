@@ -104,3 +104,34 @@ def test_degraded_user_query(no_llm):
     intents = doc.fields["intents"].value.split(",")
     assert {"estimate_out_of_pocket", "generate_preauth_letters_both_insurers", "avoid_claim_rejection"} <= set(intents)
     assert "Insurer1" in doc.fields["insurers_mentioned"].value
+
+
+def _conflict():
+    from duco.intake.extract import Ctx
+    from duco.intake.grounding import OcrCheck
+
+    ctx = Ctx(path=INPUTS / "priya_pt_invoice.png", doc_id="pt_invoice", ledger=EvidenceLedger(), trace=TraceRecorder())
+    return ctx, OcrCheck("conflict", _tok("26,408.00"), expected="2640000", observed="2640800")
+
+
+def test_reread_loop_resolves_with_vision(monkeypatch):
+    from duco.contracts import ExtractedValue
+    from duco.intake import extract as ex
+
+    monkeypatch.setattr(ex, "reread_region", lambda *a, **k: ExtractedValue(value="26,400.00", evidence_ids=["ev-x"]))
+    ctx, chk = _conflict()
+    status, new, eids = ex._resolve(ctx, "amount_printed", "q", 1, (0.7, 0.4, 0.9, 0.45), chk)
+    assert (status, new, eids) == ("verified", None, ["ev-x"])
+    assert [e.kind for e in ctx.trace.events] == ["reextract", "decision"]
+
+
+def test_reread_loop_unresolved_asks_user(monkeypatch):
+    from duco.contracts import ExtractedValue
+    from duco.intake import extract as ex
+
+    monkeypatch.setattr(ex, "reread_region", lambda *a, **k: ExtractedValue(value="illegible", evidence_ids=["ev-y"]))
+    ctx, chk = _conflict()
+    status, _, _ = ex._resolve(ctx, "amount_printed", "q", 1, None, chk)
+    assert status == "needs_confirmation"
+    assert [e.kind for e in ctx.trace.events].count("reextract") == 2
+    assert ctx.issues and ctx.issues[0].needs_user and "2640800" in ctx.issues[0].question

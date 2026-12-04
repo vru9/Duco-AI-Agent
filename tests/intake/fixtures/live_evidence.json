@@ -1,0 +1,4460 @@
+[
+ {
+  "id": "ev-0001",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "I need to get my knee operated on soon, and Priya has some physical therapy bills lying around.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.7,
+  "url": null,
+  "detail": {
+   "field": "speaker"
+  }
+ },
+ {
+  "id": "ev-0002",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "I need to get my knee operated on soon, and Priya has some physical therapy bills lying around.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "speaker"
+  }
+ },
+ {
+  "id": "ev-0003",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "I need to get my knee operated on soon, and Priya has some physical therapy bills lying around.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "speaker_role"
+  }
+ },
+ {
+  "id": "ev-0004",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "I need to get my knee operated on soon, and Priya has some physical therapy bills lying around.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "speaker_role"
+  }
+ },
+ {
+  "id": "ev-0005",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "Can you help us figure out which plan pays first for my surgery",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "intents"
+  }
+ },
+ {
+  "id": "ev-0006",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "Can you help us figure out which plan pays first for my surgery",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "intents"
+  }
+ },
+ {
+  "id": "ev-0007",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "We have Insurer1 (Plan A) and Insurer2 (Plan B).",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.95,
+  "url": null,
+  "detail": {
+   "field": "insurers_mentioned"
+  }
+ },
+ {
+  "id": "ev-0008",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "We have Insurer1 (Plan A) and Insurer2 (Plan B).",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "insurers_mentioned"
+  }
+ },
+ {
+  "id": "ev-0009",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "and her bills?",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "intents"
+  }
+ },
+ {
+  "id": "ev-0010",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "How much will we actually have to pay out of our own pocket?",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "intents"
+  }
+ },
+ {
+  "id": "ev-0011",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "we need the pre-auth letters generated for both insurers",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "intents"
+  }
+ },
+ {
+  "id": "ev-0012",
+  "kind": "document",
+  "source": "user_query.txt",
+  "page": 1,
+  "quote": "so we don't end up with a claim rejection",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "intents"
+  }
+ },
+ {
+  "id": "ev-0013",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Mr. Aarav Sen",
+  "bbox": [
+   0.27,
+   0.192,
+   0.35,
+   0.206
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.95,
+  "url": null,
+  "detail": {
+   "field": "patient_name",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0014",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Mr. Aarav Sen",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "patient_name",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0015",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "SUNCREST ORTHOPAEDIC & SPORTS INJURY HOSPITAL",
+  "bbox": [
+   0.21,
+   0.068,
+   0.8,
+   0.112
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.93,
+  "url": null,
+  "detail": {
+   "field": "hospital",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0016",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "SUNCREST ORTHOPAEDIC & SPORTS INJURY HOSPITAL",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "hospital",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0017",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Dr. Vikram Deshpande, MS (Ortho)",
+  "bbox": [
+   0.27,
+   0.215,
+   0.445,
+   0.235
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "field": "surgeon",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0018",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Dr. Vikram Deshpande, MS (Ortho)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "surgeon",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0019",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "SOSH/EST/26/03317",
+  "bbox": [
+   0.21,
+   0.176,
+   0.315,
+   0.191
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "field": "estimate_number",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0020",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "EstimateNo.:SOSH/EST/26/03317|Date:24-Nov-2026",
+  "bbox": [
+   0.14029256184895833,
+   0.1698588663736979,
+   0.4328457573784722,
+   0.19506048583984376
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.947,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "estimate_number",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0021",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "24-Nov-2026",
+  "bbox": [
+   0.364,
+   0.171,
+   0.43,
+   0.185
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "field": "estimate_date",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0022",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "24NOV 2026",
+  "bbox": [
+   0.6728723415798611,
+   0.14314516194661459,
+   0.7785904405381945,
+   0.15776209513346354
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.967,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "estimate_date",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0023",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "14-Dec-2026",
+  "bbox": [
+   0.27,
+   0.292,
+   0.337,
+   0.306
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.93,
+  "url": null,
+  "detail": {
+   "field": "proposed_doa",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0024",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "24NOV 2026",
+  "bbox": [
+   0.6728723415798611,
+   0.14314516194661459,
+   0.7785904405381945,
+   0.15776209513346354
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.967,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "proposed_doa",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0025",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "15-Dec-2026",
+  "bbox": [
+   0.342,
+   0.288,
+   0.41,
+   0.302
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.93,
+  "url": null,
+  "detail": {
+   "field": "proposed_dos",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0026",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "24NOV 2026",
+  "bbox": [
+   0.6728723415798611,
+   0.14314516194661459,
+   0.7785904405381945,
+   0.15776209513346354
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.967,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "proposed_dos",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0027",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "2 days (1 night post-op)",
+  "bbox": [
+   0.64,
+   0.27,
+   0.76,
+   0.288
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "expected_los_days",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0028",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "2 days (1 night post-op)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "expected_los_days",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0029",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Twin sharing",
+  "bbox": [
+   0.27,
+   0.308,
+   0.335,
+   0.322
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "field": "room_category",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0030",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Twin sharing",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "room_category",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0031",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Spinal + adductor canal block",
+  "bbox": [
+   0.64,
+   0.256,
+   0.787,
+   0.272
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "field": "anaesthesia",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0032",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Spinal + adductor canal block",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "anaesthesia",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0033",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Complete ACL tear with complex medial meniscus tear — Right knee",
+  "bbox": [
+   0.27,
+   0.228,
+   0.585,
+   0.255
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.92,
+  "url": null,
+  "detail": {
+   "field": "diagnosis_text",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0034",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Complete ACL tear with complex medial meniscus tear — Right knee",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "diagnosis_text",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0035",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Arthroscopic ACL reconstruction + partial medial meniscectomy — Right knee",
+  "bbox": [
+   0.27,
+   0.248,
+   0.65,
+   0.273
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.92,
+  "url": null,
+  "detail": {
+   "field": "procedure_text",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0036",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Graft: ST-G hamstring autograft (R)",
+  "bbox": [
+   0.255,
+   0.372,
+   0.535,
+   0.405
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "field": "graft",
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0037",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Graft: ST-G hamstring autograft (R)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "graft",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0038",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "₹ 4,50,000.00",
+  "bbox": [
+   0.76,
+   0.423,
+   0.868,
+   0.44
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "field": "total_paise",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0039",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "4,50,000.00",
+  "bbox": [
+   0.7593085394965278,
+   0.421875,
+   0.8696808810763889,
+   0.4400201416015625
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.937,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "total_paise",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0040",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Estimate valid for 30 days from the date of issue.",
+  "bbox": [
+   0.123,
+   0.623,
+   0.365,
+   0.642
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.93,
+  "url": null,
+  "detail": {
+   "field": "validity_days",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0041",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Estimate valid for 30 days from the date of issue.",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "validity_days",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0042",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Arthroscopically aided anterior cruciate ligament (ACL) reconstruction",
+  "bbox": [
+   0.13,
+   0.33,
+   0.87,
+   0.415
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.92,
+  "url": null,
+  "detail": {
+   "line": "Arthroscopically aided anterior cruciate ligament (ACL) reconstruction"
+  }
+ },
+ {
+  "id": "ev-0043",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "3,50,000.00",
+  "bbox": [
+   0.7712765842013889,
+   0.3311491902669271,
+   0.8617021484375,
+   0.34727823893229165
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.958,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "Arthroscopically aided anterior cruciate / amount_final",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0044",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "29888",
+  "bbox": [
+   0.1875,
+   0.3598790283203125,
+   0.23404256184895833,
+   0.375
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.999,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "Arthroscopically aided anterior cruciate / code_on_document",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0045",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Arthroscopy, knee, surgical; with meniscectomy (medial)",
+  "bbox": [
+   0.13,
+   0.39,
+   0.872,
+   0.445
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.92,
+  "url": null,
+  "detail": {
+   "line": "Arthroscopy, knee, surgical; with meniscectomy (medial)"
+  }
+ },
+ {
+  "id": "ev-0046",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "1,00,000.00",
+  "bbox": [
+   0.7732712673611111,
+   0.3881048177083333,
+   0.8670212673611111,
+   0.40625
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.963,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "Arthroscopy, knee, surgical; with menisc / amount_final",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0047",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "29881",
+  "bbox": [
+   0.18550531684027777,
+   0.41834676106770835,
+   0.2300531955295139,
+   0.43195564778645834
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.999,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "Arthroscopy, knee, surgical; with menisc / code_on_document",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0048",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Complete ACL tear",
+  "bbox": [
+   0.27,
+   0.24,
+   0.37,
+   0.255
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "finding": "Complete ACL tear",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0049",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Complete ACL tear",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding Complete ACL tear",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0050",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "complex medial meniscus tear",
+  "bbox": [
+   0.37,
+   0.232,
+   0.535,
+   0.248
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "finding": "complex medial meniscus tear",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0051",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "complex medial meniscus tear",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding complex medial meniscus tear",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0052",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Graft: ST-G hamstring autograft (R)",
+  "bbox": [
+   0.255,
+   0.372,
+   0.535,
+   0.405
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0053",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Graft: ST-G hamstring autograft (R)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0054",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "← brace approx ₹ 8,500 extra",
+  "bbox": [
+   0.708,
+   0.512,
+   0.908,
+   0.532
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0055",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Pt has dual cover — TPA desk to confirm primary before filing.",
+  "bbox": [
+   0.393,
+   0.772,
+   0.913,
+   0.82
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0056",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "Pt has dual cover — TPA desk to confirm primary before filing.",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0057",
+  "kind": "document",
+  "source": "surgeon_estimate.jpg",
+  "page": 1,
+  "quote": "DOS 15/12 tentative — after pre-auth approval. VD",
+  "bbox": [
+   0.393,
+   0.803,
+   0.813,
+   0.842
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0058",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "MR. AARAV SEN",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.97,
+  "url": null,
+  "detail": {
+   "field": "patient_name",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0059",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "MR. AARAV SEN",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "patient_name"
+  }
+ },
+ {
+  "id": "ev-0060",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "DOB 14-Mar-1990",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.97,
+  "url": null,
+  "detail": {
+   "field": "dob",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0061",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "DOB 14-Mar-1990",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "dob"
+  }
+ },
+ {
+  "id": "ev-0062",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "AID-0076213",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.98,
+  "url": null,
+  "detail": {
+   "field": "uhid",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0063",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "AID-0076213",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "uhid"
+  }
+ },
+ {
+  "id": "ev-0064",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "MR26-118294",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.98,
+  "url": null,
+  "detail": {
+   "field": "accession",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0065",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "MR26-118294",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "accession"
+  }
+ },
+ {
+  "id": "ev-0066",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "21-Nov-2026  16:05",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.95,
+  "url": null,
+  "detail": {
+   "field": "study_date",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0067",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "21-Nov-2026  16:05",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "study_date"
+  }
+ },
+ {
+  "id": "ev-0068",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "21-Nov-2026  18:42",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.95,
+  "url": null,
+  "detail": {
+   "field": "report_date",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0069",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "21-Nov-2026  18:42",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "report_date"
+  }
+ },
+ {
+  "id": "ev-0070",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "MR — 3.0 T, 16-ch knee coil",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.95,
+  "url": null,
+  "detail": {
+   "field": "modality",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0071",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "MR — 3.0 T, 16-ch knee coil",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "modality"
+  }
+ },
+ {
+  "id": "ev-0072",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "KNEE — RIGHT",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.97,
+  "url": null,
+  "detail": {
+   "field": "body_part",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0073",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "KNEE — RIGHT",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "body_part"
+  }
+ },
+ {
+  "id": "ev-0074",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "KNEE — RIGHT",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.97,
+  "url": null,
+  "detail": {
+   "field": "laterality",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0075",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "KNEE — RIGHT",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "laterality"
+  }
+ },
+ {
+  "id": "ev-0076",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No intravenous contrast was administered.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.97,
+  "url": null,
+  "detail": {
+   "field": "contrast",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0077",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No intravenous contrast was administered.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "contrast"
+  }
+ },
+ {
+  "id": "ev-0078",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "DR. VIKRAM DESHPANDE, MS (ORTHO)",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.96,
+  "url": null,
+  "detail": {
+   "field": "referring_physician",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0079",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "DR. VIKRAM DESHPANDE, MS (ORTHO)",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "referring_physician"
+  }
+ },
+ {
+  "id": "ev-0080",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Dr. Ananya Rao",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.96,
+  "url": null,
+  "detail": {
+   "field": "radiologist",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0081",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Dr. Ananya Rao",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "radiologist"
+  }
+ },
+ {
+  "id": "ev-0082",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "08-Nov-2026",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "field": "date_of_injury",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0083",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "08-Nov-2026",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "date_of_injury"
+  }
+ },
+ {
+  "id": "ev-0084",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Twisting (non-contact pivoting) injury to the right knee while playing football",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.92,
+  "url": null,
+  "detail": {
+   "field": "mechanism",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0085",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Twisting (non-contact pivoting) injury to the right knee while playing football",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "mechanism"
+  }
+ },
+ {
+  "id": "ev-0086",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Complete (full-thickness) tear of the anterior cruciate ligament (ACL) with empty-notch sign",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "field": "impression",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0087",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Complete (full-thickness) tear of the anterior cruciate ligament (ACL) with empty-notch sign",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "impression"
+  }
+ },
+ {
+  "id": "ev-0088",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Date: 10/11/26",
+  "bbox": [
+   0.7,
+   0.2,
+   0.9,
+   0.225
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "referral_date",
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0089",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Date: 10/11/26",
+  "bbox": [
+   0.7015437392795884,
+   0.1987915407854985,
+   0.902229845626072,
+   0.22477341389728098
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.977,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "referral_date",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0090",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Complete (full-thickness) tear of the anterior cruciate ligament (ACL)",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.96,
+  "url": null,
+  "detail": {
+   "finding": "ACL complete tear",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0091",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Complete (full-thickness) tear of the anterior cruciate ligament (ACL)",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding ACL complete tear"
+  }
+ },
+ {
+  "id": "ev-0092",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "“empty notch” sign",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.93,
+  "url": null,
+  "detail": {
+   "finding": "empty notch sign",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0093",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "“empty notch” sign",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding empty notch sign"
+  }
+ },
+ {
+  "id": "ev-0094",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Anterior tibial translation of approximately 7 mm",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.92,
+  "url": null,
+  "detail": {
+   "finding": "anterior tibial translation ~7 mm",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0095",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Anterior tibial translation of approximately 7 mm",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding anterior tibial translation ~7"
+  }
+ },
+ {
+  "id": "ev-0096",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "uncovering of the posterior horn of the lateral meniscus",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "finding": "uncovering of posterior horn of lateral meniscus",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0097",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "uncovering of the posterior horn of the lateral meniscus",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding uncovering of posterior horn o"
+  }
+ },
+ {
+  "id": "ev-0098",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Intact, with normal low signal intensity. No tear.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.93,
+  "url": null,
+  "detail": {
+   "finding": "PCL tear",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0099",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Intact, with normal low signal intensity. No tear.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding PCL tear"
+  }
+ },
+ {
+  "id": "ev-0100",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Mild buckling as described above.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "finding": "PCL mild buckling",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0101",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Mild buckling as described above.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding PCL mild buckling"
+  }
+ },
+ {
+  "id": "ev-0102",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Grade I MCL sprain.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "finding": "MCL grade I sprain",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0103",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Grade I MCL sprain.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding MCL grade I sprain"
+  }
+ },
+ {
+  "id": "ev-0104",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "LCL, biceps femoris tendon, popliteus tendon and popliteofibular ligament\nare intact.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "finding": "LCL / posterolateral corner injury",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0105",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "LCL, biceps femoris tendon, popliteus tendon and popliteofibular ligament\nare intact.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding LCL / posterolateral corner in"
+  }
+ },
+ {
+  "id": "ev-0106",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Complex tear of the posterior horn and body of the medial meniscus",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.95,
+  "url": null,
+  "detail": {
+   "finding": "medial meniscus complex tear, posterior horn and body",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0107",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Complex tear of the posterior horn and body of the medial meniscus",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding medial meniscus complex tear, "
+  }
+ },
+ {
+  "id": "ev-0108",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No displaced meniscal fragment",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.92,
+  "url": null,
+  "detail": {
+   "finding": "displaced meniscal fragment",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0109",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No displaced meniscal fragment",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding displaced meniscal fragment"
+  }
+ },
+ {
+  "id": "ev-0110",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "no bucket-handle component",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.92,
+  "url": null,
+  "detail": {
+   "finding": "bucket-handle component",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0111",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "no bucket-handle component",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding bucket-handle component"
+  }
+ },
+ {
+  "id": "ev-0112",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "The meniscocapsular junction is intact.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "finding": "meniscocapsular junction injury",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0113",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "The meniscocapsular junction is intact.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding meniscocapsular junction injur"
+  }
+ },
+ {
+  "id": "ev-0114",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Normal morphology and signal. No tear.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.93,
+  "url": null,
+  "detail": {
+   "finding": "lateral meniscus tear",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0115",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Normal morphology and signal. No tear.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding lateral meniscus tear"
+  }
+ },
+ {
+  "id": "ev-0116",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Kissing bone contusions of the lateral femoral condyle and posterolateral tibial plateau",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "finding": "kissing bone contusions lateral femoral condyle and posterolateral tibial plateau",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0117",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 2,
+  "quote": "Kissing bone contusions of the lateral femoral condyle and posterolateral tibial plateau",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding kissing bone contusions latera"
+  }
+ },
+ {
+  "id": "ev-0118",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No fracture line is seen.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "finding": "fracture",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0119",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No fracture line is seen.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding fracture"
+  }
+ },
+ {
+  "id": "ev-0120",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No osteochondral defect.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.93,
+  "url": null,
+  "detail": {
+   "finding": "osteochondral defect",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0121",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No osteochondral defect.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding osteochondral defect"
+  }
+ },
+ {
+  "id": "ev-0122",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No Segond fracture.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.93,
+  "url": null,
+  "detail": {
+   "finding": "Segond fracture",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0123",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No Segond fracture.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding Segond fracture"
+  }
+ },
+ {
+  "id": "ev-0124",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No full-thickness chondral defect.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.92,
+  "url": null,
+  "detail": {
+   "finding": "full-thickness chondral defect",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0125",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No full-thickness chondral defect.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding full-thickness chondral defect"
+  }
+ },
+ {
+  "id": "ev-0126",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Quadriceps and patellar tendons are intact.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "finding": "quadriceps and patellar tendon injury",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0127",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Quadriceps and patellar tendons are intact.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding quadriceps and patellar tendon"
+  }
+ },
+ {
+  "id": "ev-0128",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "the medial patellofemoral\nligament is intact.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "finding": "medial patellofemoral ligament injury",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0129",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "the medial patellofemoral\nligament is intact.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding medial patellofemoral ligament"
+  }
+ },
+ {
+  "id": "ev-0130",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Moderate joint effusion.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "finding": "moderate joint effusion",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0131",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Moderate joint effusion.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding moderate joint effusion"
+  }
+ },
+ {
+  "id": "ev-0132",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Mild oedema in Hoffa’s fat pad.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "finding": "Hoffa's fat pad oedema",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0133",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Mild oedema in Hoffa’s fat pad.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding Hoffa's fat pad oedema"
+  }
+ },
+ {
+  "id": "ev-0134",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No loose body.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.94,
+  "url": null,
+  "detail": {
+   "finding": "loose body",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0135",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No loose body.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding loose body"
+  }
+ },
+ {
+  "id": "ev-0136",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No popliteal (Baker’s) cyst.",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.93,
+  "url": null,
+  "detail": {
+   "finding": "Baker's cyst",
+   "negated": true
+  }
+ },
+ {
+  "id": "ev-0137",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "No popliteal (Baker’s) cyst.",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding Baker's cyst"
+  }
+ },
+ {
+  "id": "ev-0138",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Twisting (non-contact pivoting) injury to the right knee while playing football",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "finding": "twisting non-contact football injury",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0139",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "Twisting (non-contact pivoting) injury to the right knee while playing football",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding twisting non-contact football "
+  }
+ },
+ {
+  "id": "ev-0140",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "recurrent\nepisodes of the knee giving way",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "finding": "knee giving way",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0141",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "recurrent\nepisodes of the knee giving way",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding knee giving way"
+  }
+ },
+ {
+  "id": "ev-0142",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "reported as showing no fracture",
+  "bbox": null,
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.86,
+  "url": null,
+  "detail": {
+   "finding": "prior X-ray no fracture",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0143",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 1,
+  "quote": "reported as showing no fracture",
+  "bbox": null,
+  "method": "pdf-text",
+  "confidence": 1.0,
+  "url": null,
+  "detail": {
+   "check": "quote_substring",
+   "target": "finding prior X-ray no fracture"
+  }
+ },
+ {
+  "id": "ev-0144",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "R knee pain, swelling, \"giving way\"x 2 days",
+  "bbox": [
+   0.125,
+   0.265,
+   0.62,
+   0.29
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "finding": "knee pain, swelling, giving way x 2 days",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0145",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "R knee pain, swelling, \"giving way\"x 2 days",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding knee pain, swelling, giving wa",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0146",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "football inj. 8/11 – twisting, non-contact",
+  "bbox": [
+   0.14,
+   0.3,
+   0.6,
+   0.33
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "finding": "football injury, twisting, non-contact",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0147",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Football inj. 8/11 - twisting, non-contact, heard \"pop\"",
+  "bbox": [
+   0.14065180102915953,
+   0.2972809667673716,
+   0.7667238421955404,
+   0.3323262839879154
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.944,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "finding football injury, twisting, non",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0148",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "heard \"pop\"",
+  "bbox": [
+   0.6,
+   0.3,
+   0.77,
+   0.33
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "finding": "heard pop",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0149",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "heard \"pop\"",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding heard pop",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0150",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Effusion ++",
+  "bbox": [
+   0.1,
+   0.345,
+   0.29,
+   0.37
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "finding": "Effusion ++",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0151",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "ROM 10° – 90° (painful)",
+  "bbox": [
+   0.3,
+   0.345,
+   0.59,
+   0.37
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "finding": "ROM 10°-90° (painful)",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0152",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "ROM 10° – 90° (painful)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding ROM 10°-90° (painful)",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0153",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Lachman +ve (Gr 2, soft end-pt)",
+  "bbox": [
+   0.17,
+   0.38,
+   0.55,
+   0.405
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "finding": "Lachman positive, grade 2, soft end-point",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0154",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Lachman +ve (Gr 2, soft end-pt)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding Lachman positive, grade 2, sof",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0155",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Ant. drawer +ve",
+  "bbox": [
+   0.17,
+   0.415,
+   0.36,
+   0.44
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "finding": "Anterior drawer positive",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0156",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Pivot shift – guarding",
+  "bbox": [
+   0.38,
+   0.415,
+   0.64,
+   0.445
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.75,
+  "url": null,
+  "detail": {
+   "finding": "Pivot shift - guarding",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0157",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Pivot shift – guarding",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding Pivot shift - guarding",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0158",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "McMurray (med) +ve",
+  "bbox": [
+   0.17,
+   0.453,
+   0.42,
+   0.477
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "finding": "McMurray (medial) positive",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0159",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "McMurray (med) +ve",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding McMurray (medial) positive",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0160",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "med. JLT +",
+  "bbox": [
+   0.43,
+   0.453,
+   0.56,
+   0.477
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "finding": "medial joint-line tenderness",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0161",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "med. JLT +",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding medial joint-line tenderness",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0162",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "? ACL tear (R)",
+  "bbox": [
+   0.08,
+   0.5,
+   0.33,
+   0.525
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "finding": "? ACL tear",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0163",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "? ACL tear (R)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding ? ACL tear",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0164",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "± med. meniscus tear",
+  "bbox": [
+   0.33,
+   0.505,
+   0.59,
+   0.53
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "finding": "± medial meniscus tear",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0165",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "± med. meniscus tear",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding ± medial meniscus tear",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0166",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Date: 10/11/26",
+  "bbox": [
+   0.7,
+   0.2,
+   0.9,
+   0.225
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0167",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Date: 10/11/26",
+  "bbox": [
+   0.7015437392795884,
+   0.1987915407854985,
+   0.902229845626072,
+   0.22477341389728098
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.977,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0168",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Mr. Aarav Sen 36 / M",
+  "bbox": [
+   0.145,
+   0.22,
+   0.46,
+   0.25
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0169",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Mr. Aarav Sen 36 / M",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0170",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "c/o: R knee pain, swelling, \"giving way\"x 2 days",
+  "bbox": [
+   0.08,
+   0.265,
+   0.62,
+   0.29
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0171",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "c/o: R knee pain, swelling, \"giving way\"x 2 days",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0172",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "football inj. 8/11 – twisting, non-contact, heard \"pop\"",
+  "bbox": [
+   0.14,
+   0.3,
+   0.77,
+   0.33
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0173",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Football inj. 8/11 - twisting, non-contact, heard \"pop\"",
+  "bbox": [
+   0.14065180102915953,
+   0.2972809667673716,
+   0.7667238421955404,
+   0.3323262839879154
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.944,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0174",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "O/E: Effusion ++, ROM 10° – 90° (painful)",
+  "bbox": [
+   0.08,
+   0.345,
+   0.59,
+   0.37
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0175",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Lachman +ve (Gr 2, soft end-pt)",
+  "bbox": [
+   0.17,
+   0.38,
+   0.55,
+   0.405
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0176",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Lachman +ve (Gr 2, soft end-pt)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0177",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Ant. drawer +ve · Pivot shift – guarding",
+  "bbox": [
+   0.17,
+   0.415,
+   0.64,
+   0.445
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0178",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "McMurray (med) +ve, med. JLT +",
+  "bbox": [
+   0.17,
+   0.453,
+   0.56,
+   0.477
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0179",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "McMurray (med) +ve, med. JLT +",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0180",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Imp: ? ACL tear (R) ± med. meniscus tear",
+  "bbox": [
+   0.08,
+   0.5,
+   0.59,
+   0.53
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0181",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Imp: ? ACL tear (R) ± med. meniscus tear",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0182",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Adv. MRI R knee (plain) – urgent",
+  "bbox": [
+   0.08,
+   0.545,
+   0.5,
+   0.575
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0183",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Adv. MRI R knee (plain) – urgent",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0184",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Knee brace, cryo, T. Etoricoxib 90 OD x 5d",
+  "bbox": [
+   0.17,
+   0.585,
+   0.67,
+   0.61
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0185",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Review with MRI → plan arthroscopy",
+  "bbox": [
+   0.17,
+   0.62,
+   0.62,
+   0.645
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0186",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "Review with MRI → plan arthroscopy",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0187",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "VDeshpande",
+  "bbox": [
+   0.6,
+   0.7,
+   0.89,
+   0.77
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.7,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0188",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "VDeshpande",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0189",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "(Dr. V. Deshpande)",
+  "bbox": [
+   0.65,
+   0.785,
+   0.83,
+   0.81
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0190",
+  "kind": "document",
+  "source": "aarav_mri_report.pdf",
+  "page": 3,
+  "quote": "(Dr. V. Deshpande)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0191",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Mrs. Priya Sen",
+  "bbox": [
+   0.235,
+   0.197,
+   0.325,
+   0.212
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.97,
+  "url": null,
+  "detail": {
+   "field": "patient_name",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0192",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Mrs. Priya Sen",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "patient_name",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0193",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "KPS/26-27/1184",
+  "bbox": [
+   0.17,
+   0.142,
+   0.272,
+   0.156
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.96,
+  "url": null,
+  "detail": {
+   "field": "invoice_number",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0194",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "InvoiceNo.:KPS/26-27/1184",
+  "bbox": [
+   0.09305555455824908,
+   0.13760080397503932,
+   0.27361110911649816,
+   0.15574596732917323
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.969,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "invoice_number",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0195",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "29/11/2026",
+  "bbox": [
+   0.853,
+   0.15,
+   0.928,
+   0.164
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.96,
+  "url": null,
+  "detail": {
+   "field": "invoice_date",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0196",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Date:29/11/2026",
+  "bbox": [
+   0.8180555635340073,
+   0.14818549006240173,
+   0.9298611270680147,
+   0.16179435937909462
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.983,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "invoice_date",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0197",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Physiotherapy & Spine Rehab Centre",
+  "bbox": [
+   0.19,
+   0.084,
+   0.45,
+   0.1
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "provider_name",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0198",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Physiotherapy & Spine Rehab Centre",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "provider_name",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0199",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Dr. Neha Kulkarni (PT)",
+  "bbox": [
+   0.672,
+   0.276,
+   0.82,
+   0.292
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.96,
+  "url": null,
+  "detail": {
+   "field": "treating_therapist",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0200",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Dr. Neha Kulkarni (PT)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "treating_therapist",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0201",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Dr. Sameer Joshi, MS (Ortho)",
+  "bbox": [
+   0.672,
+   0.244,
+   0.845,
+   0.26
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.96,
+  "url": null,
+  "detail": {
+   "field": "referring_physician",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0202",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Dr. Sameer Joshi, MS (Ortho)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "referring_physician",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0203",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Insurer1 — Plan A (corporate)",
+  "bbox": [
+   0.235,
+   0.312,
+   0.475,
+   0.332
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "field": "insurer_written",
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0204",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "INS1-GMC-448812 / 01 (self)",
+  "bbox": [
+   0.672,
+   0.317,
+   0.915,
+   0.337
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.82,
+  "url": null,
+  "detail": {
+   "field": "member_id_written",
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0205",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "INS1-GMC-448812/01(self)",
+  "bbox": [
+   0.6701388729319853,
+   0.3155241960249607,
+   0.9131944364659926,
+   0.33669356819968554
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.912,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "member_id_written",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0206",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "PAYMENT PENDING",
+  "bbox": [
+   0.59,
+   0.735,
+   0.905,
+   0.79
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.95,
+  "url": null,
+  "detail": {
+   "field": "payment_status",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0207",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "PAYMENT PENDING",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "payment_status",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0208",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "32,700.00",
+  "bbox": [
+   0.82,
+   0.604,
+   0.915,
+   0.62
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "total_printed_paise",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0209",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "-32,700.00",
+  "bbox": [
+   0.8243055635340073,
+   0.5221774375163785,
+   0.9145833812040441,
+   0.5383064829828355
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.959,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "total_printed_paise",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0210",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "₹ 30,000/-",
+  "bbox": [
+   0.755,
+   0.632,
+   0.91,
+   0.664
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.92,
+  "url": null,
+  "detail": {
+   "field": "total_final_paise",
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0211",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "3,000.00",
+  "bbox": [
+   0.722916690602022,
+   0.3881048494414963,
+   0.7958333812040441,
+   0.40322582956629976
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.98,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "total_final_paise",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0212",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "0.00",
+  "bbox": [
+   0.87,
+   0.586,
+   0.91,
+   0.6
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "amount_received_paise",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0213",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "0.00",
+  "bbox": [
+   0.872916690602022,
+   0.5448588693166929,
+   0.9118055635340073,
+   0.5584677386333857
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.995,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "amount_received_paise",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0214",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "03/11/2026",
+  "bbox": [
+   0.234,
+   0.294,
+   0.307,
+   0.308
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.95,
+  "url": null,
+  "detail": {
+   "field": "period_start",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0215",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "03/11/2026-28/11/2026",
+  "bbox": [
+   0.2319444544175092,
+   0.2928427386333857,
+   0.3902777817670037,
+   0.30796371875818923
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.997,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "period_start",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0216",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "28/11/2026",
+  "bbox": [
+   0.313,
+   0.294,
+   0.388,
+   0.308
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.95,
+  "url": null,
+  "detail": {
+   "field": "period_end",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0217",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "03/11/2026-28/11/2026",
+  "bbox": [
+   0.2319444544175092,
+   0.2928427386333857,
+   0.3902777817670037,
+   0.30796371875818923
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.997,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "period_end",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0218",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Therapy sessions: 05/11, 07/11, 10/11, 12/11, 14/11, 17/11, 19/11, 21/11, 24/11,",
+  "bbox": [
+   0.097,
+   0.551,
+   0.55,
+   0.583
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "field": "dates_of_service",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0219",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "19/11",
+  "bbox": [
+   0.436,
+   0.557,
+   0.471,
+   0.57
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "field": "cancelled_dates",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0220",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Low back pain",
+  "bbox": [
+   0.234,
+   0.272,
+   0.32,
+   0.287
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.96,
+  "url": null,
+  "detail": {
+   "field": "chief_complaint",
+   "handwritten": false
+  }
+ },
+ {
+  "id": "ev-0221",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Low back pain",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "chief_complaint",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0222",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Dx for claim: chronic low back pain (mech.) ~6 mths",
+  "bbox": [
+   0.097,
+   0.617,
+   0.505,
+   0.638
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "field": "diagnosis_text",
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0223",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Dx for claim: chronic low back pain (mech.) ~6 mths",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "diagnosis_text",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0224",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Physiotherapy Evaluation — initial assessment",
+  "bbox": [
+   0.09,
+   0.38,
+   0.92,
+   0.415
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.95,
+  "url": null,
+  "detail": {
+   "line": "Physiotherapy Evaluation — initial assessment"
+  }
+ },
+ {
+  "id": "ev-0225",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "3,000.00",
+  "bbox": [
+   0.722916690602022,
+   0.3881048494414963,
+   0.7958333812040441,
+   0.40322582956629976
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.98,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "Physiotherapy Evaluation — initial asses / amount_final",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0226",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "3,000.00",
+  "bbox": [
+   0.722916690602022,
+   0.3881048494414963,
+   0.7958333812040441,
+   0.40322582956629976
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.98,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "Physiotherapy Evaluation — initial asses / amount_printed",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0227",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Therapeutic Exercise — supervised, 45 min",
+  "bbox": [
+   0.09,
+   0.42,
+   0.92,
+   0.455
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "line": "Therapeutic Exercise — supervised, 45 min"
+  }
+ },
+ {
+  "id": "ev-0228",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "2,400.00",
+  "bbox": [
+   0.7222222541360294,
+   0.42741937217472487,
+   0.7951388729319853,
+   0.44304434658346437
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.988,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "Therapeutic Exercise — supervised, 45 mi / amount_final",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0229",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "-26,400.00",
+  "bbox": [
+   0.8333333812040441,
+   0.42741937217472487,
+   0.9180555635340073,
+   0.44304434658346437
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.961,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "Therapeutic Exercise — supervised, 45 mi / amount_printed",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0230",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Moist Heat Pack — lumbar, 15 min",
+  "bbox": [
+   0.09,
+   0.465,
+   0.92,
+   0.5
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "line": "Moist Heat Pack — lumbar, 15 min"
+  }
+ },
+ {
+  "id": "ev-0231",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "3,300.00",
+  "bbox": [
+   0.8423611270680147,
+   0.4737903522995283,
+   0.9166666906020221,
+   0.4884072613666143
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.969,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "Moist Heat Pack — lumbar, 15 min / amount_printed",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0232",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Low back pain",
+  "bbox": [
+   0.234,
+   0.272,
+   0.32,
+   0.287
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "finding": "Low back pain",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0233",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Low back pain",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding Low back pain",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0234",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "chronic low back pain (mech.)",
+  "bbox": [
+   0.205,
+   0.617,
+   0.43,
+   0.638
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "finding": "chronic low back pain (mechanical)",
+   "negated": false
+  }
+ },
+ {
+  "id": "ev-0235",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "chronic low back pain (mech.)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "finding chronic low back pain (mechani",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0236",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Orig. + Rx copy given to pt. 29/11",
+  "bbox": [
+   0.705,
+   0.035,
+   0.975,
+   0.058
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0237",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Amount in words:Rapees Thirty-Two Thousand Seven Hundred Only- Rs. Thirty thousand only — RK 29/11",
+  "bbox": [
+   0.07986110911649816,
+   0.6638104772667714,
+   0.8069444364659927,
+   0.6854838693166929
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.945,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0238",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Reimb. (ins. claim)",
+  "bbox": [
+   0.672,
+   0.293,
+   0.828,
+   0.312
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0239",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Reimb. (ins. claim)",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0240",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Insurer1 — Plan A (corporate)",
+  "bbox": [
+   0.235,
+   0.312,
+   0.475,
+   0.332
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0241",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "INS1-GMC-448812 / 01 (self)",
+  "bbox": [
+   0.672,
+   0.317,
+   0.915,
+   0.337
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.82,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0242",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "INS1-GMC-448812/01(self)",
+  "bbox": [
+   0.6701388729319853,
+   0.3155241960249607,
+   0.9131944364659926,
+   0.33669356819968554
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.912,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0243",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "10",
+  "bbox": [
+   0.62,
+   0.43,
+   0.675,
+   0.448
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0244",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "24,000/-",
+  "bbox": [
+   0.835,
+   0.438,
+   0.915,
+   0.456
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0245",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "2,400.00",
+  "bbox": [
+   0.7222222541360294,
+   0.42741937217472487,
+   0.7951388729319853,
+   0.44304434658346437
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.988,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0246",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "10",
+  "bbox": [
+   0.62,
+   0.473,
+   0.672,
+   0.49
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0247",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "3,000/-",
+  "bbox": [
+   0.84,
+   0.484,
+   0.912,
+   0.5
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0248",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "19/11 — pt. absent, not charged. RK",
+  "bbox": [
+   0.263,
+   0.583,
+   0.54,
+   0.6
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0249",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Dx for claim: chronic low back pain (mech.) ~6 mths",
+  "bbox": [
+   0.097,
+   0.617,
+   0.505,
+   0.638
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0250",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Dx for claim: chronic low back pain (mech.) ~6 mths",
+  "bbox": null,
+  "method": "ocr:rapidocr",
+  "confidence": 0.8,
+  "url": null,
+  "detail": {
+   "check": "ocr_text",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0251",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "₹ 30,000/-",
+  "bbox": [
+   0.755,
+   0.632,
+   0.91,
+   0.664
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.9,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0252",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "3,000.00",
+  "bbox": [
+   0.722916690602022,
+   0.3881048494414963,
+   0.7958333812040441,
+   0.40322582956629976
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.98,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0253",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Rs. Thirty thousand only — RK 29/11",
+  "bbox": [
+   0.49,
+   0.666,
+   0.808,
+   0.686
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.88,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0254",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Amount in words:Rapees Thirty-Two Thousand Seven Hundred Only- Rs. Thirty thousand only — RK 29/11",
+  "bbox": [
+   0.07986110911649816,
+   0.6638104772667714,
+   0.8069444364659927,
+   0.6854838693166929
+  ],
+  "method": "ocr:rapidocr",
+  "confidence": 0.945,
+  "url": null,
+  "detail": {
+   "check": "ocr_digits",
+   "target": "handwritten note",
+   "agrees": true
+  }
+ },
+ {
+  "id": "ev-0255",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "Pt. claiming from Insurer1 (Plan A, self) — will clear bal. after settlement.",
+  "bbox": [
+   0.09,
+   0.722,
+   0.575,
+   0.758
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ },
+ {
+  "id": "ev-0256",
+  "kind": "document",
+  "source": "priya_pt_invoice.png",
+  "page": 1,
+  "quote": "F/up call 15/12. — Rekha K. (billing)",
+  "bbox": [
+   0.09,
+   0.764,
+   0.395,
+   0.785
+  ],
+  "method": "vision:claude-opus-5-5",
+  "confidence": 0.85,
+  "url": null,
+  "detail": {
+   "handwritten": true
+  }
+ }
+]
