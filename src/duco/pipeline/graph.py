@@ -267,11 +267,8 @@ def _household_from_yaml(settings: Settings) -> Household:
     try:
         from ..cob.plans import load_household_yaml
 
-        try:
-            return load_household_yaml()
-        except TypeError:
-            return load_household_yaml(settings.plans_dir / "household.yaml")
-    except (ImportError, AttributeError, NotImplementedError, TypeError):
+        return load_household_yaml(settings.plans_dir / "household.yaml")
+    except (ImportError, AttributeError, NotImplementedError):
         data = yaml.safe_load((settings.plans_dir / "household.yaml").read_text())
         return Household.model_validate(data)
 
@@ -469,8 +466,8 @@ def _plan_from_yaml(settings: Settings, plan_id: str) -> PlanSchedule:
     try:
         from ..cob.plans import load_plan_yaml
 
-        return load_plan_yaml(plan_id)
-    except (ImportError, AttributeError, NotImplementedError, TypeError):
+        return load_plan_yaml(settings.plans_dir / f"{plan_id}.yaml")
+    except (ImportError, AttributeError, NotImplementedError):
         return PlanSchedule.model_validate(yaml.safe_load((settings.plans_dir / f"{plan_id}.yaml").read_text()))
 
 
