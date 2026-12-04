@@ -97,14 +97,14 @@ Each run writes `out/runs/<run_id>/`, and `out/runs/latest` points to the newest
 | `briefing/` | `briefing_en-IN.txt/.wav` and `briefing_hi-IN.txt/.wav` |
 
 Without `CLAUDE_API`, extraction runs OCR-only, values are marked "needs confirmation" and each
-document carries an `LLM_DEGRADED` issue. Without `SARVAM_API`, briefings are `text_only`. Both
+image or PDF document carries an `LLM_DEGRADED` issue. Without `SARVAM_API`, briefings are `text_only`. Both
 emit `degraded` trace events.
 
 ## How it maps to the rubric
 
 | Area | What to look at | Code | Where to see it |
 |---|---|---|---|
-| **Agentic (40%)** | LangGraph state graph with conditional routing; bounded validate ⇄ reextract loop; human-review interrupt; parallel fan-out per plan; parallel outputs; resilient tool use (retry, breaker, stale cache); scenario planning over 2^n claim orders; self-verification with regeneration; checkpoint and resume | `pipeline/graph.py`, `insurers/client.py`, `validation/reconcile.py`, `verify.py`, `cob/engine.py` | Trace kinds `decision`, `tool_call`, `retry`, `circuit_open`, `fallback`, `reextract`, `validation_fail`, `verifier_fail`, `verifier_pass`, `user_question`; dashboard **Agent trace** |
+| **Agentic (40%)** | LangGraph state graph with conditional routing; bounded validate ⇄ reextract loop; human-review interrupt; parallel fan-out per plan; parallel outputs; resilient tool use (retry, breaker, stale cache); scenario planning over 2^n claim orders; self-verification with regeneration; checkpoint and resume | `pipeline/graph.py`, `insurers/client.py`, `validation/reconcile.py`, `verify.py`, `cob/engine.py` | Default `demo` run: trace kinds `decision`, `tool_call`, `llm_call`, `retry`, `validation_fail`, `verifier_pass`. Under faults or in the tests named below: `circuit_open`, `fallback`, `degraded`, `reextract`, `verifier_fail`, `user_question`. Dashboard **Agent trace** |
 | **Multi-modal (20%)** | Per-page routing (PDF text layer or image); OpenCV quad-warp, deskew and CLAHE; Claude vision with RapidOCR as an independent second reader; crop-and-zoom re-reads; handwriting, strike-through corrections and negated findings; outputs as HTML/PDF letters, WAV audio in two languages, and a Sankey cost flow | `intake/media.py`, `intake/extract.py`, `intake/grounding.py`, `letters/pdf.py`, `briefing/` | Dashboard **Documents & evidence** (quote and page per value), **Audio briefing**, **Cost flow** |
 | **INR math and compliance (20%)** | Integer paise with half-up rounding; rules as data with clause ids; chronological accumulators; cross-plan deductible credit; Q4 carryover; OOP cap; physio limits; family floater; IRDAI para 18(a) and NAIC Model 120; CPT/ICD-10-CM, NCCI and 8-minute rule from a sourced knowledge base | `money.py`, `cob/engine.py`, `data/plans/`, `data/knowledge/`, `validation/claims.py` | Dashboard **Claims & COB** (step tables with clause ids), **Assumptions**; `tests/cob/` |
 | **Aesthetics of outputs (20%)** | No-build SPA with eight views; Sankey; A4 print-styled letters; Indian digit grouping (₹4,50,000) in every output; spoken amounts in Indian words (lakh, thousand) | `web/static/`, `letters/letter.html.j2`, `briefing/words.py` | [Screenshots](#outputs) |
@@ -180,10 +180,10 @@ validation of every response, tenacity retries (4 attempts, exponential backoff 
 | Insurer down | Last-known-good cache labelled stale plus an `Issue`; with no cache, the node falls back to `data/plans/*.yaml` | `degraded`, `fallback`, `RunResult.degradations` | `test_stale_cache_fallback_and_submit_refuses`, `test_gateway_missing_falls_back_to_local_plan_files` |
 | Pre-auth when data is stale | Never submitted on cached data; letter kept as `draft_not_submitted` | `decision`, `fallback`, letter status | `test_submit_preauth_never_uses_cache_when_insurer_down`, `test_insurer_down_keeps_draft` |
 | Duplicate submission | `Idempotency-Key` = SHA-256 of plan, member, sorted CPTs and date of service; the server replays the original reference, and returns 409 if the key is reused with a different payload | Same `reference_id` | `test_idempotent_preauth_returns_same_reference` |
-| Claude unavailable (no key, connection or auth error) | Intake runs OCR and regex only, values marked `needs_confirmation`; letters use verbatim whitelisted findings; briefing uses the deterministic template | `degraded` | `test_intake_llm_unavailable_degrades_without_fabricating`, `test_llm_unavailable_degrades_to_verbatim_findings` |
+| Claude unavailable (no key, connection or auth error) | Intake runs OCR and regex only, values marked `needs_confirmation`; letters use verbatim whitelisted findings; briefing uses the deterministic template | `degraded` | `test_degraded_path_uses_ocr_and_regex`, `test_llm_unavailable_degrades_to_verbatim_findings` |
 | Model refusal | Server-side refusal fallback (`fallbacks: "default"`) retries on the fallback model in the same request; a final refusal degrades as above | `llm_call` with `fallback` flag | `src/duco/llm.py` |
 | Sarvam TTS failure or no key | Text-only briefing | Briefing status `text_only` | `test_tts_failure_gives_text_only`, `test_no_sarvam_key_text_only` |
-| Translation drops a number placeholder | Sarvam translate, then Claude, then the English script | `validation_fail`, `degraded` | `test_translation_losing_placeholders_falls_back` |
+| Translation changes or breaks a placeholder | Sarvam translate, then Claude, then the English script | `validation_fail`, `degraded` | `test_translation_losing_placeholders_falls_back` |
 | Verifier failure | Letters: regenerate with the unsupported items named (at most 2), then drop failing sentences, else `blocked` and not submitted. Briefing: LLM script falls back to the template, else `blocked` | `verifier_fail` | `test_wrong_amount_regenerates_then_passes`, `test_wrong_amount_persisting_is_dropped`, `test_verifier_failure_blocks` |
 | No Chrome or Chromium | HTML letters only | `degraded` | `src/duco/letters/__init__.py` |
 | Crash mid-run | Resume from the SQLite checkpoint | Trace continues at the failed node | `test_crash_then_resume_continues_from_checkpoint` |
@@ -273,8 +273,9 @@ the verifier, are printed to A4 PDF with Playwright, and are submitted with an i
 
 **Audio briefing** (`src/duco/briefing/`). A plain-language summary of who pays what, synthesised
 with Sarvam AI `bulbul:v3` in `en-IN` and `hi-IN`, chunked and stitched into WAV files. The Hindi
-script is translated with `sarvam-translate:v1`, falling back to Claude if the translation drops
-a placeholder (as happened in the run above).
+script is translated with `sarvam-translate:v1`, falling back to Claude if the translation changes
+or breaks a placeholder. In the run above Sarvam's output was rejected ("placeholders changed in
+translation") and Claude's translation was kept; the audio is Sarvam TTS in both languages.
 
 **Dashboard** (`duco serve`). FastAPI backend with live trace streaming over SSE and a no-build
 SPA (plain HTML, CSS and ES modules). Views: Overview, Cost flow (Sankey), Claims & COB (with a
@@ -369,8 +370,9 @@ uv run --group mockgen python -m tools.mock_inputs.generate
   grammar around the filled slots can slip, particularly when Sarvam's translation is the one
   kept. Hindi fluency is not independently evaluated.
 - **Re-read loop coverage.** The validate ⇄ reextract loop, the human-review interrupt and the
-  crop re-read are exercised only by offline tests with stubbed readers. In the recorded live run
-  the readers agreed, so none of these paths fired.
+  conflict-driven crop re-read are exercised only by offline tests with stubbed readers; the live
+  suite calls `reread_region` directly on two regions. In the recorded live run the readers
+  agreed, so none of the loop paths fired.
 - **Coding systems.** Claims use CPT and ICD-10-CM, as the inputs do. Indian insurers commonly use
   WHO ICD-10; the knowledge base and ground truth carry both.
 - **Regulation scope.** IRDAI para 18(a) makes the chosen insurer primary but does not define
