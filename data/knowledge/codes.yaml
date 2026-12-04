@@ -1,0 +1,151 @@
+codes:
+  - system: CPT
+    code: "97161"
+    descriptor: PT evaluation, low complexity
+    url: https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c05.pdf
+    excerpt: "97161 Evaluation of physical therapy, typically 20 minutes"
+    verified: true
+    notes: Medicare Claims Processing Manual ch. 5, sec. 20.2 table; also listed in MCD billing article A56566.
+  - system: CPT
+    code: "97162"
+    descriptor: PT evaluation, moderate complexity
+    url: https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c05.pdf
+    excerpt: "97162 Evaluation of physical therapy, typically 30 minutes"
+    verified: true
+    notes: Medicare Claims Processing Manual ch. 5, sec. 20.2 table; also listed in MCD billing article A56566.
+  - system: CPT
+    code: "97163"
+    descriptor: PT evaluation, high complexity
+    url: https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c05.pdf
+    excerpt: "97163 Evaluation of physical therapy, typically 45 minutes"
+    verified: true
+    notes: Medicare Claims Processing Manual ch. 5, sec. 20.2 table; also listed in MCD billing article A56566.
+  - system: CPT
+    code: "97110"
+    descriptor: Therapeutic exercise, each 15 minutes
+    url: https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c05.pdf
+    excerpt: "23 minutes of therapeutic exercise, code 97110,"
+    verified: true
+    notes: Timed 15-minute code per Medicare Claims Processing Manual ch. 5 sec. 20.2.C example; also listed in MCD billing article A56566 (revision effective 2026-04-01).
+  - system: CPT
+    code: "97010"
+    descriptor: Hot or cold pack application
+    url: https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=56566
+    excerpt: "Code 97010 is bundled. It may be bundled with any therapy code."
+    verified: true
+    notes: >-
+      A56566 adds that 97010 is never paid separately by Medicare and is denied if billed alone. Medicare PFS status B
+      (bundled) in RVU26D, https://www.cms.gov/files/zip/rvu26d-updated-08-26-2026.zip (PPRRVU2026_Oct_nonQPP.csv).
+      No NCCI PTP edit with 97110. Medicare-only; Indian plans set their own rule.
+  - system: CPT
+    code: "29888"
+    descriptor: Arthroscopy-aided ACL repair or reconstruction
+    url: https://www.cms.gov/Medicare/Billing/SNFConsolidatedBilling/downloads/pctc0.pdf
+    excerpt: "29888 Knee arthroscopy/surgery Carrier will consider service for payment"
+    verified: true
+    notes: ACL repair/augmentation meaning confirmed in the CMS PFS RVU file RVU26D (https://www.cms.gov/files/zip/rvu26d-updated-08-26-2026.zip, PPRRVU2026_Oct_nonQPP.csv, status A); AMA short descriptor not reproduced.
+  - system: CPT
+    code: "29881"
+    descriptor: Knee arthroscopy, meniscectomy of medial or lateral meniscus
+    url: https://www.cms.gov/files/document/04-chapter4-ncci-medicare-policy-manual-2025finalcleanpdf.pdf
+    excerpt: "HCPCS code G0289 may be reported with CPT codes 29880 or 29881 only if reported for removal of a loose body"
+    verified: true
+    notes: Medicare NCCI Policy Manual ch. IV sec. E.6 (rev. 2025-01-01) defines 29881 as meniscectomy, medial OR lateral, including chondroplasty.
+  - system: CPT
+    code: "29882"
+    descriptor: Knee arthroscopy, repair of medial or lateral meniscus
+    url: https://www.cms.gov/Medicare/Billing/SNFConsolidatedBilling/downloads/pctc0.pdf
+    excerpt: "29882 Knee arthroscopy/surgery Carrier will consider service for payment"
+    verified: true
+    notes: Medial-or-lateral meniscus repair meaning confirmed in CMS PFS RVU file RVU26D (PPRRVU2026_Oct_nonQPP.csv, status A); AMA short descriptor not reproduced.
+  - system: CPT
+    code: "29883"
+    descriptor: Knee arthroscopy, repair of both menisci
+    url: https://www.cms.gov/Medicare/Billing/SNFConsolidatedBilling/downloads/pctc0.pdf
+    excerpt: "29883 Knee arthroscopy/surgery Carrier will consider service for payment"
+    verified: true
+    notes: Referenced in the ground-truth necessity note. Medial-and-lateral meniscus repair meaning confirmed in CMS PFS RVU file RVU26D (status A); AMA short descriptor not reproduced.
+  - system: CPT
+    code: "29880"
+    descriptor: Knee arthroscopy, meniscectomy of both menisci
+    url: https://www.cms.gov/files/document/04-chapter4-ncci-medicare-policy-manual-2025finalcleanpdf.pdf
+    excerpt: "CPT code 29880 (Knee arthroscopy, medial AND lateral meniscectomy) on the ipsilateral knee"
+    verified: true
+    notes: Medicare NCCI Policy Manual ch. IV sec. E.8 (rev. 2025-01-01).
+  - system: ICD-10-CM
+    code: S83.511A
+    descriptor: Sprain of anterior cruciate ligament of right knee, initial encounter
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/icd10cm-code-descriptions-2027.zip
+    excerpt: "S83511A Sprain of anterior cruciate ligament of right knee, initial encounter"
+    verified: true
+    notes: Billable in FY2027 (effective 2026-10-01); identical in FY2026 and the CMS April 2026 file.
+  - system: ICD-10-CM
+    code: S83.231A
+    descriptor: Complex tear of medial meniscus, current injury, right knee, initial encounter
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/icd10cm-code-descriptions-2027.zip
+    excerpt: "S83231A Complex tear of medial meniscus, current injury, right knee, initial encounter"
+    verified: true
+    notes: Billable in FY2027; identical in FY2026.
+  - system: ICD-10-CM
+    code: S80.01XA
+    descriptor: Contusion of right knee, initial encounter
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/icd10cm-code-descriptions-2027.zip
+    excerpt: "S8001XA Contusion of right knee, initial encounter"
+    verified: true
+    notes: Billable in FY2027; identical in FY2026.
+  - system: ICD-10-CM
+    code: S83.411A
+    descriptor: Sprain of medial collateral ligament of right knee, initial encounter
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/icd10cm-code-descriptions-2027.zip
+    excerpt: "S83411A Sprain of medial collateral ligament of right knee, initial encounter"
+    verified: true
+    notes: Billable in FY2027; identical in FY2026.
+  - system: ICD-10-CM
+    code: M54.50
+    descriptor: Low back pain, unspecified
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/icd10cm-code-descriptions-2027.zip
+    excerpt: "M5450 Low back pain, unspecified"
+    verified: true
+    notes: Added FY2022 when M54.5 became a non-billable header (FY2022 addenda); still billable in FY2027.
+  - system: ICD-10-CM
+    code: M54.59
+    descriptor: Other low back pain
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Publications/ICD10CM/2027/icd10cm-code-descriptions-2027.zip
+    excerpt: "M5459 Other low back pain"
+    verified: true
+    notes: Added FY2022; still billable in FY2027.
+  - system: ICD-10-WHO
+    code: S83.5
+    descriptor: Sprain and strain involving (anterior)(posterior) cruciate ligament of knee
+    url: https://icd.who.int/browse10/2019/en/JsonGetChildrenConcepts?ConceptId=S83&useHtml=false
+    excerpt: "S83.5 Sprain and strain involving (anterior)(posterior) cruciate ligament of knee"
+    verified: true
+    notes: WHO ICD-10 2019; no laterality or encounter character.
+  - system: ICD-10-WHO
+    code: S83.2
+    descriptor: Tear of meniscus, current
+    url: https://icd.who.int/browse10/2019/en/JsonGetChildrenConcepts?ConceptId=S83&useHtml=false
+    excerpt: "S83.2 Tear of meniscus, current"
+    verified: true
+    notes: WHO ICD-10 2019; does not distinguish medial/lateral or tear type.
+  - system: ICD-10-WHO
+    code: S83.4
+    descriptor: Sprain and strain involving (fibular)(tibial) collateral ligament of knee
+    url: https://icd.who.int/browse10/2019/en/JsonGetChildrenConcepts?ConceptId=S83&useHtml=false
+    excerpt: "S83.4 Sprain and strain involving (fibular)(tibial) collateral ligament of knee"
+    verified: true
+    notes: WHO ICD-10 2019; covers medial (tibial) and lateral (fibular) collateral ligaments.
+  - system: ICD-10-WHO
+    code: S80.0
+    descriptor: Contusion of knee
+    url: https://icd.who.int/browse10/2019/en/JsonGetChildrenConcepts?ConceptId=S80&useHtml=false
+    excerpt: "S80.0 Contusion of knee"
+    verified: true
+    notes: WHO ICD-10 2019.
+  - system: ICD-10-WHO
+    code: M54.5
+    descriptor: Low back pain
+    url: https://icd.who.int/browse10/2019/en/JsonGetChildrenConcepts?ConceptId=M54&useHtml=false
+    excerpt: "M54.5 Low back pain"
+    verified: true
+    notes: Valid in WHO ICD-10 2019, but a non-billable header in ICD-10-CM since FY2022.
