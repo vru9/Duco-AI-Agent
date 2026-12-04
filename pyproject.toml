@@ -1,0 +1,16 @@
+[project]
+name = "duco-agent"
+version = "0.1.0"
+description = "DuCO-Agent: agentic, multi-modal Coordination-of-Benefits assistant"
+requires-python = ">=3.11,<3.14"
+dependencies = []
+
+[dependency-groups]
+mockgen = [
+    "numpy>=1.26",
+    "opencv-python-headless>=4.9",
+    "pillow>=10.3",
+    "playwright>=1.45",
+    "pypdf>=4.2",
+    "segno>=1.6",
+]
