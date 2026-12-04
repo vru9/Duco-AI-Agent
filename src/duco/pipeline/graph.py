@@ -122,7 +122,6 @@ def _insurers_reachable(settings: Settings) -> bool:
 
 
 def start_insurer_services(settings: Settings):
-    """Start both mock insurer servers in-process unless they are already up. Returns a handle or None."""
     if _insurers_reachable(settings):
         return None
     from ..insurers import server
@@ -185,16 +184,12 @@ def open_blockers(issues: list[Issue]) -> list[Issue]:
 
 
 class Degraded(Exception):
-    """Raised inside a node to record a degradation and return the partial update."""
-
     def __init__(self, message: str, update: dict | None = None) -> None:
         super().__init__(message)
         self.update = update or {}
 
 
 def node(name: str) -> Callable:
-    """Wrap a node: node_start/node_end trace with duration, degradations, error tracing."""
-
     def deco(fn: Callable[[RunContext, dict], dict]):
         def wrapper(state: dict) -> dict:
             ctx = get_context(state["run_id"])
@@ -228,7 +223,7 @@ def node(name: str) -> Callable:
             snapshot_ledger(ctx)
             return update
 
-        wrapper.__name__ = wrapper.__qualname__ = name  # no functools.wraps: LangGraph infers input schema from the wrapped signature
+        wrapper.__name__ = wrapper.__qualname__ = name  # not functools.wraps: LangGraph reads the wrapped signature as the input schema
         return wrapper
 
     return deco
@@ -277,7 +272,7 @@ def start_services(ctx: RunContext, state: dict) -> dict:
 
 def _household_from_yaml(settings: Settings) -> Household:
     try:
-        from ..cob.plans import load_household_yaml  # type: ignore[attr-defined]
+        from ..cob.plans import load_household_yaml
 
         return load_household_yaml(settings.plans_dir / "household.yaml")
     except (ImportError, AttributeError, NotImplementedError, TypeError):
@@ -329,7 +324,6 @@ def _doc_path(ctx: RunContext, doc: ExtractedDocument) -> Path:
 
 
 def make_reread(ctx: RunContext, docs: list[ExtractedDocument]):
-    """reread(doc_id, page, question, bbox) -> ExtractedValue, wrapping intake.reread_region."""
     by_id = {d.doc_id: d for d in docs}
 
     def reread(doc_id: str, page: int, question: str, bbox=None) -> ExtractedValue:
@@ -634,7 +628,7 @@ def finalize(ctx: RunContext, state: dict) -> dict:
     status = compute_status(state)
     ctx.trace.emit("finalize", "decision", f"run {status}", status=status,
                    degradations=len(state.get("degradations") or []))
-    from . import write_run  # local import avoids a cycle
+    from . import write_run
 
     write_run(ctx, {**state, "status": status})
     return {"status": status}

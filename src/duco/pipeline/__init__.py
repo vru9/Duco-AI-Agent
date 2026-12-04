@@ -67,8 +67,8 @@ def build_result(ctx: G.RunContext, state: dict, status: str) -> RunResult:
     return RunResult(
         run_id=ctx.run_id,
         created_at=ctx.extras.get("created_at") or datetime.now(timezone.utc),
-        status=status,  # type: ignore[arg-type]
-        mode=state.get("mode", "standard_cob"),  # type: ignore[arg-type]
+        status=status,
+        mode=state.get("mode", "standard_cob"),
         household=G.household_of(state),
         documents=G.docs_of(state),
         claims=G.claims_of(state),
@@ -115,7 +115,6 @@ def run_pipeline(inputs_dir: Path | str | None = None, *, mode: str = "standard_
                  on_event: Callable[[TraceEvent], None] | None = None, resume: str | None = None,
                  answers: dict[str, str] | None = None, interactive: bool = False,
                  settings: Settings | None = None) -> RunResult:
-    """Run (or resume) the DuCO graph. Always leaves a run.json behind, even on failure."""
     settings = settings or get_settings()
     if inputs_dir is not None:
         settings = dataclasses.replace(settings, inputs_dir=Path(inputs_dir))
@@ -129,7 +128,7 @@ def run_pipeline(inputs_dir: Path | str | None = None, *, mode: str = "standard_
     trace = TraceRecorder(sink=_jsonl_sink(trace_path, on_event))
     ledger: EvidenceLedger = EvidenceLedger()
     if resume:
-        trace._events = _load_trace(trace_path)  # noqa: SLF001 - continue seq numbering after a resume
+        trace._events = _load_trace(trace_path)
         ledger = G.restore_ledger(run_dir)
     ctx = G.register(G.RunContext(run_id=run_id, settings=settings, run_dir=run_dir, ledger=ledger, trace=trace,
                                   interactive=interactive))
