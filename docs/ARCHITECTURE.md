@@ -104,17 +104,13 @@ flowchart TD
   validate -- "blockers that need the user" --> human_review
   human_review["human_review: interrupt, ask the user"] --> build_claims
   validate -- "no blockers" --> build_claims
-  build_claims["build_claims: coding from knowledge base"] -- "fan-out per plan" --> fetch_plan
+  build_claims["build_claims: coding from knowledge base"] -- "fan-out per plan" --> fetch_plans
   build_claims -- "no claims" --> finalize
-  fetch_plan["fetch_plan: Schedule of Benefits"] --> preauth_check
+  fetch_plans["fetch_plans: Schedule of Benefits"] --> preauth_check
   preauth_check["preauth_check: requirements per CPT"] --> cob
   cob["cob: adjudicate + scenarios"] -- "COB result" --> outputs
   cob -- "no result" --> finalize
-  subgraph outputs["outputs: letters and briefing in parallel"]
-    letters["letters: draft, verify, submit"]
-    briefing["briefing: script, verify, TTS"]
-  end
-  outputs --> finalize
+  outputs["outputs: letters (draft, verify, submit) and briefing (script, verify, TTS) in two threads"] --> finalize
   finalize["finalize: run.json, artifacts"] --> DONE(["END"])
 ```
 
@@ -126,8 +122,9 @@ flowchart TD
   `Issue.question`. The user's answer is recorded as `user` evidence, and the issue is marked
   resolved. In non-interactive runs, the questions are recorded as `pending_questions` and the run
   continues with the affected values flagged.
-- **Parallel work.** `fetch_plan` fans out one branch per plan with LangGraph `Send`. The
-  `outputs` node runs `letters` and `briefing` concurrently, and both join at `finalize`.
+- **Parallel work.** `fetch_plans` fans out one branch per plan with LangGraph `Send`. The
+  `outputs` node runs letter and briefing generation concurrently in a two-thread pool and joins
+  both before `finalize`.
 - **Empty paths.** If a stage produces nothing (no documents, no claims, no COB result), the
   graph goes straight to `finalize`, so the run still writes a partial, labelled `RunResult`.
 - **Checkpointing and resume.** The checkpointer saves state after every node. If the process
@@ -197,7 +194,8 @@ of writing. `data/knowledge/` is the source of truth.
 | NCCI 29888 + 29881 | Verified: no PTP edit in either column order | cms.gov PTP files, 2026 Q4 and 2027 Q1 |
 | NAIC Model 120 order-of-benefit rule (non-dependent before dependent) | Verified | naic.org |
 
-26 of the 27 knowledge entries are `verified: true`.
+All 30 sourced knowledge entries (21 codes, 3 NCCI pairs, 1 timed-unit rule, 5 regulations) are
+`verified: true`.
 
 **Claim verifier** (`src/duco/verify.py`). `FactSet.from_context(ctx)` collects every amount,
 code, date, percentage and name that the `OutputContext` supports. `verify_text` extracts the
@@ -254,9 +252,6 @@ the Assumptions Register entries in
 | **S2 recommended (IRDAI choice)** | **B → A** | **B → A** | **₹0** | **₹4,16,000** |
 | S3 | A → B | A → B | ₹4,200 | ₹93,200 |
 | S4 | B → A | A → B | ₹0 | ₹89,000 |
-
-Because the exact IRDAI clause is not yet verified, the S2 recommendation is labelled with that
-status wherever it appears.
 
 ## 7. Degradation matrix
 
