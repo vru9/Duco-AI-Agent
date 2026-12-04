@@ -78,6 +78,10 @@ function person(id) {
   return state.run?.household?.people?.find((p) => p.id === id)?.name?.split(" ")[0] || (id ? id[0].toUpperCase() + id.slice(1) : "—");
 }
 function claimOf(id) { return state.run?.claims?.find((c) => c.claim_id === id); }
+const fieldName = (k) => {
+  const t = k.replace(/_paise$/, "").replace(/_inr$/, "").replace(/_/g, " ").replace(/\bid\b/g, "ID").replace(/\bdob\b/i, "date of birth").replace(/\buhid\b/i, "UHID").replace(/\bdoa\b/i, "admission date").replace(/\bdos\b/i, "surgery date").replace(/\blos\b/i, "stay");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 function claimTitle(id) {
   const hh = state.run?.cost_flows?.find((f) => f.claim_id === "household");
   const node = hh?.nodes.find((n) => n.id === `bill:${id}`) || state.run?.cost_flows?.find((f) => f.claim_id === id)?.nodes.find((n) => n.id === `bill:${id}`);
@@ -229,7 +233,7 @@ function miniPlayer() {
     <button class="play" type="button" id="mini-play" ${src ? "" : "disabled"} aria-label="Play briefing">${svg("play", 'style="fill:currentColor"')}</button>
     <div><div class="ptitle"><b>Audio briefing · ${esc(b.language)}</b><span>${src ? (b.duration_s ? `${Math.round(b.duration_s)}s` : "") : "Text only"}</span></div>
       <div class="track"><span id="mini-track"></span></div></div>
-    ${src ? `<audio id="mini-audio" preload="none" src="${esc(src)}"></audio>` : ""}</div>`;
+    ${src ? `<audio id="mini-audio" preload="metadata" src="${esc(src)}"></audio>` : ""}</div>`;
 }
 
 function displayFlow(f) {
@@ -335,7 +339,7 @@ function viewAudio() {
   return head("Spoken summary", "Audio briefing", "A short explainer of who pays what, written for the household and checked against the numbers.") +
     `<div class="tabs" role="tablist">${bs.map((b) => `<button type="button" role="tab" data-lang="${esc(b.language)}" aria-selected="${b.language === cur.language}">${esc(langName[b.language] || b.language)}</button>`).join("")}</div>
     <div class="brief"><div class="transcript" lang="${esc(cur.language)}">${highlightAmounts(cur.script)}</div>
-      <aside class="brief-side"><div class="panel audio-box">${src ? `<audio controls preload="none" src="${esc(src)}"></audio>` : `<div class="none">${svg("info")}<span>Audio is not available for this run, so the briefing is shown as text. ${isSample() ? "Live runs attach a WAV file here." : ""}</span></div>`}</div>
+      <aside class="brief-side"><div class="panel audio-box">${src ? `<audio controls preload="metadata" src="${esc(src)}"></audio>` : `<div class="none">${svg("info")}<span>Audio is not available for this run, so the briefing is shown as text. ${isSample() ? "Live runs attach a WAV file here." : ""}</span></div>`}</div>
       <dl><div><dt>Status</dt><dd>${statusChip(cur.status)}</dd></div><div><dt>Verification</dt><dd>${cur.verification?.passed ? `<span class="chip ok">${svg("check")}Passed</span>` : `<span class="chip bad">Failed</span>`}</dd></div>
         <div><dt>Facts checked</dt><dd class="num">${cur.verification?.claims_checked ?? "—"}</dd></div><div><dt>Attempts</dt><dd class="num">${cur.verification?.attempts ?? "—"}</dd></div>
         <div><dt>Duration</dt><dd class="num">${cur.duration_s ? `${Math.round(cur.duration_s)} s` : "—"}</dd></div></dl></aside></div>`;
@@ -358,7 +362,7 @@ function viewDocuments() {
     const open = state.openField === `${cur.doc_id}:${k}`;
     const c = Math.round((f.confidence ?? 0) * 100);
     const quotes = (f.evidence_ids || []).map((id) => ev[id]).filter(Boolean);
-    return `<tr class="field-row ${open ? "open" : ""}" data-field="${esc(`${cur.doc_id}:${k}`)}"><td><span class="caret">›</span> <span class="field-key">${esc(k)}</span></td><td>${fmtValue(k, f.value)}</td><td><span class="pill ${esc(f.status)}">${esc(f.status.replace(/_/g, " "))}</span></td><td><div class="conf"><div class="bar"><span class="${c < 80 ? "low" : ""}" style="width:${c}%"></span></div><small>${c}%</small></div></td></tr>` +
+    return `<tr class="field-row ${open ? "open" : ""}" data-field="${esc(`${cur.doc_id}:${k}`)}"><td><span class="caret">›</span> <span class="field-key" title="${esc(k)}">${esc(fieldName(k))}</span></td><td>${fmtValue(k, f.value)}</td><td><span class="pill ${esc(f.status)}">${esc(f.status.replace(/_/g, " "))}</span></td><td><div class="conf"><div class="bar"><span class="${c < 80 ? "low" : ""}" style="width:${c}%"></span></div><small>${c}%</small></div></td></tr>` +
       (open ? `<tr class="ev-row"><td colspan="4">${quotes.length ? quotes.map((e) => `<blockquote>${esc(e.quote || "No quote recorded")}<div class="src">${esc(e.id)} · ${esc(e.source)}${e.page ? ` · p.${e.page}` : ""}${e.method ? ` · ${esc(e.method)}` : ""}</div></blockquote>`).join("") : `<span class="muted">No evidence attached.</span>`}</td></tr>` : "");
   }).join("");
   const li = (cur.line_items || []).map((l) => `<tr><td>${esc(l.description)}${l.corrected_by_hand ? ` <span class="chip warn">hand-corrected</span>` : ""}</td><td class="mono">${esc(l.code_on_document || "—")}</td><td class="num r">${l.units_printed ?? "—"} → ${l.units_final}</td><td class="amt r">${l.amount_printed_paise != null && l.amount_printed_paise !== l.amount_final_paise ? `<s class="dim">${inr(l.amount_printed_paise)}</s> ` : ""}${inr(l.amount_final_paise)}</td></tr>`).join("");

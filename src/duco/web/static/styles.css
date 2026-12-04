@@ -372,7 +372,7 @@ tr.field-row.open td:first-child .caret { transform: rotate(90deg); }
 tr.ev-row td { background: var(--surface-2); padding-top: 0; }
 tr.ev-row blockquote { margin: 0; padding: 12px 16px; border-left: 2px solid var(--coral); font-family: var(--serif); font-size: 14px; background: var(--surface); border-radius: 0 8px 8px 0; }
 tr.ev-row .src { margin-top: 6px; font-size: 11px; color: var(--navy-60); }
-.field-key { font-family: var(--mono); font-size: 12px; color: var(--navy-70); }
+.field-key { font-size: 13px; color: var(--navy-70); white-space: nowrap; }
 
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
 .filters button { border: 1px solid var(--line-strong); background: transparent; padding: 4px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; color: var(--navy-70); transition: all 160ms var(--ease); }
