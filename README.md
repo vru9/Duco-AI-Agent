@@ -18,8 +18,9 @@ support is shown as "needs confirmation".
 | S1: standard COB order | Priya PT: Plan A → B; Aarav ACL: Plan B → A | **₹4,200** | ₹4,20,200 |
 | S2: IRDAI policyholder choice (recommended) | Both claims: Plan B → A | **₹0** | ₹4,16,000 |
 
-The IRDAI basis for S2 (the policyholder chooses which policy to claim under) is confirmed via
-secondary sources, but the exact clause is still pending. See
+The IRDAI basis for S2 is the Master Circular on Health Insurance Business (29 May 2024),
+Chapter I para 18(a): the policyholder chooses the policy to claim under, and that insurer is
+primary. See
 [verification status](docs/ARCHITECTURE.md#5-evidence-and-anti-misinformation-design).
 
 The full hand calculation, with every step tied to a plan clause, is in
