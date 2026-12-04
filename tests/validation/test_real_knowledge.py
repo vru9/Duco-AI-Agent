@@ -10,11 +10,11 @@ from duco.contracts import Finding
 from duco.money import rupees
 from duco.validation import build_claims, reconcile
 
-EVIDENCE_PACK = Path(__file__).resolve().parents[2].parent / "agent-ac57566bc5712a8a6"
-LOADER = EVIDENCE_PACK / "src/duco/knowledge/__init__.py"
-DATA = EVIDENCE_PACK / "data/knowledge"
+ROOT = Path(__file__).resolve().parents[2]
+LOADER = ROOT / "src/duco/knowledge/__init__.py"
+DATA = ROOT / "data/knowledge"
 
-pytestmark = pytest.mark.skipif(not (LOADER.exists() and DATA.is_dir()), reason="evidence-pack worktree not present")
+pytestmark = pytest.mark.skipif(not (DATA / "codes.yaml").exists(), reason="knowledge base not present")
 
 
 @pytest.fixture
