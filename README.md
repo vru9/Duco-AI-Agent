@@ -20,7 +20,7 @@ S2 rests on the IRDAI Master Circular on Health Insurance Business (29 May 2024)
 para 18(a): the policyholder chooses which policy to claim under, and that insurer is primary.
 Plan A is Insurer1 (Priya's employer, family floater). Plan B is Insurer2 (Aarav's employer).
 
-![Dashboard overview](docs/screenshots/overview.png)
+![Dashboard: Your summary](docs/screenshots/overview.png)
 
 ## What it does, in 30 seconds
 
@@ -61,7 +61,8 @@ uv run duco serve           # dashboard at http://127.0.0.1:8000
 | `--inputs` | `DIR` | `data/inputs` | Read a different set of input documents |
 
 `duco serve` takes `--host` and `--port`. It starts the mock insurers and the dashboard, and the
-dashboard's **Run analysis** button starts a new run through `POST /api/runs`.
+dashboard's **Run a new analysis** button starts a new run through `POST /api/runs` and shows
+stage-by-stage progress over SSE.
 
 Real output of `uv run duco run --mode standard_cob` (per-node timing lines omitted, run folder
 shortened to a relative path):
@@ -82,7 +83,7 @@ Run folder: out/runs/run-20261204-163611-2972
 
 The `demo` fault profile injected a 503, a 429 and a truncated JSON body during this run. All
 three were absorbed by retries, so there are no degradations; the three `retry` events are in
-`trace.jsonl` and in the dashboard's Agent trace.
+`trace.jsonl` and in the dashboard's Agent activity view.
 
 Each run writes `out/runs/<run_id>/`, and `out/runs/latest` points to the newest one:
 
@@ -104,10 +105,10 @@ emit `degraded` trace events.
 
 | Area | What to look at | Code | Where to see it |
 |---|---|---|---|
-| **Agentic (40%)** | LangGraph state graph with conditional routing; bounded validate ⇄ reextract loop; human-review interrupt; parallel fan-out per plan; parallel outputs; resilient tool use (retry, breaker, stale cache); scenario planning over 2^n claim orders; self-verification with regeneration; checkpoint and resume | `pipeline/graph.py`, `insurers/client.py`, `validation/reconcile.py`, `verify.py`, `cob/engine.py` | Default `demo` run: trace kinds `decision`, `tool_call`, `llm_call`, `retry`, `validation_fail`, `verifier_pass`. Under faults or in the tests named below: `circuit_open`, `fallback`, `degraded`, `reextract`, `verifier_fail`, `user_question`. Dashboard **Agent trace** |
-| **Multi-modal (20%)** | Per-page routing (PDF text layer or image); OpenCV quad-warp, deskew and CLAHE; Claude vision with RapidOCR as an independent second reader; crop-and-zoom re-reads; handwriting, strike-through corrections and negated findings; outputs as HTML/PDF letters, WAV audio in two languages, and a Sankey cost flow | `intake/media.py`, `intake/extract.py`, `intake/grounding.py`, `letters/pdf.py`, `briefing/` | Dashboard **Documents & evidence** (quote and page per value), **Audio briefing**, **Cost flow** |
-| **INR math and compliance (20%)** | Integer paise with half-up rounding; rules as data with clause ids; chronological accumulators; cross-plan deductible credit; Q4 carryover; OOP cap; physio limits; family floater; IRDAI para 18(a) and NAIC Model 120; CPT/ICD-10-CM, NCCI and 8-minute rule from a sourced knowledge base | `money.py`, `cob/engine.py`, `data/plans/`, `data/knowledge/`, `validation/claims.py` | Dashboard **Claims & COB** (step tables with clause ids), **Assumptions**; `tests/cob/` |
-| **Aesthetics of outputs (20%)** | No-build SPA with eight views; Sankey; A4 print-styled letters; Indian digit grouping (₹4,50,000) in every output; spoken amounts in Indian words (lakh, thousand) | `web/static/`, `letters/letter.html.j2`, `briefing/words.py` | [Screenshots](#outputs) |
+| **Agentic (40%)** | LangGraph state graph with conditional routing; bounded validate ⇄ reextract loop; human-review interrupt; parallel fan-out per plan; parallel outputs; resilient tool use (retry, breaker, stale cache); scenario planning over 2^n claim orders; self-verification with regeneration; checkpoint and resume | `pipeline/graph.py`, `insurers/client.py`, `validation/reconcile.py`, `verify.py`, `cob/engine.py` | Default `demo` run: trace kinds `decision`, `tool_call`, `llm_call`, `retry`, `validation_fail`, `verifier_pass`. Under faults or in the tests named below: `circuit_open`, `fallback`, `degraded`, `reextract`, `verifier_fail`, `user_question`. Dashboard **Agent activity** |
+| **Multi-modal (20%)** | Per-page routing (PDF text layer or image); OpenCV quad-warp, deskew and CLAHE; Claude vision with RapidOCR as an independent second reader; crop-and-zoom re-reads; handwriting, strike-through corrections and negated findings; outputs as HTML/PDF letters, WAV audio in two languages, and a Sankey cost flow | `intake/media.py`, `intake/extract.py`, `intake/grounding.py`, `letters/pdf.py`, `briefing/` | Dashboard **Documents & evidence** (source viewer with every PDF page, quote and page per value), **Listen to the briefing**, **Where the money goes** |
+| **INR math and compliance (20%)** | Integer paise with half-up rounding; rules as data with clause ids; chronological accumulators; cross-plan deductible credit; Q4 carryover; OOP cap; physio limits; family floater; IRDAI para 18(a) and NAIC Model 120; CPT/ICD-10-CM, NCCI and 8-minute rule from a sourced knowledge base | `money.py`, `cob/engine.py`, `data/plans/`, `data/knowledge/`, `validation/claims.py` | Dashboard **Claim calculations** (step tables with clause ids), **Assumptions**; `tests/cob/` |
+| **Aesthetics of outputs (20%)** | No-build SPA with a household-first summary and next steps, plus five audit views; Sankey; A4 print-styled letters; Indian digit grouping (₹4,50,000) in every output; spoken amounts in Indian words (lakh, thousand) | `web/static/`, `letters/letter.html.j2`, `briefing/words.py` | [Screenshots](#outputs) |
 
 Module paths in the Code column are relative to `src/duco/`.
 
@@ -278,18 +279,30 @@ or breaks a placeholder. In the run above Sarvam's output was rejected ("placeho
 translation") and Claude's translation was kept; the audio is Sarvam TTS in both languages.
 
 **Dashboard** (`duco serve`). FastAPI backend with live trace streaming over SSE and a no-build
-SPA (plain HTML, CSS and ES modules). Views: Overview, Cost flow (Sankey), Claims & COB (with a
-scenario comparison), Pre-auth letters, Audio briefing, Documents & evidence, Agent trace,
-Assumptions. With no runs yet it shows a bundled sample run.
+SPA (plain HTML, CSS and ES modules), organised household-first:
 
-| Cost flow | Pre-authorisation letters |
+- **Your summary**: what the family pays, a numbered *What to do next* list built from the run
+  (claim order, receipts, pre-approval deadlines with letter references, costs outside the claim),
+  and a side-by-side comparison of the standard and IRDAI-recommended claim orders.
+- **Letters to insurers** and **Listen to the briefing** (English and Hindi, with transcript).
+- **How we worked this out**, one click away for reviewers: Where the money goes (Sankey), Claim
+  calculations (step tables with clause ids and the 2^n scenario table), Documents & evidence
+  (the source documents with every PDF page, extracted values, confidence and quotes), Agent
+  activity (the full trace) and Assumptions.
+
+With no runs yet it shows a bundled sample run. The UX review behind this layout, with before and
+after screenshots, is in [docs/ux-review.md](docs/ux-review.md).
+
+| Where the money goes | Letters to insurers |
 |---|---|
 | ![Cost flow](docs/screenshots/flow.png) | ![Letters](docs/screenshots/letters.png) |
 
-![Agent trace](docs/screenshots/trace.png)
+| Documents & evidence | Agent activity |
+|---|---|
+| ![Documents](docs/screenshots/documents.png) | ![Agent activity](docs/screenshots/trace.png) |
 
-The screenshots, including the overview at the top, come from an earlier standard-COB run, so run
-ids and event counts differ from the CLI output above; the amounts are identical.
+The screenshots come from a separate standard-COB run, so run ids and event counts differ from the
+CLI output above; the amounts are identical.
 
 ## Testing
 
