@@ -1,0 +1,139 @@
+"""Dashboard API tests."""
+
+from __future__ import annotations
+
+import json
+import sys
+import types
+
+import pytest
+from fastapi.testclient import TestClient
+
+from duco.contracts import RunResult
+from duco.web.app import SAMPLE_PATH, create_app, safe_join
+
+
+@pytest.fixture
+def dirs(tmp_path):
+    runs = tmp_path / "runs"
+    inputs = tmp_path / "inputs"
+    runs.mkdir()
+    inputs.mkdir()
+    (inputs / "user_query.txt").write_text("hello", encoding="utf-8")
+    return runs, inputs
+
+
+@pytest.fixture
+def client(dirs):
+    runs, inputs = dirs
+    return TestClient(create_app(runs_dir=runs, inputs_dir=inputs))
+
+
+def _write_run(runs, run_id, status="completed"):
+    d = runs / run_id
+    d.mkdir()
+    (d / "run.json").write_text(json.dumps({"run_id": run_id, "created_at": "2026-12-04T11:00:00Z",
+                                            "status": status, "mode": "standard_cob"}), encoding="utf-8")
+    (d / "letter.html").write_text("<p>letter</p>", encoding="utf-8")
+    return d
+
+
+def test_latest_falls_back_to_sample(client):
+    r = client.get("/api/runs/latest")
+    assert r.status_code == 200
+    assert r.json()["run_id"] == "sample"
+    runs = client.get("/api/runs").json()
+    assert [x["id"] for x in runs] == ["sample"] and runs[0]["sample"] is True
+
+
+def test_latest_prefers_real_run_and_hides_sample(client, dirs):
+    _write_run(dirs[0], "run-1")
+    assert client.get("/api/runs/latest").json()["run_id"] == "run-1"
+    assert [x["id"] for x in client.get("/api/runs").json()] == ["run-1"]
+    assert client.get("/api/runs/sample").status_code == 404
+
+
+def test_latest_symlink_not_double_counted(client, dirs):
+    d = _write_run(dirs[0], "run-1")
+    (dirs[0] / "latest").symlink_to(d, target_is_directory=True)
+    assert [x["id"] for x in client.get("/api/runs").json()] == ["run-1"]
+
+
+def test_sample_events_stream_terminates(client):
+    with client.stream("GET", "/api/runs/sample/events") as r:
+        body = "".join(r.iter_text())
+    assert "event: trace" in body and body.rstrip().endswith("}") and "event: done" in body
+
+
+def test_artifact_served_and_traversal_rejected(client, dirs, tmp_path):
+    _write_run(dirs[0], "run-1")
+    (tmp_path / "secret.txt").write_text("nope", encoding="utf-8")
+    assert client.get("/api/runs/run-1/artifacts/letter.html").text == "<p>letter</p>"
+    for bad in ("..%2f..%2fsecret.txt", "%2e%2e/%2e%2e/secret.txt", "..%2F..%2F..%2Fsecret.txt"):
+        r = client.get(f"/api/runs/run-1/artifacts/{bad}")
+        assert r.status_code in (400, 404), bad
+        assert "nope" not in r.text
+    assert client.get("/api/runs/..%2f/artifacts/x").status_code in (400, 404)
+
+
+def test_safe_join_unit(tmp_path):
+    base = tmp_path / "run"
+    base.mkdir()
+    assert safe_join(base, "../secret.txt") is None
+    assert safe_join(base, "/etc/passwd") is None
+    assert safe_join(base, "a/../../x") is None
+    assert safe_join(base, "letters/a.pdf") == (base / "letters/a.pdf").resolve()
+
+
+def test_inputs_served_and_traversal_rejected(client):
+    assert client.get("/api/inputs/user_query.txt").text == "hello"
+    assert client.get("/api/inputs/..%2fsecret.txt").status_code in (400, 404)
+
+
+def test_index_served(client):
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "<!DOCTYPE html>" in r.text and "DuCO" in r.text
+
+
+def test_post_run_501_when_pipeline_missing(client, monkeypatch):
+    monkeypatch.setitem(sys.modules, "duco.pipeline", types.ModuleType("duco.pipeline"))
+    r = client.post("/api/runs", json={"mode": "standard_cob"})
+    assert r.status_code == 501
+    assert "not wired" in r.json()["detail"]
+
+
+def test_post_run_501_when_pipeline_not_implemented(client, monkeypatch):
+    mod = types.ModuleType("duco.pipeline")
+
+    def run_pipeline(**kwargs):
+        raise NotImplementedError("orchestrator pending")
+
+    mod.run_pipeline = run_pipeline
+    monkeypatch.setitem(sys.modules, "duco.pipeline", mod)
+    r = client.post("/api/runs", json={"mode": "irdai_choice"})
+    assert r.status_code == 501
+    assert "not implemented" in r.json()["detail"]
+
+
+def test_post_run_rejects_bad_mode(client):
+    assert client.post("/api/runs", json={"mode": "bogus"}).status_code == 422
+
+
+def test_sample_fixture_is_valid_and_balanced():
+    run = RunResult.model_validate_json(SAMPLE_PATH.read_text(encoding="utf-8"))
+    assert run.cob is not None
+    for c in run.cob.claims:
+        assert c.primary.paid_paise + c.secondary.paid_paise + c.member_responsibility_paise == c.billed_paise
+    assert run.cob.household_oop_paise == 420000
+    assert sum(1 for s in run.cob.scenarios if s.recommended) == 1
+    for flow in run.cost_flows:
+        sources = {link.source for link in flow.links}
+        targets = {link.target for link in flow.links}
+        for node in sources & targets:
+            inflow = sum(link.value_paise for link in flow.links if link.target == node)
+            outflow = sum(link.value_paise for link in flow.links if link.source == node)
+            assert inflow == outflow, (flow.claim_id, node)
+    kinds = {e.kind for e in run.trace}
+    assert {"retry", "circuit_open", "verifier_fail", "verifier_pass"} <= kinds
+    assert len(run.letters) == 2
