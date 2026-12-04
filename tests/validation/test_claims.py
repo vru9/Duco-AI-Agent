@@ -146,7 +146,13 @@ def test_issues_default_to_source_document(invoice, docs, household, knowledge, 
     assert any(i.code == "CODE_UNMAPPED" for i in invoice.issues)
 
 
-def test_missing_knowledge_degrades_without_inventing_codes(docs, household, ledger, trace):
+def test_missing_knowledge_degrades_without_inventing_codes(docs, household, ledger, trace, monkeypatch):
+    import duco.knowledge
+
+    def unavailable(*a, **k):
+        raise FileNotFoundError("data/knowledge")
+
+    monkeypatch.setattr(duco.knowledge, "load", unavailable)
     issues = []
     claims = {c.claim_id: c for c in build_claims(docs, household, knowledge=None, ledger=ledger, trace=trace,
                                                    issues=issues)}
