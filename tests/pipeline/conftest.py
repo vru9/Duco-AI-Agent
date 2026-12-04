@@ -130,7 +130,7 @@ def fakes(monkeypatch, calls):
         count("build_claims")
         return make_claims()
 
-    def adjudicate(claims, household, plans, *, mode="standard_cob", ledger=None, trace=None):
+    def adjudicate(claims, household, plans, *, mode="standard_cob", ledger=None, trace=None, **_):
         count("adjudicate")
         assert set(plans) == {"plan_a", "plan_b"}
         return make_cob(mode)

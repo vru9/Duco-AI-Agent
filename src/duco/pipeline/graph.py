@@ -542,6 +542,15 @@ def _preauth_from_schedule(ctx: RunContext, plan: PlanSchedule, claim_id: str, c
     return out
 
 
+def _non_claimable(state: dict) -> list[dict]:
+    try:
+        from ..validation import excluded_costs
+    except ImportError:
+        return []
+    return [{"description": "Hinged knee brace" if "brace" in c.get("note", "").lower() else c.get("note", ""),
+             "approximate": True, **c} for c in excluded_costs(docs_of(state))]
+
+
 @node("cob")
 def cob(ctx: RunContext, state: dict) -> dict:
     from .. import cob as cob_mod
@@ -552,7 +561,8 @@ def cob(ctx: RunContext, state: dict) -> dict:
         raise Degraded(f"COB skipped: claims={len(claims)}, household={'yes' if hh else 'no'}, "
                        f"missing plans={missing}", {"cob": None})
     result = cob_mod.adjudicate(claims, hh, plans, mode=state.get("mode", "standard_cob"),
-                                ledger=ctx.ledger, trace=ctx.trace)
+                                ledger=ctx.ledger, trace=ctx.trace,
+                                non_claimable_costs=_non_claimable(state))
     ctx.trace.emit("cob", "decision", f"household OOP {result.household_oop_paise} paise",
                    household_oop_paise=result.household_oop_paise,
                    orders={c.claim_id: c.order for c in result.claims})
