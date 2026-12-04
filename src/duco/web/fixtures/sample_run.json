@@ -1314,7 +1314,7 @@
     "household_oop_paise": 420000,
     "scenarios": [
       {
-        "label": "S1 · Standard COB order",
+        "label": "S1: clm-priya-pt Plan A → Plan B",
         "mode": "standard_cob",
         "claim_orders": {
           "clm-priya-pt": [
@@ -1334,7 +1334,7 @@
         "rationale": "Policyholder plan pays first for each person."
       },
       {
-        "label": "S2 · Plan B first for both",
+        "label": "S2: clm-priya-pt Plan B → Plan A",
         "mode": "irdai_choice",
         "claim_orders": {
           "clm-priya-pt": [
@@ -1354,7 +1354,7 @@
         "rationale": "Lowest household out-of-pocket (₹0); keeps ₹4,16,000 of the Plan A family floater."
       },
       {
-        "label": "S3 · Plan A first for both",
+        "label": "S3: clm-aarav-acl Plan A → Plan B",
         "mode": "irdai_choice",
         "claim_orders": {
           "clm-priya-pt": [
@@ -1374,7 +1374,7 @@
         "rationale": "Drains the family floater on the surgery."
       },
       {
-        "label": "S4 · Swap both orders",
+        "label": "S4: clm-priya-pt Plan B → Plan A, clm-aarav-acl Plan A → Plan B",
         "mode": "irdai_choice",
         "claim_orders": {
           "clm-priya-pt": [
@@ -1473,22 +1473,12 @@
   },
   "cost_flows": [
     {
-      "claim_id": "household",
+      "claim_id": "clm-priya-pt",
       "nodes": [
         {
-          "id": "bill_pt",
+          "id": "bill:clm-priya-pt",
           "label": "Priya · physiotherapy",
           "kind": "bill"
-        },
-        {
-          "id": "bill_acl",
-          "label": "Aarav · ACL surgery",
-          "kind": "bill"
-        },
-        {
-          "id": "plan_b",
-          "label": "Insurer2 · Plan B",
-          "kind": "insurer"
         },
         {
           "id": "plan_a",
@@ -1496,72 +1486,24 @@
           "kind": "insurer"
         },
         {
-          "id": "member",
-          "label": "Household pays",
-          "kind": "member"
-        }
-      ],
-      "links": [
-        {
-          "source": "bill_acl",
-          "target": "plan_b",
-          "value_paise": 38700000,
-          "label": ""
-        },
-        {
-          "source": "bill_acl",
-          "target": "plan_a",
-          "value_paise": 6300000,
-          "label": ""
-        },
-        {
-          "source": "bill_acl",
-          "target": "member",
-          "value_paise": 0,
-          "label": ""
-        },
-        {
-          "source": "bill_pt",
-          "target": "plan_a",
-          "value_paise": 1680000,
-          "label": ""
-        },
-        {
-          "source": "bill_pt",
-          "target": "plan_b",
-          "value_paise": 900000,
-          "label": ""
-        },
-        {
-          "source": "bill_pt",
-          "target": "member",
-          "value_paise": 420000,
-          "label": ""
-        }
-      ]
-    },
-    {
-      "claim_id": "clm-priya-pt",
-      "nodes": [
-        {
-          "id": "bill",
-          "label": "Physiotherapy bill",
-          "kind": "bill"
-        },
-        {
-          "id": "plan_a",
-          "label": "Insurer1 · Plan A (primary)",
+          "id": "plan_b",
+          "label": "Insurer2 · Plan B",
           "kind": "insurer"
         },
         {
-          "id": "balance",
-          "label": "Balance after primary",
+          "id": "member:deductible",
+          "label": "Deductible",
           "kind": "category"
         },
         {
-          "id": "plan_b",
-          "label": "Insurer2 · Plan B (secondary)",
-          "kind": "insurer"
+          "id": "member:coinsurance",
+          "label": "Coinsurance",
+          "kind": "category"
+        },
+        {
+          "id": "member:not_covered",
+          "label": "Not covered",
+          "kind": "not_covered"
         },
         {
           "id": "member",
@@ -1571,28 +1513,52 @@
       ],
       "links": [
         {
-          "source": "bill",
+          "source": "bill:clm-priya-pt",
           "target": "plan_a",
           "value_paise": 1680000,
-          "label": ""
+          "label": "Insurer1 pays (primary)"
         },
         {
-          "source": "bill",
-          "target": "balance",
-          "value_paise": 1320000,
-          "label": ""
-        },
-        {
-          "source": "balance",
+          "source": "bill:clm-priya-pt",
           "target": "plan_b",
           "value_paise": 900000,
-          "label": ""
+          "label": "Insurer2 pays (secondary)"
         },
         {
-          "source": "balance",
+          "source": "bill:clm-priya-pt",
+          "target": "member:deductible",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "member:coinsurance",
+          "value_paise": 420000,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "member:not_covered",
+          "value_paise": 0,
+          "label": "Not covered"
+        },
+        {
+          "source": "member:deductible",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "member:coinsurance",
           "target": "member",
           "value_paise": 420000,
-          "label": ""
+          "label": "Coinsurance"
+        },
+        {
+          "source": "member:not_covered",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Not covered"
         }
       ]
     },
@@ -1600,24 +1566,34 @@
       "claim_id": "clm-aarav-acl",
       "nodes": [
         {
-          "id": "bill",
-          "label": "ACL surgery estimate",
+          "id": "bill:clm-aarav-acl",
+          "label": "Aarav · ACL surgery",
           "kind": "bill"
         },
         {
-          "id": "plan_b",
-          "label": "Insurer2 · Plan B (primary)",
+          "id": "plan_a",
+          "label": "Insurer1 · Plan A",
           "kind": "insurer"
         },
         {
-          "id": "balance",
-          "label": "Balance after primary",
+          "id": "plan_b",
+          "label": "Insurer2 · Plan B",
+          "kind": "insurer"
+        },
+        {
+          "id": "member:deductible",
+          "label": "Deductible",
           "kind": "category"
         },
         {
-          "id": "plan_a",
-          "label": "Insurer1 · Plan A (secondary)",
-          "kind": "insurer"
+          "id": "member:coinsurance",
+          "label": "Coinsurance",
+          "kind": "category"
+        },
+        {
+          "id": "member:not_covered",
+          "label": "Not covered",
+          "kind": "not_covered"
         },
         {
           "id": "member",
@@ -1627,28 +1603,177 @@
       ],
       "links": [
         {
-          "source": "bill",
+          "source": "bill:clm-aarav-acl",
           "target": "plan_b",
           "value_paise": 38700000,
-          "label": ""
+          "label": "Insurer2 pays (primary)"
         },
         {
-          "source": "bill",
-          "target": "balance",
-          "value_paise": 6300000,
-          "label": ""
-        },
-        {
-          "source": "balance",
+          "source": "bill:clm-aarav-acl",
           "target": "plan_a",
           "value_paise": 6300000,
-          "label": ""
+          "label": "Insurer1 pays (secondary)"
         },
         {
-          "source": "balance",
+          "source": "bill:clm-aarav-acl",
+          "target": "member:deductible",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "member:coinsurance",
+          "value_paise": 0,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "member:not_covered",
+          "value_paise": 0,
+          "label": "Not covered"
+        },
+        {
+          "source": "member:deductible",
           "target": "member",
           "value_paise": 0,
-          "label": ""
+          "label": "Deductible"
+        },
+        {
+          "source": "member:coinsurance",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "member:not_covered",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Not covered"
+        }
+      ]
+    },
+    {
+      "claim_id": "household",
+      "nodes": [
+        {
+          "id": "bill:clm-priya-pt",
+          "label": "Priya · physiotherapy",
+          "kind": "bill"
+        },
+        {
+          "id": "bill:clm-aarav-acl",
+          "label": "Aarav · ACL surgery",
+          "kind": "bill"
+        },
+        {
+          "id": "plan_a",
+          "label": "Insurer1 · Plan A",
+          "kind": "insurer"
+        },
+        {
+          "id": "plan_b",
+          "label": "Insurer2 · Plan B",
+          "kind": "insurer"
+        },
+        {
+          "id": "member:deductible",
+          "label": "Deductible",
+          "kind": "category"
+        },
+        {
+          "id": "member:coinsurance",
+          "label": "Coinsurance",
+          "kind": "category"
+        },
+        {
+          "id": "member:not_covered",
+          "label": "Not covered",
+          "kind": "not_covered"
+        },
+        {
+          "id": "member",
+          "label": "Household pays",
+          "kind": "member"
+        }
+      ],
+      "links": [
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "plan_a",
+          "value_paise": 1680000,
+          "label": "Insurer1 pays (primary)"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "plan_b",
+          "value_paise": 900000,
+          "label": "Insurer2 pays (secondary)"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "member:deductible",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "member:coinsurance",
+          "value_paise": 420000,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "bill:clm-priya-pt",
+          "target": "member:not_covered",
+          "value_paise": 0,
+          "label": "Not covered"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "plan_b",
+          "value_paise": 38700000,
+          "label": "Insurer2 pays (primary)"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "plan_a",
+          "value_paise": 6300000,
+          "label": "Insurer1 pays (secondary)"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "member:deductible",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "member:coinsurance",
+          "value_paise": 0,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "bill:clm-aarav-acl",
+          "target": "member:not_covered",
+          "value_paise": 0,
+          "label": "Not covered"
+        },
+        {
+          "source": "member:deductible",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Deductible"
+        },
+        {
+          "source": "member:coinsurance",
+          "target": "member",
+          "value_paise": 420000,
+          "label": "Coinsurance"
+        },
+        {
+          "source": "member:not_covered",
+          "target": "member",
+          "value_paise": 0,
+          "label": "Not covered"
         }
       ]
     }
@@ -1713,7 +1838,7 @@
   ],
   "letters": [
     {
-      "letter_id": "ltr-acl-plan_b",
+      "letter_id": "pa-clm-aarav-acl-plan_b",
       "plan_id": "plan_b",
       "insurer": "Insurer2",
       "role": "primary",
@@ -1721,7 +1846,7 @@
       "claim_id": "clm-aarav-acl",
       "subject": "Pre-authorisation request: ACL reconstruction and medial meniscectomy (right knee)",
       "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style>\nbody{font-family:Georgia,'Noto Serif',serif;color:#14213D;margin:40px 48px;line-height:1.55;font-size:14px;background:#fff}\nh1{font-size:17px;margin:0 0 4px} .muted{color:#5b6377;font-size:12px} table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}\ntd,th{border-bottom:1px solid #e3e5ea;padding:6px 4px;text-align:left} th{font-weight:600} .r{text-align:right;font-variant-numeric:tabular-nums}\n</style></head><body>\n<p class=\"muted\">4 December 2026 · Mumbai</p>\n<p>To: Pre-authorisation Desk, Insurer2<br>Re: Plan B (Corporate Health) · Member ID INS2-CHP-771093-01 · Aarav Sen</p>\n<h1>Request for pre-authorisation — planned arthroscopic knee surgery (primary plan)</h1>\n<p>We request pre-authorisation for Aarav Sen (DOB 14 Mar 1990) for planned surgery at Suncrest Orthopaedic &amp; Sports Injury Hospital, Powai,\nunder Dr. Vikram Deshpande, MS (Ortho). Admission 14 Dec 2026; tentative date of surgery 15 Dec 2026.</p>\n<table><tr><th>CPT</th><th>Procedure</th><th>Side</th><th class=\"r\">Estimate (₹)</th></tr>\n<tr><td>29888</td><td>Arthroscopically aided ACL reconstruction</td><td>Right</td><td class=\"r\">3,50,000</td></tr>\n<tr><td>29881</td><td>Knee arthroscopy with medial meniscectomy</td><td>Right</td><td class=\"r\">1,00,000</td></tr>\n<tr><td></td><td><b>Total</b></td><td></td><td class=\"r\"><b>4,50,000</b></td></tr></table>\n<p><b>Diagnosis.</b> S83.511A complete ACL tear, right knee; S83.231A complex medial meniscus tear, right knee (MRI 21 Nov 2026, Arcadia Imaging).</p>\n<p><b>Medical necessity.</b> Positive Lachman (grade 2) and anterior drawer with recurrent giving way in an active 36-year-old. The inner-zone meniscal tear is not repairable,\nsupporting partial meniscectomy. Both procedures are in the same knee under one anaesthetic.</p>\n<p><b>Coordination of benefits.</b> Aarav is the policyholder on Plan B, which is primary. Expected Plan B payment ₹3,87,000. This request is made under clause plan_b.sob.8.2.</p>\n<p>Enclosures: MRI report (2 pages), referral note (10 Nov 2026), surgeon's estimate SOSH/EST/26/03317.</p>\n<p>Yours faithfully,<br>Aarav Sen</p></body></html>",
-      "pdf_path": null,
+      "pdf_path": "letters/pa-clm-aarav-acl-plan_b.pdf",
       "evidence_ids": [
         "ev-0040",
         "ev-0041",
@@ -1745,7 +1870,7 @@
       }
     },
     {
-      "letter_id": "ltr-acl-plan_a",
+      "letter_id": "pa-clm-aarav-acl-plan_a",
       "plan_id": "plan_a",
       "insurer": "Insurer1",
       "role": "secondary",
@@ -1753,7 +1878,7 @@
       "claim_id": "clm-aarav-acl",
       "subject": "Pre-authorisation request (secondary cover): ACL reconstruction and medial meniscectomy (right knee)",
       "html": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style>\nbody{font-family:Georgia,'Noto Serif',serif;color:#14213D;margin:40px 48px;line-height:1.55;font-size:14px;background:#fff}\nh1{font-size:17px;margin:0 0 4px} .muted{color:#5b6377;font-size:12px} table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px}\ntd,th{border-bottom:1px solid #e3e5ea;padding:6px 4px;text-align:left} th{font-weight:600} .r{text-align:right;font-variant-numeric:tabular-nums}\n</style></head><body>\n<p class=\"muted\">4 December 2026 · Mumbai</p>\n<p>To: Pre-authorisation Desk, Insurer1<br>Re: Plan A (Group Health) · Member ID INS1-GMC-448812-02 · Aarav Sen</p>\n<h1>Request for pre-authorisation — planned arthroscopic knee surgery (secondary plan)</h1>\n<p>We request pre-authorisation for Aarav Sen (DOB 14 Mar 1990) for planned surgery at Suncrest Orthopaedic &amp; Sports Injury Hospital, Powai,\nunder Dr. Vikram Deshpande, MS (Ortho). Admission 14 Dec 2026; tentative date of surgery 15 Dec 2026.</p>\n<table><tr><th>CPT</th><th>Procedure</th><th>Side</th><th class=\"r\">Estimate (₹)</th></tr>\n<tr><td>29888</td><td>Arthroscopically aided ACL reconstruction</td><td>Right</td><td class=\"r\">3,50,000</td></tr>\n<tr><td>29881</td><td>Knee arthroscopy with medial meniscectomy</td><td>Right</td><td class=\"r\">1,00,000</td></tr>\n<tr><td></td><td><b>Total</b></td><td></td><td class=\"r\"><b>4,50,000</b></td></tr></table>\n<p><b>Diagnosis.</b> S83.511A complete ACL tear, right knee; S83.231A complex medial meniscus tear, right knee (MRI 21 Nov 2026, Arcadia Imaging).</p>\n<p><b>Medical necessity.</b> Positive Lachman (grade 2) and anterior drawer with recurrent giving way in an active 36-year-old. The inner-zone meniscal tear is not repairable,\nsupporting partial meniscectomy. Both procedures are in the same knee under one anaesthetic.</p>\n<p><b>Coordination of benefits.</b> Plan B (Insurer2) is primary; Plan A covers Aarav as a dependent spouse and is secondary. Expected Plan A payment after Plan B: ₹63,000. This request is made under clause plan_a.sob.9.1.</p>\n<p>Enclosures: MRI report (2 pages), referral note (10 Nov 2026), surgeon's estimate SOSH/EST/26/03317.</p>\n<p>Yours faithfully,<br>Aarav Sen</p></body></html>",
-      "pdf_path": null,
+      "pdf_path": "letters/pa-clm-aarav-acl-plan_a.pdf",
       "evidence_ids": [
         "ev-0040",
         "ev-0041",
