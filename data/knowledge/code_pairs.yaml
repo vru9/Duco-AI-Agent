@@ -23,11 +23,11 @@ code_pairs:
   - column1: "97110"
     column2: "97010"
     modifier_indicator: null
-    separately_reportable: false
-    url: https://www.cms.gov/files/zip/rvu26d-updated-08-26-2026.zip
-    excerpt: "B = Bundled Code. Payment for covered services are always bundled into payment for other services not specified."
+    separately_reportable: true
+    url: https://www.cms.gov/files/zip/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f4.zip
+    excerpt: null
     verified: true
     notes: >-
-      No NCCI PTP edit in either order (practitioner PTP v323r0 f4, 2026 Q4, and v330r0 f4, 2027 Q1). 97010 is not
-      separately payable for a different reason: PFS status indicator B in RVU26D (PPRRVU2026_Oct_nonQPP.csv), and MCD
-      article A56566 states it is never paid separately. Indian plans set their own rule (plan_a bundles it, plan_b pays it).
+      No NCCI PTP edit exists. Searched both orders in Medicare practitioner PTP files v323r0 f4 (2026 Q4) and v330r0 f4
+      (2027 Q1). Any bundling of 97010 is a payment rule, not an NCCI edit: see the CPT:97010 entry (Medicare PFS status B)
+      and each plan's bundled_codes (plan_a bundles it, plan_b pays it).

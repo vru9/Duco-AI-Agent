@@ -23,17 +23,20 @@ codes:
   - system: CPT
     code: "97110"
     descriptor: Therapeutic exercise, each 15 minutes
-    url: https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=56566
-    excerpt: "CPT 97110 - Therapeutic Exercises to develop strength and endurance, range of motion and flexibility (one or more areas, each 15 minutes)"
+    url: https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c05.pdf
+    excerpt: "23 minutes of therapeutic exercise, code 97110,"
     verified: true
-    notes: MCD billing article A56566 (Outpatient Physical and Occupational Therapy Services), revision effective 2026-04-01.
+    notes: Timed 15-minute code per Medicare Claims Processing Manual ch. 5 sec. 20.2.C example; also listed in MCD billing article A56566 (revision effective 2026-04-01).
   - system: CPT
     code: "97010"
     descriptor: Hot or cold pack application
     url: https://www.cms.gov/medicare-coverage-database/view/article.aspx?articleid=56566
     excerpt: "Code 97010 is bundled. It may be bundled with any therapy code."
     verified: true
-    notes: A56566 adds that 97010 is never paid separately by Medicare and is denied if billed alone.
+    notes: >-
+      A56566 adds that 97010 is never paid separately by Medicare and is denied if billed alone. Medicare PFS status B
+      (bundled) in RVU26D, https://www.cms.gov/files/zip/rvu26d-updated-08-26-2026.zip (PPRRVU2026_Oct_nonQPP.csv).
+      No NCCI PTP edit with 97110. Medicare-only; Indian plans set their own rule.
   - system: CPT
     code: "29888"
     descriptor: Arthroscopy-aided ACL repair or reconstruction

@@ -144,7 +144,8 @@ def test_timed_unit_rule_for_97110(kb: Knowledge) -> None:
 def test_ncci_pairs(kb: Knowledge) -> None:
     pairs = {(p.column1, p.column2): p for p in kb.code_pairs}
     assert pairs[("29888", "29881")].separately_reportable is True
-    assert pairs[("97110", "97010")].separately_reportable is False
+    assert pairs[("97110", "97010")].separately_reportable is True
+    assert "status B" in (kb.code("CPT", "97010").notes or "")
 
 
 def test_irdai_multiple_policies_regulation(kb: Knowledge) -> None:

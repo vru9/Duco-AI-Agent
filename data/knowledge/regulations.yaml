@@ -9,7 +9,9 @@ regulations:
     summary: >-
       For indemnity health policies the policyholder chooses which policy to claim under; that insurer becomes primary and,
       if its cover falls short of the admissible claim, must coordinate with the other insurers to settle the balance.
-      Para 18 says detailed provisions follow in the PPHI Master Circular (not fetched).
+      Para 18 says detailed provisions follow in the PPHI Master Circular (not fetched). Clause and excerpt were read in
+      the version 1.0 text PDF linked from this page; the image-only version 2.1 was not read. Supports choosing the
+      primary policy only; it does not define US-style secondary payment of deductible or coinsurance.
     url: https://irdai.gov.in/document-detail?documentId=4942918
     verified: true
   - id: irdai.hlt.2024.multiple_policies.balance
