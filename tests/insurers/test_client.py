@@ -217,3 +217,20 @@ def test_schema_invalid_exhausts_retries_without_passing_bad_data(make_gateway):
         gw.get_plan("plan_a")
     assert t.switch.calls == 4
     assert len(kinds(gw, "validation_fail")) == 4 and len(kinds(gw, "retry")) == 3
+
+
+@pytest.mark.parametrize("seed", [1, 7, 42])
+def test_chaos_profile_never_leaks_bad_data(make_gateway, seed):
+    transports = {}
+    for key in ("insurer1", "insurer2"):
+        app = create_app(key, profile="chaos", seed=seed)
+        app.state.faults.latency_s = lambda: 0.0
+        transports[key] = asgi_transport(app)
+    gw = make_gateway(transport=transports, breaker_threshold=10)
+    try:
+        hh = gw.get_household()
+        assert len(hh.coverages) == 4 and len(hh.accumulators) == 4
+        assert gw.get_plan("plan_a").plan_id == "plan_a"
+    except InsurerUnavailable:
+        assert "INSURER_UNAVAILABLE" in codes(gw)
+    assert kinds(gw, "retry")
