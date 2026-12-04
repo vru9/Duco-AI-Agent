@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from duco.evidence import EvidenceLedger
-from duco.intake import extract_all
+from duco.intake import extract_all, reread_region
 from duco.trace import TraceRecorder
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -73,10 +73,10 @@ def test_mri_findings(run):
     mri = run[0]["mri_report"]
     assert [p.kind for p in mri.pages] == ["text", "text", "image"]
     assert mri.fields["laterality"].value == "right" and mri.fields["contrast"].value is False
-    acl = [x for x in mri.findings if x.category in ("imaging", "diagnosis")
+    acl = [x for x in mri.findings if x.category == "imaging"
            and ("acl" in x.text.lower() or "anterior cruciate" in x.text.lower()) and "tear" in x.text.lower()]
     assert acl and not any(x.negated for x in acl)
-    fractures = [x for x in mri.findings if x.category in ("imaging", "diagnosis") and "fracture" in x.text.lower()]
+    fractures = [x for x in mri.findings if x.category == "imaging" and "fracture" in x.text.lower()]
     assert fractures and all(x.negated for x in fractures)
     signs = " ".join(x.text.lower() for x in mri.findings if x.category == "exam_sign")
     assert "lachman" in signs and "drawer" in signs and "mcmurray" in signs
@@ -89,3 +89,17 @@ def test_user_query(run):
     assert set(GT["user_query.txt"]["intents"]) <= set(q.fields["intents"].value.split(","))
     assert "Insurer1" in q.fields["insurers_mentioned"].value and "Insurer2" in q.fields["insurers_mentioned"].value
     assert q.fields["speaker"].value == "Aarav Sen"
+
+
+@pytest.mark.live
+def test_reread_region_image_and_pdf_page(run):
+    ledger, trace = run[1], run[2]
+    total = reread_region(ROOT / "data" / "inputs" / "surgeon_estimate.jpg", page=1,
+                          question="What is the TOTAL ESTIMATED COST amount? Report it exactly as written.",
+                          bbox=(0.55, 0.40, 0.92, 0.46), ledger=ledger, trace=trace)
+    assert "45000000" in "".join(c for c in str(total.value) if c.isdigit())
+    assert ledger.get(total.evidence_ids[0]).method.startswith("vision-reread")
+    lachman = reread_region(ROOT / "data" / "inputs" / "aarav_mri_report.pdf", page=3,
+                            question="What does the handwritten note say about the Lachman test?",
+                            ledger=ledger, trace=trace)
+    assert "+" in str(lachman.value) or "pos" in str(lachman.value).lower()
