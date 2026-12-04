@@ -1,0 +1,85 @@
+/* Shared styles for synthetic input documents. Fonts are bundled (OFL / Apache-2.0). */
+@font-face { font-family: "Carlito"; src: url("../assets/fonts/Carlito-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Carlito"; src: url("../assets/fonts/Carlito-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Arimo"; src: url("../assets/fonts/Arimo.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Noto Sans"; src: url("../assets/fonts/NotoSans.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Noto Serif"; src: url("../assets/fonts/NotoSerif.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Roboto Mono"; src: url("../assets/fonts/RobotoMono.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Kalam"; src: url("../assets/fonts/Kalam-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Kalam"; src: url("../assets/fonts/Kalam-Light.ttf"); font-weight: 300; }
+@font-face { font-family: "Caveat"; src: url("../assets/fonts/Caveat.ttf"); font-weight: 400 700; }
+@font-face { font-family: "Reenie"; src: url("../assets/fonts/ReenieBeanie.ttf"); }
+@font-face { font-family: "SigA"; src: url("../assets/fonts/HerrVonMuellerhoff-Regular.ttf"); }
+@font-face { font-family: "SigB"; src: url("../assets/fonts/MrsSaintDelafield-Regular.ttf"); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { -webkit-font-smoothing: antialiased; }
+
+/* An A4 sheet at 96 CSS px / inch. */
+.page {
+  position: relative;
+  width: 794px;
+  height: 1123px;
+  overflow: hidden;
+  background: #fff;
+  color: #1b1b1b;
+}
+.page.a5 { width: 559px; height: 794px; }
+
+/* ---- handwriting ------------------------------------------------------ */
+:root { --ink-blue: #1d2f8a; --ink-black: #20232b; --ink-red: #b3261e; }
+.hw {
+  position: absolute;
+  font-family: "Kalam", cursive;
+  font-weight: 400;
+  color: var(--ink-blue);
+  line-height: 1.15;
+  white-space: nowrap;
+  filter: url(#ink);
+  text-shadow: 0 0 0.5px rgba(20, 35, 120, 0.55);
+}
+.hw.caveat { font-family: "Caveat", cursive; font-weight: 500; }
+.hw.reenie { font-family: "Reenie", cursive; }
+.hw.black { color: var(--ink-black); text-shadow: 0 0 0.5px rgba(10, 10, 10, 0.5); }
+.hw.red { color: var(--ink-red); }
+.hw .w { display: inline-block; white-space: nowrap; }
+.hw .c { display: inline-block; }
+
+.sig { position: absolute; color: var(--ink-blue); white-space: nowrap; filter: url(#ink); }
+.sig.a { font-family: "SigA", cursive; }
+.sig.b { font-family: "SigB", cursive; }
+
+/* Hand-drawn overlays (strikes, circles, ticks) are injected as SVG by handwriting.js */
+.hand-svg { position: absolute; pointer-events: none; overflow: visible; filter: url(#ink); }
+
+/* ---- rubber stamps ----------------------------------------------------- */
+.stamp {
+  position: absolute;
+  font-family: "Arimo", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 3px solid currentColor;
+  outline: 1.5px solid currentColor;
+  outline-offset: 3px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  opacity: 0.78;
+  mix-blend-mode: multiply;
+  filter: url(#grunge);
+}
+.stamp.red { color: #c0262d; }
+.stamp.blue { color: #2a3f9e; }
+.round-stamp { position: absolute; mix-blend-mode: multiply; opacity: 0.8; filter: url(#grunge); }
+
+.specimen {
+  position: absolute;
+  bottom: 6px;
+  left: 0; right: 0;
+  text-align: center;
+  font: 6.5px/1 "Arimo", sans-serif;
+  color: #9a9a9a;
+  letter-spacing: 0.3px;
+}
+.hw.inline { position: relative; display: inline-block; vertical-align: baseline; }

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KPS/26-27/1184</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .page { font-family: "Carlito", "Noto Sans", sans-serif; font-size: 12.4px; padding: 34px 44px 30px; }
+  .lh { display: flex; align-items: center; gap: 14px; padding-bottom: 10px; border-bottom: 3px solid #0f766e; }
+  .lh .brand { flex: 1; }
+  .lh .brand .name { font: 700 27px/1 "Noto Sans", sans-serif; letter-spacing: 3px; color: #0f5f59; }
+  .lh .brand .sub { font-size: 14.5px; font-weight: 700; color: #134e4a; margin-top: 3px; }
+  .lh .brand .tag { font-size: 10.5px; color: #3f6f6b; margin-top: 3px; letter-spacing: .4px; }
+  .lh .addr { text-align: right; font-size: 10.6px; line-height: 1.42; color: #2c3e3c; }
+  .thin { height: 1px; background: #0f766e; margin-top: 2px; }
+
+  .titlebar { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 4px; }
+  .titlebar .t { font: 700 15px/1 "Noto Sans", sans-serif; letter-spacing: 2px; background: #e6f2f1; padding: 6px 14px; border: 1px solid #9cc8c3; }
+  .titlebar .meta { font-size: 12.5px; line-height: 1.5; }
+  .gst { font-size: 9.8px; color: #555; margin-bottom: 8px; }
+
+  table { border-collapse: collapse; width: 100%; }
+  .pt td { border: 1px solid #b8c9c7; padding: 4px 7px; vertical-align: top; height: 25px; }
+  .pt td.k { width: 112px; background: #f3f8f7; font-weight: 700; color: #234; }
+  .pt td.v { position: relative; }
+
+  .charges { margin-top: 12px; }
+  .charges th { background: #0f766e; color: #fff; font-weight: 700; padding: 6px 7px; text-align: left; font-size: 12px; }
+  .charges td { border-bottom: 1px solid #c9d6d4; padding: 8px 7px; vertical-align: top; position: relative; }
+  .charges td.n { text-align: right; white-space: nowrap; font-family: "Roboto Mono", monospace; font-size: 11.6px; }
+  .charges td.c { text-align: center; font-family: "Roboto Mono", monospace; font-size: 11.6px; }
+  .charges .desc b { display: block; }
+  .charges .desc span { color: #555; font-size: 11px; }
+
+  .lower { display: flex; gap: 18px; margin-top: 10px; }
+  .dos { flex: 1; border: 1px dashed #9cb5b2; padding: 8px 10px; font-size: 11.6px; line-height: 1.6; position: relative; }
+  .dos .h { font-weight: 700; color: #0f5f59; }
+  .totals { width: 268px; }
+  .totals td { padding: 4px 7px; border-bottom: 1px solid #e2e8e7; position: relative; }
+  .totals td.n { text-align: right; font-family: "Roboto Mono", monospace; font-size: 11.8px; }
+  .totals tr.grand td { font-weight: 700; background: #f3f8f7; border-top: 2px solid #0f766e; font-size: 13px; }
+  .words { margin-top: 10px; font-size: 12px; position: relative; }
+
+  .foot { position: absolute; left: 44px; right: 44px; bottom: 30px; }
+  .foot .row { display: flex; justify-content: space-between; align-items: flex-end; }
+  .terms { font-size: 9.6px; color: #4a4a4a; line-height: 1.5; width: 400px; }
+  .terms b { color: #222; }
+  .signblock { width: 240px; text-align: center; position: relative; font-size: 10.8px; line-height: 1.35; }
+  .signblock .line { border-top: 1px solid #333; padding-top: 4px; margin-top: 46px; }
+  .received { font-size: 11px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="page" id="sheet">
+
+  <div class="lh">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="30" fill="#0f766e"/>
+      <circle cx="32" cy="32" r="25" fill="none" stroke="#9fe0d8" stroke-width="1.4"/>
+      <g fill="#ecfdf9">
+        <circle cx="35" cy="14" r="4.2"/>
+        <rect x="27.5" y="20.5" width="10" height="4.4" rx="2.2"/>
+        <rect x="26" y="26.5" width="11" height="4.4" rx="2.2"/>
+        <rect x="25.5" y="32.5" width="11.5" height="4.4" rx="2.2"/>
+        <rect x="26.5" y="38.5" width="11.5" height="4.4" rx="2.2"/>
+        <rect x="28.5" y="44.5" width="10.5" height="4.4" rx="2.2"/>
+      </g>
+      <path d="M17 44 C 22 35, 22 26, 18 18" stroke="#ecfdf9" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M47 44 C 42 35, 42 26, 46 18" stroke="#ecfdf9" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="brand">
+      <div class="name">KINETIQ</div>
+      <div class="sub">Physiotherapy &amp; Spine Rehab Centre</div>
+      <div class="tag">ORTHO &nbsp;•&nbsp; SPORTS &nbsp;•&nbsp; POST-SURGICAL &nbsp;•&nbsp; NEURO REHAB</div>
+    </div>
+    <div class="addr">
+      Shop 4 &amp; 5, Ground Floor, Sai Prasad CHS,<br>
+      Juhu Lane, Andheri (West), Mumbai – 400 058<br>
+      Tel: 022-2620 4418 &nbsp;|&nbsp; +91 99200 41418<br>
+      Mon–Sat: 8:00 am – 9:00 pm<br>
+      Clinic Regn. No.: BMC/K-W/HCE/2019/0457
+    </div>
+  </div>
+  <div class="thin"></div>
+
+  <div class="titlebar">
+    <div class="meta">Invoice No.: <b>KPS/26-27/1184</b><br>Bill Type: <b>Credit</b></div>
+    <div class="t">BILL OF SUPPLY / INVOICE</div>
+    <div class="meta" style="text-align:right">Date: <b>29/11/2026</b><br>Page 1 of 1</div>
+  </div>
+  <div class="gst">GST not charged — health care services by a clinical establishment are exempt vide Notification No. 12/2017-Central Tax (Rate), Sl. No. 74.</div>
+
+  <table class="pt">
+    <tr><td class="k">Patient Name</td><td class="v"><b>Mrs. Priya Sen</b></td><td class="k">Patient ID</td><td class="v">KPS-P-02391</td></tr>
+    <tr><td class="k">Age / Sex</td><td class="v">34 Y / F</td><td class="k">Mobile</td><td class="v">+91 98XXX X4127</td></tr>
+    <tr><td class="k">Address</td><td class="v">B-1203, Sunrise Heights, Powai, Mumbai – 400 076</td><td class="k">Referred by</td><td class="v">Dr. Sameer Joshi, MS (Ortho)</td></tr>
+    <tr><td class="k">Chief Complaint</td><td class="v">Low back pain</td><td class="k">Treating PT</td><td class="v">Dr. Neha Kulkarni (PT)</td></tr>
+    <tr><td class="k">Period of Rx</td><td class="v">03/11/2026 – 28/11/2026</td><td class="k">Payment Mode</td>
+        <td class="v"><span class="hw inline" style="font-size:16px; top:-3px">Reimb. (ins. claim)</span></td></tr>
+    <tr><td class="k">Insurance / TPA</td>
+        <td class="v"><span class="hw inline" style="font-size:16px; top:-3px">Insurer1 — Plan A (corporate)</span></td>
+        <td class="k">Policy / Member ID</td>
+        <td class="v"><span class="hw inline" style="font-size:16px; top:-3px">INS1-GMC-448812 / 01 (self)</span></td></tr>
+  </table>
+
+  <table class="charges">
+    <tr><th style="width:34px">Sl.</th><th>Description of Service</th><th style="width:78px; text-align:center">Sessions</th><th style="width:88px; text-align:right">Rate (₹)</th><th style="width:104px; text-align:right">Amount (₹)</th></tr>
+    <tr>
+      <td>1</td>
+      <td class="desc"><b>Physiotherapy Evaluation — initial assessment</b><span>Posture &amp; gait analysis, lumbar ROM, SLR / neuro screen, Oswestry Disability Index</span></td>
+      <td class="c">1</td><td class="n">3,000.00</td><td class="n">3,000.00</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td class="desc"><b>Therapeutic Exercise — supervised, 45 min</b><span>Core stabilisation &amp; McKenzie extension protocol, lumbar mobility, home programme</span></td>
+      <td class="c"><span data-strike="line">11</span> <span class="hw inline" style="font-size:19px; top:2px">10</span></td>
+      <td class="n">2,400.00</td>
+      <td class="n"><span data-strike="line">26,400.00</span><br><span class="hw inline" style="font-size:18px; top:-1px">24,000/-</span></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td class="desc"><b>Moist Heat Pack — lumbar, 15 min</b><span>Adjunct modality, given with each therapy session</span></td>
+      <td class="c"><span data-strike="line">11</span> <span class="hw inline" style="font-size:19px; top:2px">10</span></td>
+      <td class="n">300.00</td>
+      <td class="n"><span data-strike="line">3,300.00</span><br><span class="hw inline" style="font-size:18px; top:-1px">3,000/-</span></td>
+    </tr>
+  </table>
+
+  <div class="lower">
+    <div class="dos">
+      <div class="h">Dates of Service</div>
+      Evaluation: 03/11/2026<br>
+      Therapy sessions: 05/11, 07/11, 10/11, 12/11, 14/11, 17/11, <span data-strike="line">19/11</span>, 21/11, 24/11, 26/11, 28/11/2026
+      <span class="hw" style="font-size:15.5px; left:150px; top:84px; transform:rotate(-2deg)">19/11 — pt. absent, not charged. RK</span>
+      <div style="height:30px"></div>
+      <span class="hw" style="font-size:15px; left:10px; top:128px; transform:rotate(-1deg)">Dx for claim: chronic low back pain (mech.) ~6 mths</span>
+    </div>
+    <table class="totals">
+      <tr><td>Sub-total</td><td class="n"><span data-strike="line">32,700.00</span></td></tr>
+      <tr><td>Less: Discount</td><td class="n">0.00</td></tr>
+      <tr><td>Net Payable</td><td class="n"><span data-strike="line">32,700.00</span></td></tr>
+      <tr><td>Amount Received</td><td class="n">0.00</td></tr>
+      <tr class="grand"><td>Balance Due</td><td class="n">₹ <span data-strike="double">32,700.00</span></td></tr>
+      <tr><td colspan="2" style="height:46px; border:0; text-align:right">
+        <span class="hw inline" data-circle="7" style="font-size:24px; top:4px; right:6px">₹ 30,000/-</span>
+      </td></tr>
+    </table>
+  </div>
+
+  <div class="words">Amount in words: <i data-strike="line">Rupees Thirty-Two Thousand Seven Hundred Only</i>
+    <span class="hw inline" style="font-size:17px; margin-left:10px">Rs. Thirty thousand only — RK 29/11</span>
+  </div>
+
+  <span class="hw" style="font-size:16px; left:560px; top:6px; transform:rotate(-2.5deg)">Orig. + Rx copy given to pt. 29/11</span>
+
+  <div class="foot">
+    <div class="row">
+      <div class="terms">
+        <b>Terms &amp; Declarations</b><br>
+        1. Computer generated bill. Manual corrections are valid only with authorised initials.<br>
+        2. For insurance reimbursement, submit this bill with the referral, treatment summary &amp; session record.<br>
+        3. Payment due within 15 days of invoice date. Cheques subject to realisation.<br>
+        4. Subject to Mumbai jurisdiction.
+        <div class="received">Received with thanks: ₹ ______________ &nbsp; by Cash / UPI / Card / Cheque</div>
+      </div>
+      <div class="signblock">
+        <span class="sig a" style="font-size:44px; left:58px; top:-6px; transform:rotate(-6deg)">Neha Kulkarni</span>
+        <div class="line"><b>Dr. Neha Kulkarni (PT)</b><br>BPTh, MPTh (Musculoskeletal)<br>MSOTPT Council Reg. No. P-2014/07731</div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="round-stamp" width="132" height="132" viewBox="0 0 132 132" style="left:470px; top:930px; transform:rotate(-14deg)">
+    <defs><path id="ring" d="M66,66 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs>
+    <g fill="none" stroke="#2a3f9e"><circle cx="66" cy="66" r="62" stroke-width="3"/><circle cx="66" cy="66" r="38" stroke-width="1.6"/></g>
+    <text font-family="Arimo" font-weight="700" font-size="12.5" letter-spacing="1.6" fill="#2a3f9e">
+      <textPath href="#ring">KINETIQ PHYSIOTHERAPY ★ ANDHERI (W) ★ MUMBAI ★</textPath>
+    </text>
+    <text x="66" y="62" text-anchor="middle" font-family="Arimo" font-weight="700" font-size="11" fill="#2a3f9e">SPINE &amp;</text>
+    <text x="66" y="76" text-anchor="middle" font-family="Arimo" font-weight="700" font-size="11" fill="#2a3f9e">REHAB</text>
+  </svg>
+
+  <div class="stamp red" style="left:478px; top:858px; font-size:21px; transform:rotate(-9deg)">Payment Pending</div>
+
+  <span class="hw" style="font-size:16.5px; left:52px; top:832px; transform:rotate(-1.5deg)">Pt. claiming from Insurer1 (Plan A, self) — will clear bal.<br>after settlement.</span>
+  <span class="hw" style="font-size:16.5px; left:52px; top:884px; transform:rotate(-1deg)">F/up call 15/12. &nbsp;— Rekha K. (billing)</span>
+
+  <div class="specimen">SYNTHETIC SPECIMEN · generated for the DuCO-Agent assessment · not a real medical bill</div>
+</div>
+<script src="handwriting.js"></script>
+</body>
+</html>
