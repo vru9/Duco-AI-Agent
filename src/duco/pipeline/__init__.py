@@ -143,6 +143,8 @@ def run_pipeline(inputs_dir: Path | str | None = None, *, mode: str = "standard_
         if resume:
             snap = app.get_state(config)
             state = dict(snap.values)
+            if not snap.next and state.get("status") not in (None, "running"):
+                return write_run(ctx, state, state["status"])
             trace.emit("pipeline", "decision", f"resuming {run_id} before {list(snap.next) or 'end'}",
                        next=list(snap.next))
             if answers:
@@ -178,10 +180,11 @@ def run_pipeline(inputs_dir: Path | str | None = None, *, mode: str = "standard_
         trace.emit("pipeline", "error", f"run failed: {type(e).__name__}: {e}", exception=type(e).__name__)
         return write_run(ctx, state or {"run_id": run_id, "mode": mode}, "failed")
     finally:
-        if ctx.services is not None and hasattr(ctx.services, "stop"):
-            try:
-                ctx.services.stop()
-            except Exception:
-                pass
+        for res, meth in ((ctx.gateway, "close"), (ctx.services, "stop")):
+            if res is not None and hasattr(res, meth):
+                try:
+                    getattr(res, meth)()
+                except Exception:
+                    pass
         conn.close()
         G.unregister(run_id)

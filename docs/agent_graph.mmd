@@ -12,18 +12,18 @@ graph TD;
 	reextract(reextract)
 	human_review(human_review)
 	build_claims(build_claims)
-	fetch_plan(fetch_plan)
+	fetch_plans(fetch_plans)
 	preauth_check(preauth_check)
 	cob(cob)
 	outputs(outputs)
 	finalize(finalize)
 	__end__([<p>__end__</p>]):::last
 	__start__ --> start_services;
-	build_claims -.-> fetch_plan;
+	build_claims -.-> fetch_plans;
 	build_claims -.-> finalize;
 	cob -.-> finalize;
 	cob -.-> outputs;
-	fetch_plan --> preauth_check;
+	fetch_plans --> preauth_check;
 	human_review --> build_claims;
 	intake -.-> finalize;
 	intake -.-> validate;

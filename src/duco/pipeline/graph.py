@@ -36,12 +36,6 @@ from ..trace import TraceRecorder
 PLAN_IDS = ("plan_a", "plan_b")
 DEGRADABLE = (NotImplementedError, ImportError, LLMUnavailable)
 
-NODE_ORDER = [
-    "start_services", "load_household", "intake", "validate", "reextract", "human_review",
-    "build_claims", "fetch_plan", "preauth_check", "cob", "outputs", "finalize",
-]
-
-
 def _merge_dict(a: dict | None, b: dict | None) -> dict:
     out = dict(a or {})
     out.update(b or {})
@@ -67,7 +61,7 @@ class PipelineState(TypedDict, total=False):
     pending_questions: list[dict]
     user_answers: dict[str, str]
     status: str
-    plan_id: str  # set only in fetch_plan Send payloads
+    plan_id: str  # set only in fetch_plans Send payloads
 
 
 @dataclass
@@ -110,23 +104,23 @@ def make_gateway(*, ledger: EvidenceLedger, trace: TraceRecorder, settings: Sett
     return InsurerGateway(ledger=ledger, trace=trace, settings=settings)
 
 
-def _insurers_reachable(settings: Settings) -> bool:
-    try:
-        import httpx
+def reset_insurer_faults(settings: Settings) -> None:
+    import httpx
 
-        for url in (settings.insurer1_url, settings.insurer2_url):
-            httpx.get(url.rstrip("/") + "/health", timeout=0.4)
-        return True
-    except Exception:
-        return False
+    for url in (settings.insurer1_url, settings.insurer2_url):
+        try:
+            httpx.post(f"{url.rstrip('/')}/admin/faults/reset", params={"profile": settings.fault_profile},
+                       timeout=1.0)
+        except Exception:
+            pass
 
 
 def start_insurer_services(settings: Settings):
-    if _insurers_reachable(settings):
-        return None
     from ..insurers import server
 
-    return server.start_background(profile=settings.fault_profile)
+    handle = server.start_background(profile=settings.fault_profile, settings=settings)
+    reset_insurer_faults(settings)
+    return handle
 
 
 def gateway_for(ctx: RunContext):
@@ -195,8 +189,8 @@ def node(name: str) -> Callable:
             ctx = get_context(state["run_id"])
             label = name if "plan_id" not in state else f"{name}[{state['plan_id']}]"
             t0 = time.perf_counter()
-            ctx.trace.emit(name, "node_start", f"{label} started", **({"plan_id": state["plan_id"]}
-                                                                       if "plan_id" in state else {}))
+            tags = {"plan_id": state["plan_id"]} if "plan_id" in state else {}
+            ctx.trace.emit(name, "node_start", f"{label} started", **tags)
             outcome = "ok"
             try:
                 update = fn(ctx, state) or {}
@@ -214,12 +208,13 @@ def node(name: str) -> Callable:
                 ms = round((time.perf_counter() - t0) * 1000, 1)
                 ctx.trace.emit(name, "error", f"{label} failed: {type(e).__name__}: {e}",
                                exception=type(e).__name__)
-                ctx.trace.emit(name, "node_end", f"{label} failed", duration_ms=ms, outcome="error")
+                ctx.trace.emit(name, "node_end", f"{label} failed", duration_ms=ms, outcome="error", **tags)
                 raise
             if update.get("degradations") and outcome == "ok":
                 outcome = "degraded"
             ms = round((time.perf_counter() - t0) * 1000, 1)
-            ctx.trace.emit(name, "node_end", f"{label} finished ({outcome})", duration_ms=ms, outcome=outcome)
+            ctx.trace.emit(name, "node_end", f"{label} finished ({outcome})", duration_ms=ms, outcome=outcome,
+                           **tags)
             snapshot_ledger(ctx)
             return update
 
@@ -260,13 +255,11 @@ def start_services(ctx: RunContext, state: dict) -> dict:
         ctx.services = start_insurer_services(ctx.settings)
     except DEGRADABLE as e:
         raise Degraded(f"insurer mock servers unavailable ({type(e).__name__}); gateway calls may fall back")
-    except OSError as e:
-        raise Degraded(f"insurer mock servers not started: {e}")
-    if ctx.services is not None:
-        ctx.trace.emit("start_services", "tool_call", "started insurer mock APIs",
-                       fault_profile=ctx.settings.fault_profile)
-    else:
-        ctx.trace.emit("start_services", "decision", "insurer mock APIs already reachable")
+    except Exception as e:
+        raise Degraded(f"insurer mock servers not started: {type(e).__name__}: {e}")
+    h = ctx.services
+    ctx.trace.emit("start_services", "tool_call", "insurer mock APIs ready", fault_profile=ctx.settings.fault_profile,
+                   started=list(getattr(h, "started", []) or []), reused=list(getattr(h, "reused", []) or []))
     return {}
 
 
@@ -274,7 +267,10 @@ def _household_from_yaml(settings: Settings) -> Household:
     try:
         from ..cob.plans import load_household_yaml
 
-        return load_household_yaml(settings.plans_dir / "household.yaml")
+        try:
+            return load_household_yaml()
+        except TypeError:
+            return load_household_yaml(settings.plans_dir / "household.yaml")
     except (ImportError, AttributeError, NotImplementedError, TypeError):
         data = yaml.safe_load((settings.plans_dir / "household.yaml").read_text())
         return Household.model_validate(data)
@@ -466,27 +462,32 @@ def build_claims(ctx: RunContext, state: dict) -> dict:
 def route_after_claims(state: dict):
     if not state.get("claims"):
         return "finalize"
-    return [Send("fetch_plan", {"run_id": state["run_id"], "plan_id": pid}) for pid in PLAN_IDS]
+    return [Send("fetch_plans", {"run_id": state["run_id"], "plan_id": pid}) for pid in PLAN_IDS]
 
 
 def _plan_from_yaml(settings: Settings, plan_id: str) -> PlanSchedule:
-    return PlanSchedule.model_validate(yaml.safe_load((settings.plans_dir / f"{plan_id}.yaml").read_text()))
+    try:
+        from ..cob.plans import load_plan_yaml
+
+        return load_plan_yaml(plan_id)
+    except (ImportError, AttributeError, NotImplementedError, TypeError):
+        return PlanSchedule.model_validate(yaml.safe_load((settings.plans_dir / f"{plan_id}.yaml").read_text()))
 
 
-@node("fetch_plan")
-def fetch_plan(ctx: RunContext, state: dict) -> dict:
+@node("fetch_plans")
+def fetch_plans(ctx: RunContext, state: dict) -> dict:
     pid = state["plan_id"]
     gw = gateway_for(ctx)
     reason = ctx.gateway_error
     if gw is not None:
         try:
             plan = gw.get_plan(pid)
-            ctx.trace.emit("fetch_plan", "tool_call", f"{pid} schedule from {plan.insurer} API",
+            ctx.trace.emit("fetch_plans", "tool_call", f"{pid} schedule from {plan.insurer} API",
                            plan_id=pid, version=plan.version)
             return {"plans": {pid: _dump(plan)}}
         except Exception as e:
             reason = f"{type(e).__name__}: {e}"
-    ctx.trace.emit("fetch_plan", "fallback", f"{pid}: insurer API unavailable; using mock SOB file",
+    ctx.trace.emit("fetch_plans", "fallback", f"{pid}: insurer API unavailable; using mock SOB file",
                    plan_id=pid, reason=reason)
     plan = _plan_from_yaml(ctx.settings, pid)
     ctx.ledger.add(kind="document", source=f"data/plans/{pid}.yaml", method="yaml-fallback",
@@ -625,13 +626,21 @@ def compute_status(state: dict) -> str:
 
 @node("finalize")
 def finalize(ctx: RunContext, state: dict) -> dict:
+    issues = issues_of(state)
+    known = {i.id for i in issues}
+    for gi in getattr(ctx.gateway, "issues", None) or []:
+        gi = Issue.model_validate(_dump(gi))
+        if gi.id not in known:
+            issues.append(gi)
+            known.add(gi.id)
+    state = {**state, "issues": _dump(issues)}
     status = compute_status(state)
     ctx.trace.emit("finalize", "decision", f"run {status}", status=status,
                    degradations=len(state.get("degradations") or []))
     from . import write_run
 
     write_run(ctx, {**state, "status": status})
-    return {"status": status}
+    return {"status": status, "issues": state["issues"]}
 
 
 def build_graph() -> StateGraph:
@@ -643,7 +652,7 @@ def build_graph() -> StateGraph:
     g.add_node("reextract", reextract)
     g.add_node("human_review", human_review)
     g.add_node("build_claims", build_claims)
-    g.add_node("fetch_plan", fetch_plan)
+    g.add_node("fetch_plans", fetch_plans)
     g.add_node("preauth_check", preauth_check)
     g.add_node("cob", cob)
     g.add_node("outputs", outputs)
@@ -658,8 +667,8 @@ def build_graph() -> StateGraph:
                              "build_claims": "build_claims"})
     g.add_edge("reextract", "validate")
     g.add_edge("human_review", "build_claims")
-    g.add_conditional_edges("build_claims", route_after_claims, ["fetch_plan", "finalize"])
-    g.add_edge("fetch_plan", "preauth_check")
+    g.add_conditional_edges("build_claims", route_after_claims, ["fetch_plans", "finalize"])
+    g.add_edge("fetch_plans", "preauth_check")
     g.add_edge("preauth_check", "cob")
     g.add_conditional_edges("cob", route_after_cob, {"outputs": "outputs", "finalize": "finalize"})
     g.add_edge("outputs", "finalize")

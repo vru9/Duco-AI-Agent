@@ -65,7 +65,8 @@ def cmd_serve(args: argparse.Namespace) -> int:
     handle = None
     try:
         handle = start_insurer_services(settings)
-        print("insurer mock APIs " + ("started" if handle else "already running"), flush=True)
+        print(f"insurer mock APIs started={getattr(handle, 'started', [])} reused={getattr(handle, 'reused', [])}",
+              flush=True)
     except Exception as e:
         print(f"insurer mock APIs unavailable: {type(e).__name__}: {e}", file=sys.stderr)
     try:
