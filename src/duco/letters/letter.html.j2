@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>{{ subject }}</title>
+<style>
+  @page { size: A4; margin: 18mm 20mm 20mm 20mm; }
+  :root { --navy: #14213D; --cream: #F4EDE0; --coral: #FF6B5B; --ink: #1d1d1f; --muted: #5b6070; }
+  * { box-sizing: border-box; }
+  body { font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 10.5pt;
+         line-height: 1.5; margin: 0; }
+  .sheet { max-width: 180mm; margin: 0 auto; padding: 0 2mm; }
+  h1, h2, h3 { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif; color: var(--navy);
+               font-weight: 600; }
+  header.band { background: var(--cream); padding: 12px 16px 10px; border-radius: 3px; }
+  header.band .org { font-family: Georgia, serif; font-size: 14pt; color: var(--navy); font-weight: 600; }
+  header.band .sub { color: var(--muted); font-size: 9pt; }
+  hr.rule { border: 0; border-top: 1.5px solid var(--coral); margin: 10px 0 14px; }
+  .meta { display: flex; justify-content: space-between; gap: 16px; font-size: 9.5pt; }
+  .meta .to strong { color: var(--navy); }
+  h1 { font-size: 13.5pt; margin: 14px 0 4px; }
+  h2 { font-size: 11.5pt; margin: 16px 0 6px; padding-bottom: 2px; border-bottom: 1px solid #d9d4c7; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; font-size: 9.5pt; }
+  th { text-align: left; color: var(--navy); font-weight: 600; background: #faf7f1; }
+  th, td { padding: 5px 7px; border-bottom: 1px solid #e6e1d6; vertical-align: top; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr.total td { font-weight: 600; border-top: 1.5px solid var(--navy); }
+  table.kv th { width: 34%; background: none; font-weight: 600; }
+  .cob { background: #faf7f1; border-left: 3px solid var(--navy); padding: 8px 12px; margin: 6px 0; }
+  .muted { color: var(--muted); }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 9px; font-size: 8.5pt; background: var(--navy); color: #fff; }
+  p.narr { margin: 4px 0 8px; text-align: justify; }
+  ul { margin: 4px 0 8px 18px; padding: 0; }
+  .sign { margin-top: 26px; }
+  .sign .line { margin-top: 34px; border-top: 1px solid var(--ink); width: 62mm; }
+  footer { margin-top: 18px; font-size: 8pt; color: var(--muted); border-top: 1px solid #e6e1d6; padding-top: 6px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="band">
+    <div class="org">{{ hospital }}</div>
+    <div class="sub">{{ department }} &middot; {{ surgeon }}</div>
+  </header>
+  <hr class="rule">
+
+  <div class="meta">
+    <div class="to">
+      To,<br><strong>Pre-authorisation Desk</strong><br>{{ insurer }} &middot; {{ plan_name }}
+    </div>
+    <div>
+      Date: {{ letter_date }}<br>
+      Ref: {{ reference }}<br>
+      <span class="badge">{{ role_label }}</span>
+    </div>
+  </div>
+
+  <h1>{{ subject }}</h1>
+  <p>Dear Sir / Madam,</p>
+  <p>{{ opening }}</p>
+
+  <h2>Patient and policy</h2>
+  <table class="kv">
+    <tr><th>Patient</th><td>{{ patient_name }}{% if patient_sex %} ({{ patient_sex }}){% endif %}</td></tr>
+    <tr><th>Member ID</th><td>{{ member_id }}</td></tr>
+    <tr><th>Policyholder</th><td>{{ policyholder_name }}</td></tr>
+    <tr><th>Relationship to policyholder</th><td>{{ relationship }}</td></tr>
+    <tr><th>Plan</th><td>{{ plan_name }}</td></tr>
+  </table>
+
+  <h2>Coordination of benefits</h2>
+  <div class="cob">
+    {% for line in cob_lines %}<div>{{ line }}</div>{% endfor %}
+  </div>
+
+  <h2>Diagnosis (ICD-10-CM)</h2>
+  <table>
+    <tr><th>Code</th><th>Description</th><th></th></tr>
+    {% for d in diagnoses %}
+    <tr><td>{{ d.code }}</td><td>{{ d.description }}</td><td class="muted">{{ "Primary" if d.primary else "" }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Proposed procedures</h2>
+  <table>
+    <tr><th>CPT</th><th>Procedure</th><th>Laterality</th><th>Pre-auth</th><th class="num">Estimated amount</th></tr>
+    {% for p in procedures %}
+    <tr><td>{{ p.cpt }}</td><td>{{ p.description }}</td><td>{{ p.laterality }}</td><td>{{ p.preauth }}</td><td class="num">{{ p.amount }}</td></tr>
+    {% endfor %}
+    <tr class="total"><td colspan="4">Total estimated package</td><td class="num">{{ total }}</td></tr>
+  </table>
+
+  <h2>Admission plan</h2>
+  <table class="kv">
+    {% for k, v in admission %}<tr><th>{{ k }}</th><td>{{ v }}</td></tr>{% endfor %}
+  </table>
+
+  {% for section in narrative %}
+  <h2>{{ section.title }}</h2>
+  <p class="narr">{% for s in section.sentences %}<span data-evidence="{{ s.evidence_ids | join(' ') }}">{{ s.text }}</span> {% endfor %}</p>
+  {% endfor %}
+
+  {% if findings %}
+  <h2>Clinical findings</h2>
+  <ul>{% for f in findings %}<li data-evidence="{{ f.id }}">{{ f.text }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <h2>Attachments</h2>
+  <ol>{% for a in attachments %}<li>{{ a }}</li>{% endfor %}</ol>
+
+  <p>{{ closing }}</p>
+
+  <div class="sign">
+    Yours faithfully,
+    <div class="line"></div>
+    <div><strong>{{ surgeon }}</strong></div>
+    <div class="muted">{{ department }}, {{ hospital }}</div>
+  </div>
+
+  <footer>Letter {{ letter_id }} &middot; facts verified against the claim file &middot; prepared with DuCO-Agent</footer>
+</div>
+</body>
+</html>
