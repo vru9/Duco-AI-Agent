@@ -20,7 +20,6 @@ def load_household_yaml(path: str | Path) -> Household:
 
 
 def load_plans_dir(directory: str | Path) -> dict[str, PlanSchedule]:
-    """Load every ``plan_*.yaml`` in ``directory`` keyed by plan_id."""
     out: dict[str, PlanSchedule] = {}
     for p in sorted(Path(directory).glob("plan_*.yaml")):
         plan = load_plan_yaml(p)
