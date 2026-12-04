@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import importlib
 import json
 import re
 import threading
@@ -143,8 +144,7 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None) -> 
     @app.post("/api/runs")
     def start_run(req: RunRequest) -> JSONResponse:
         try:
-            from .. import pipeline
-            run_pipeline = getattr(pipeline, "run_pipeline")
+            run_pipeline = getattr(importlib.import_module("duco.pipeline"), "run_pipeline")
         except (ImportError, AttributeError) as exc:
             raise HTTPException(501, f"Pipeline is not wired yet ({type(exc).__name__}: {exc}). "
                                      "Showing sample data until `duco run` is available.") from exc
