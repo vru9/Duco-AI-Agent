@@ -2,14 +2,32 @@ code_pairs:
   - column1: "29888"
     column2: "29881"
     modifier_indicator: null
-    separately_reportable: null
-    url: https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-procedure-procedure-ptp-edits
-    verified: false
-    notes: Not yet confirmed against the CMS NCCI PTP files.
+    separately_reportable: true
+    url: https://www.cms.gov/files/zip/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f2.zip
+    excerpt: null
+    verified: true
+    notes: >-
+      No NCCI PTP edit exists. Searched both orders (29888/29881 and 29881/29888) in Medicare practitioner PTP files
+      v323r0 f2 (2026 Q4, effective 2026-10-01) and v330r0 f2 (2027 Q1). These files keep deleted edits, so the pair has
+      never had an edit. NCCI Policy Manual ch. IV (2026) has no ACL/meniscectomy statement. Absence cannot be quoted.
+  - column1: "29888"
+    column2: "29880"
+    modifier_indicator: "9"
+    separately_reportable: true
+    url: https://www.cms.gov/files/zip/medicare-ncci-2026q4-practitioner-ptp-edits-ccipra-v323r0-f2.zip
+    excerpt: "29888 29880 19960101 19960101 9 More extensive procedure"
+    verified: true
+    notes: >-
+      Row in ccipra-v323r0-f2.TXT (tabs shown as spaces). Effective and deletion dates are both 1996-01-01 with
+      indicator 9, so the edit was never active; no reverse-order row. Same in v330r0 (2027 Q1).
   - column1: "97110"
     column2: "97010"
     modifier_indicator: null
-    separately_reportable: null
-    url: https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-procedure-procedure-ptp-edits
-    verified: false
-    notes: Not yet confirmed against the CMS NCCI PTP files.
+    separately_reportable: false
+    url: https://www.cms.gov/files/zip/rvu26d-updated-08-26-2026.zip
+    excerpt: "B = Bundled Code. Payment for covered services are always bundled into payment for other services not specified."
+    verified: true
+    notes: >-
+      No NCCI PTP edit in either order (practitioner PTP v323r0 f4, 2026 Q4, and v330r0 f4, 2027 Q1). 97010 is not
+      separately payable for a different reason: PFS status indicator B in RVU26D (PPRRVU2026_Oct_nonQPP.csv), and MCD
+      article A56566 states it is never paid separately. Indian plans set their own rule (plan_a bundles it, plan_b pays it).

@@ -4,6 +4,55 @@ regulations:
     title: Master Circular on Health Insurance Business
     reference: IRDAI/HLT/CIR/PRO/84/5/2024
     date: "2024-05-29"
-    summary: A policyholder holding more than one health policy may choose the policy under which to lodge a claim.
-    url: https://irdai.gov.in
-    verified: false
+    clause: "Chapter I, para 18(a) (Claims in respect of multiple Policies held by policyholders: Indemnity Policies)"
+    excerpt: "A policyholder can file for claim settlement as per his/her choice under any policy. The Insurer of that chosen policy shall be treated as the primary Insurer."
+    summary: >-
+      For indemnity health policies the policyholder chooses which policy to claim under; that insurer becomes primary and,
+      if its cover falls short of the admissible claim, must coordinate with the other insurers to settle the balance.
+      Para 18 says detailed provisions follow in the PPHI Master Circular (not fetched).
+    url: https://irdai.gov.in/document-detail?documentId=4942918
+    verified: true
+  - id: irdai.hlt.2024.multiple_policies.balance
+    authority: IRDAI
+    title: Master Circular on Health Insurance Business
+    reference: IRDAI/HLT/CIR/PRO/84/5/2024
+    date: "2024-05-29"
+    clause: "Chapter I, para 18(a)"
+    excerpt: "shall coordinate with other Insurers to ensure settlement of the balance amount as per the policy conditions, without causing any hassles to the policyholder."
+    summary: When the chosen (primary) policy's available cover is less than the admissible claim, the primary insurer obtains the other policies and coordinates settlement of the balance.
+    url: https://irdai.gov.in/document-detail?documentId=4942918
+    verified: true
+  - id: irdai.hlt.2024.benefit_policies
+    authority: IRDAI
+    title: Master Circular on Health Insurance Business
+    reference: IRDAI/HLT/CIR/PRO/84/5/2024
+    date: "2024-05-29"
+    clause: "Chapter I, para 18(b) (Benefit based Policies)"
+    excerpt: "On occurrence of the insured event, the policyholders can claim from all Insurers under all policies."
+    summary: Benefit (fixed-sum) policies all pay on the insured event; no coordination applies.
+    url: https://irdai.gov.in/document-detail?documentId=4942918
+    verified: true
+  - id: irdai.hlt.2020.std_multiple_policies
+    authority: IRDAI
+    title: Master Circular on Standardization of Health Insurance Products
+    reference: IRDAI/HLT/REG/CIR/193/07/2020
+    date: "2020-07-22"
+    clause: "Annexure-1 (Arogya Sanjeevani standard wording), clause 10.8 Multiple Policies, sub-clause 1"
+    excerpt: "the policyholder shall have the right to require a settlement of his/her claim in terms of any of his/her policies."
+    summary: >-
+      Historical standard product wording, superseded by the 2024 Master Circular (Annexure-6 list of superseded circulars).
+      Use the 2024 entry as the operative rule; this is context only.
+    url: https://irdai.gov.in/documents/37343/366029/Master+Circular+on+Standardization+of+Health+Insurance+Products.pdf/40548736-71a8-1b76-e28d-0df899407e1e?version=1.2&t=1665033878433&download=true
+    verified: true
+  - id: naic.model120.nondependent_dependent
+    authority: NAIC
+    title: Coordination of Benefits Model Regulation (Model 120)
+    reference: MO-120
+    date: "2013-10"
+    clause: "Section 6.D(1)(a) Order of Benefit Determination: Non-Dependent or Dependent"
+    excerpt: "the plan that covers the person other than as a dependent, for example as an employee, member, subscriber, policyholder or retiree, is the primary plan"
+    summary: >-
+      US model rule: the plan covering a person as employee/policyholder is primary; the plan covering them as a dependent
+      (spouse) is secondary. Subject to 6.D(1)(b), the Medicare exception. Used for the standard COB ordering mode.
+    url: https://content.naic.org/sites/default/files/model-law-120.pdf
+    verified: true

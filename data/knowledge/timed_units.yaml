@@ -1,6 +1,7 @@
 timed_units:
   - code: "97110"
     minutes_per_unit: 15
-    rule: "CMS 8-minute rule: 8-22 min = 1 unit, 23-37 = 2, 38-52 = 3, 53-67 = 4; under 8 min = 0"
+    rule: "CMS 8-minute rule (Pub. 100-04 ch. 5 sec. 20.2.C): under 8 min = 0 units; 8-22 = 1; 23-37 = 2; 38-52 = 3; 53-67 = 4; 68-82 = 5; 83-97 = 6; 98-112 = 7; 113-127 = 8; same pattern beyond. Count total timed minutes per calendar day."
     url: https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c05.pdf
-    verified: false
+    excerpt: "providers bill a single 15-minute unit for treatment greater than or equal to 8 minutes through and including 22 minutes"
+    verified: true
