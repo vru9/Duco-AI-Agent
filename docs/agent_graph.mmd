@@ -1,0 +1,41 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	start_services(start_services)
+	load_household(load_household)
+	intake(intake)
+	validate(validate)
+	reextract(reextract)
+	human_review(human_review)
+	build_claims(build_claims)
+	fetch_plan(fetch_plan)
+	preauth_check(preauth_check)
+	cob(cob)
+	outputs(outputs)
+	finalize(finalize)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> start_services;
+	build_claims -.-> fetch_plan;
+	build_claims -.-> finalize;
+	cob -.-> finalize;
+	cob -.-> outputs;
+	fetch_plan --> preauth_check;
+	human_review --> build_claims;
+	intake -.-> finalize;
+	intake -.-> validate;
+	load_household --> intake;
+	outputs --> finalize;
+	preauth_check --> cob;
+	reextract --> validate;
+	start_services --> load_household;
+	validate -.-> build_claims;
+	validate -.-> human_review;
+	validate -.-> reextract;
+	finalize --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
