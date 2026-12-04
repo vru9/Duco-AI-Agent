@@ -163,7 +163,9 @@ def test_ledger_and_trace(claims, household, plans):
     assert all(s.evidence_ids for c in cob.claims for s in c.primary.steps + c.secondary.steps)
     assert trace.events and all(e.kind == "decision" for e in trace.events)
     assert cob.non_claimable_costs[0]["amount_paise"] == r(8500)
-    assert [a.id for a in ledger.assumptions] == ["A-MEMBER-BREAKDOWN"]
+    ids = [a.id for a in ledger.assumptions]
+    assert {"A-MEMBER-BREAKDOWN", "A-COB-ORDER", "A-DED-CREDIT", "A-DED-ROLLOVER", "A-IRDAI-CHOICE"} <= set(ids)
+    assert len(ids) == len(set(ids))
 
 
 def test_cost_flows(claims, household, plans):

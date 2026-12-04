@@ -29,6 +29,33 @@ ALLOCATION_ORDER = ("not_covered", "deductible", "coinsurance")
 MEMBER_BREAKDOWN_RULE = ("The secondary payment is applied to the primary's not-covered amount first, then its "
                          "deductible, then its coinsurance; the remainder is what the member pays.")
 
+ASSUMPTIONS: tuple[tuple[str, str, str], ...] = (
+    ("A-MOCK-PLANS", "mock_data", "Plan schedules, household coverages and accumulators are synthetic mock data "
+     "(data/plans/*.yaml), served by the mock insurer APIs."),
+    ("A-COB-ORDER", "definition", "The plan covering a person as the employee/policyholder is primary; the plan "
+     "covering them as a dependent spouse is secondary (plan_*.sob.10.1)."),
+    ("A-COB-STANDARD", "definition", "A secondary plan pays the lesser of its normal liability (what it would pay "
+     "as primary) and the remaining allowable balance after the primary (plan_*.sob.6.1)."),
+    ("A-DED-CREDIT", "definition", "Cross-plan deductible: where the secondary plan allows it, deductible the member "
+     "paid under the primary for the same expense counts toward the secondary's deductible, up to what remains "
+     "(plan_a.sob.6.2; Plan B gives no credit, plan_b.sob.6.3)."),
+    ("A-DED-ROLLOVER", "definition", "Deductible rollover is a Q4 carryover: on plans that allow it, deductible "
+     "satisfied in the last three months of the plan year also counts toward next year's deductible, capped at "
+     "that deductible (plan_a.sob.3.4)."),
+    ("A-OOP", "definition", "The member's deductible plus coinsurance under a plan is capped at oop_max minus "
+     "oop_met; amounts the plan does not cover do not count toward it."),
+    ("A-LIMITS", "definition", "Physiotherapy benefit limits cap the plan payment; visit limits count sessions "
+     "(evaluation plus therapy); a family floater is shared across members."),
+    ("A-SECONDARY-ACC", "definition", "Secondary processing adds the deductible it applied to the secondary plan's "
+     "deductible accumulator but does not update its out-of-pocket accumulator."),
+    ("A-PREAUTH", "process", "Pre-authorisation for the planned procedures is obtained from both insurers before "
+     "the date of service."),
+    ("A-IRDAI-CHOICE", "regulatory", "Under the IRDAI Master Circular on Health Insurance Business (2024), Chapter I "
+     "para 18(a), the policyholder may choose the policy to claim under first; every claim order is evaluated and "
+     "the lowest household out-of-pocket is recommended, ties broken by most family floater remaining."),
+    ("A-MEMBER-BREAKDOWN", "definition", MEMBER_BREAKDOWN_RULE),
+)
+
 _CLAUSE_PATTERNS = {
     "order": r"COB order",
     "cob": r"when this plan is secondary",
@@ -456,7 +483,8 @@ def adjudicate(
     chosen_id = f"S{chosen_mask + 1}"
 
     if ledger is not None:
-        ledger.assume("A-MEMBER-BREAKDOWN", "definition", MEMBER_BREAKDOWN_RULE)
+        for aid, category, text in ASSUMPTIONS:
+            ledger.assume(aid, category, text)
         for r in results:
             eid = ledger.add(kind="calculation", source=f"cob:{r.claim_id}:{chosen_id}", method="cob-engine",
                              detail={"order": r.order, "billed_paise": r.billed_paise,
