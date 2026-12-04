@@ -14,28 +14,28 @@
         <svg class="brand-mark" viewBox="0 0 28 20" aria-hidden="true"><circle cx="9" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="19" cy="10" r="8" fill="#FF6B5B"/></svg>
         <span class="brand-word">DuCO</span>
       </a>
-      <p class="brand-sub">Coordination of Benefits</p>
+      <p class="brand-sub">Two plans, one clear answer</p>
 
       <nav class="nav" id="nav"></nav>
 
       <div class="side-block">
-        <label class="side-label" for="run-select">Run</label>
-        <div class="select-wrap">
-          <select id="run-select"></select>
-        </div>
-      </div>
-
-      <div class="side-block">
-        <span class="side-label">Mode</span>
-        <div class="segmented" role="radiogroup" aria-label="Analysis mode">
-          <button type="button" role="radio" data-mode="standard_cob" aria-checked="true">Standard COB</button>
-          <button type="button" role="radio" data-mode="irdai_choice" aria-checked="false">IRDAI choice</button>
-        </div>
         <button type="button" class="btn-primary" id="run-btn">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg>
-          Run analysis
+          <span id="run-label">Run a new analysis</span>
         </button>
-        <p class="side-hint" id="run-hint">Reads the four inputs and both plan schedules.</p>
+        <p class="side-hint" id="run-hint">Reads your bills, reports and both plans again. Takes a minute or two.</p>
+        <details class="side-more">
+          <summary>Earlier results and options</summary>
+          <label class="side-label" for="run-select">Show an earlier analysis</label>
+          <div class="select-wrap">
+            <select id="run-select"></select>
+          </div>
+          <span class="side-label">Claim order for a new analysis</span>
+          <div class="segmented" role="radiogroup" aria-label="Claim order for a new analysis">
+            <button type="button" role="radio" data-mode="standard_cob" aria-checked="true" title="Standard coordination of benefits: each person's own plan pays first">Standard</button>
+            <button type="button" role="radio" data-mode="irdai_choice" aria-checked="false" title="IRDAI choice: claim in the order that costs the family least">Lowest cost</button>
+          </div>
+        </details>
       </div>
 
       <div class="side-foot">
