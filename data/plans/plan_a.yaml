@@ -1,0 +1,41 @@
+# MOCK Schedule of Benefits — Plan A (Insurer1). Synthetic data for the DuCO-Agent assessment.
+plan_id: plan_a
+insurer: Insurer1
+name: "Insurer1 Group Health — Plan A (Priya's employer)"
+version: "SOB-2026.1"
+policyholder: priya
+plan_year: {type: calendar, start_month: 1, start_day: 1}      # Jan–Dec
+sum_insured: {type: family_floater, amount_inr: 500000}
+deductible: {individual_inr: 10000}
+coinsurance: {insurer_pct: 80}                                  # member pays 20% after deductible
+oop_max: {individual_inr: 60000}
+cob:
+  method: standard            # secondary pays min(normal liability, remaining allowable balance)
+  credits_primary_deductible: true   # member's deductible paid under the primary counts toward ours
+deductible_carryover_q4: true        # deductible applied Oct–Dec carries into next plan year's deductible
+outpatient_physiotherapy:
+  covered: true
+  annual_benefit_limit_inr: 25000
+  visit_limit: 20
+  requires_referral: true
+bundled_codes:                       # never separately payable under this plan
+  - {cpt: "97010", clause: "plan_a.sob.7.3"}
+preauth:
+  - {cpt: "29888", required: true, clause: "plan_a.sob.9.1"}
+  - {cpt: "29881", required: true, clause: "plan_a.sob.9.1"}
+  - {cpt: "97161", required: false, clause: "plan_a.sob.9.4"}
+  - {cpt: "97110", required: false, clause: "plan_a.sob.9.4"}
+  - {cpt: "97010", required: false, clause: "plan_a.sob.9.4"}
+clauses:
+  plan_a.sob.2.1: "Family floater sum insured of INR 5,00,000 per policy year shared by all insured members."
+  plan_a.sob.3.1: "An individual deductible of INR 10,000 applies per insured member per calendar year."
+  plan_a.sob.3.4: "Deductible amounts satisfied in October, November or December are credited toward the next calendar year's deductible."
+  plan_a.sob.4.1: "After the deductible, the plan pays 80% of eligible expenses; the member pays 20% coinsurance."
+  plan_a.sob.4.3: "Member out-of-pocket maximum of INR 60,000 per member per calendar year."
+  plan_a.sob.6.1: "When this plan is secondary, it pays the lesser of its normal benefit or the remaining allowable expense after the primary plan's payment."
+  plan_a.sob.6.2: "Deductible amounts the member paid under the primary plan for the same expense are credited toward this plan's deductible."
+  plan_a.sob.7.2: "Outpatient physiotherapy is covered on referral up to INR 25,000 of benefit and 20 visits per calendar year."
+  plan_a.sob.7.3: "Hot or cold pack application (CPT 97010) is bundled into other therapy services and is not separately payable."
+  plan_a.sob.9.1: "Planned inpatient surgery requires pre-authorisation at least 7 days before admission."
+  plan_a.sob.9.4: "Outpatient physiotherapy within the visit limit does not require pre-authorisation."
+  plan_a.sob.10.1: "COB order: the plan covering the person as the employee/policyholder is primary; the plan covering the person as a dependent spouse is secondary."

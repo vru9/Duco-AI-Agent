@@ -1,0 +1,38 @@
+# MOCK Schedule of Benefits — Plan B (Insurer2). Synthetic data for the DuCO-Agent assessment.
+plan_id: plan_b
+insurer: Insurer2
+name: "Insurer2 Corporate Health — Plan B (Aarav's employer)"
+version: "SOB-FY26-27.2"
+policyholder: aarav
+plan_year: {type: financial, start_month: 4, start_day: 1}     # Apr–Mar
+sum_insured: {type: individual, amount_inr: 400000}
+deductible: {individual_inr: 20000}
+coinsurance: {insurer_pct: 90}
+oop_max: {individual_inr: 75000}
+cob:
+  method: standard
+  credits_primary_deductible: false
+deductible_carryover_q4: false
+outpatient_physiotherapy:
+  covered: true
+  annual_benefit_limit_inr: 15000
+  visit_limit: 12
+  requires_referral: true
+bundled_codes: []                    # Plan B pays hot/cold packs as a separate line
+preauth:
+  - {cpt: "29888", required: true, clause: "plan_b.sob.8.2"}
+  - {cpt: "29881", required: true, clause: "plan_b.sob.8.2"}
+  - {cpt: "97161", required: false, clause: "plan_b.sob.8.5"}
+  - {cpt: "97110", required: false, clause: "plan_b.sob.8.5"}
+  - {cpt: "97010", required: false, clause: "plan_b.sob.8.5"}
+clauses:
+  plan_b.sob.2.1: "Individual sum insured of INR 4,00,000 per insured member per policy year (April–March)."
+  plan_b.sob.3.1: "An individual deductible of INR 20,000 applies per insured member per policy year."
+  plan_b.sob.4.2: "After the deductible, the plan pays 90% of eligible expenses; the member pays 10% coinsurance."
+  plan_b.sob.4.4: "Member out-of-pocket maximum of INR 75,000 per member per policy year."
+  plan_b.sob.6.1: "When this plan is secondary, it pays the lesser of its normal benefit or the remaining allowable expense after the primary plan's payment."
+  plan_b.sob.6.3: "Deductible amounts paid under another plan are not credited toward this plan's deductible."
+  plan_b.sob.7.1: "Outpatient physiotherapy is covered on referral up to INR 15,000 of benefit and 12 visits per policy year."
+  plan_b.sob.8.2: "All planned surgical admissions require pre-authorisation before admission; emergency admissions within 24 hours."
+  plan_b.sob.8.5: "Outpatient physiotherapy within the visit limit does not require pre-authorisation."
+  plan_b.sob.10.1: "COB order: the plan covering the person as the employee/policyholder is primary; the plan covering the person as a dependent spouse is secondary."
