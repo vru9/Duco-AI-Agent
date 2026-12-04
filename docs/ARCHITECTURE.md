@@ -187,12 +187,17 @@ ICD-10-CM code, NCCI pair, timed-unit rule and regulation has a `url`, a short `
 because AMA descriptor text is copyrighted. The table below shows verification status at the time
 of writing. `data/knowledge/` is the source of truth.
 
-| Item | Status |
-|---|---|
-| IRDAI Master Circular on Health Insurance Business, 29 May 2024 (IRDAI/HLT/CIR/PRO/84/5/2024): the policyholder may choose which policy to claim under | Confirmed via secondary sources; exact clause still being fetched |
-| ICD-10-CM S83.231A | Confirmed |
-| CPT 97010 bundled (Medicare status indicator B, per a Palmetto GBA bulletin) | Confirmed |
-| NCCI edit 29888 + 29881 | Not yet confirmed. Letters make no claim about separate payability |
+| Item | Status | Source |
+|---|---|---|
+| IRDAI Master Circular on Health Insurance Business, 29 May 2024 (IRDAI/HLT/CIR/PRO/84/5/2024), Chapter I para 18(a)–(b): the policyholder chooses the policy to claim under, and that insurer is primary | Verified | irdai.gov.in |
+| ICD-10-CM S83.511A, S83.231A, S83.411A, S80.01XA, M54.50 | Verified (FY2027 code file) | cdc.gov |
+| CPT 97161, 97110, 97010, 29881, 29888 | Verified (descriptors paraphrased) | cms.gov |
+| CPT 97010 bundled: Medicare status B; "never paid separately" | Verified | cms.gov (MCD A56566, RVU file) |
+| 8-minute rule: 97110 at 38–52 minutes is 3 units | Verified | cms.gov, Claims Processing Manual ch. 5 §20.2 |
+| NCCI 29888 + 29881 | Verified: no PTP edit in either column order | cms.gov PTP files, 2026 Q4 and 2027 Q1 |
+| NAIC Model 120 order-of-benefit rule (non-dependent before dependent) | Verified | naic.org |
+
+26 of the 27 knowledge entries are `verified: true`.
 
 **Claim verifier** (`src/duco/verify.py`). `FactSet.from_context(ctx)` collects every amount,
 code, date, percentage and name that the `OutputContext` supports. `verify_text` extracts the
@@ -351,8 +356,10 @@ Local hooks block pushes to `main`.
 - **Claude API failure mapping.** The wrapper maps connection, authentication and permission
   errors, final refusals and empty parses to `LLMUnavailable`. The SDK retries 429/5xx itself. A
   persistent 429/5xx after those retries surfaces as a node error, not as a clean degradation.
-- **Regulatory and coding verification is incomplete.** The exact IRDAI clause is still being
-  fetched, and the NCCI 29888 + 29881 relationship is unconfirmed. Outputs label both as such.
+- **Regulation scope.** IRDAI's multiple-policy clause makes the chosen insurer primary and has it
+  coordinate the balance, but it does not define US-style secondary payment of deductible or
+  coinsurance. The secondary-payment arithmetic follows the plans' own COB clauses (mock), as
+  stated in the Assumptions Register.
 - **Coding systems.** Claims use CPT and ICD-10-CM, as the inputs do. Indian insurers commonly
   use WHO ICD-10, and the ground truth records both.
 - **Scope of COB rules.** Room-rent caps and proportionate deduction (relevant to the estimate's
