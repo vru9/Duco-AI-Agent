@@ -51,7 +51,7 @@ export function fmtRange(a, b) {
 }
 
 export function highlightAmounts(text) {
-  return esc(text).replace(/(₹\s?[0-9][0-9,]*(?:\.[0-9]{1,2})?)/g, "<mark>$1</mark>");
+  return esc(text).replace(/(₹\s?[0-9]+(?:,[0-9]+)*(?:\.[0-9]{1,2})?)/g, "<mark>$1</mark>");
 }
 
 export function fmtValue(key, value) {

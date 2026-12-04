@@ -3101,7 +3101,7 @@
       "kind": "llm_call",
       "message": "Drafted letter for Insurer2 (primary)",
       "data": {
-        "letter": "ltr-acl-plan_b"
+        "letter": "pa-clm-aarav-acl-plan_b"
       }
     },
     {
@@ -3109,7 +3109,7 @@
       "ts": "2026-12-04T10:30:28.500000Z",
       "node": "verifier",
       "kind": "verifier_fail",
-      "message": "Letter ltr-acl-plan_b states '₹3,50,000 payable by Plan B' — unsupported amount",
+      "message": "Letter pa-clm-aarav-acl-plan_b states '₹3,50,000 payable by Plan B' — unsupported amount",
       "data": {
         "unsupported": [
           {
@@ -3134,7 +3134,7 @@
       "ts": "2026-12-04T10:30:31.900000Z",
       "node": "verifier",
       "kind": "verifier_pass",
-      "message": "Letter ltr-acl-plan_b: 14 claims checked, all supported",
+      "message": "Letter pa-clm-aarav-acl-plan_b: 14 claims checked, all supported",
       "data": {
         "claims_checked": 14
       }
@@ -3146,7 +3146,7 @@
       "kind": "llm_call",
       "message": "Drafted letter for Insurer1 (secondary)",
       "data": {
-        "letter": "ltr-acl-plan_a"
+        "letter": "pa-clm-aarav-acl-plan_a"
       }
     },
     {
@@ -3154,7 +3154,7 @@
       "ts": "2026-12-04T10:30:35.300000Z",
       "node": "verifier",
       "kind": "verifier_pass",
-      "message": "Letter ltr-acl-plan_a: 12 claims checked, all supported",
+      "message": "Letter pa-clm-aarav-acl-plan_a: 12 claims checked, all supported",
       "data": {
         "claims_checked": 12
       }

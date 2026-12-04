@@ -172,8 +172,8 @@ function viewOverview() {
         <dl class="billed"><dt>${claim?.claim_type === "inpatient_planned" ? "Estimate" : "Billed"}</dt><dd class="num">${inr(c.billed_paise)}</dd></dl></header>
       <div class="split-bar" aria-hidden="true">${bar}</div>
       <ol class="payers">
-        <li><span class="step">1</span><div class="who"><b>${esc(planLabel(p.plan_id))}</b><span><span class="swatch" style="background:${nodeTint(p.plan_id)}"></span>Primary · pays first</span></div><span class="amt num">${inr(p.paid_paise)}</span></li>
-        <li><span class="step">2</span><div class="who"><b>${esc(planLabel(s.plan_id))}</b><span><span class="swatch" style="background:${nodeTint(s.plan_id)}"></span>Secondary · covers the balance</span></div><span class="amt num">${inr(s.paid_paise)}</span></li>
+        <li><span class="step">1</span><div class="who"><b>${esc(planLabel(p.plan_id))}</b><span><i class="swatch" style="background:${nodeTint(p.plan_id)}"></i>Primary · pays first</span></div><span class="amt num">${inr(p.paid_paise)}</span></li>
+        <li><span class="step">2</span><div class="who"><b>${esc(planLabel(s.plan_id))}</b><span><i class="swatch" style="background:${nodeTint(s.plan_id)}"></i>Secondary · covers the balance</span></div><span class="amt num">${inr(s.paid_paise)}</span></li>
         <li class="member"><span class="step">${svg("check", 'style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2"')}</span><div class="who"><b>${esc(person(c.patient_id))} pays</b><span>${esc(bd || "Fully covered by both plans")}</span></div><span class="amt num ${m ? "" : "zero"}">${inr(m)}</span></li>
       </ol></article>`;
   }).join("");
@@ -227,9 +227,20 @@ function miniPlayer() {
   const src = briefingAudio(b);
   return `<div class="panel player">
     <button class="play" type="button" id="mini-play" ${src ? "" : "disabled"} aria-label="Play briefing">${svg("play", 'style="fill:currentColor"')}</button>
-    <div><div class="ptitle"><b>Audio briefing · ${esc(b.language)}</b><span>${src ? (b.duration_s ? `${Math.round(b.duration_s)}s` : "") : "Text only · TTS unavailable"}</span></div>
+    <div><div class="ptitle"><b>Audio briefing · ${esc(b.language)}</b><span>${src ? (b.duration_s ? `${Math.round(b.duration_s)}s` : "") : "Text only"}</span></div>
       <div class="track"><span id="mini-track"></span></div></div>
     ${src ? `<audio id="mini-audio" preload="none" src="${esc(src)}"></audio>` : ""}</div>`;
+}
+
+function displayFlow(f) {
+  const sink = f.nodes.find((n) => n.id === "member");
+  const cats = new Set(f.links.filter((l) => l.target === "member" && l.source.startsWith("member:")).map((l) => l.source));
+  if (!sink || !cats.size) return f;
+  return {
+    ...f,
+    nodes: f.nodes.filter((n) => n.id !== "member").map((n) => (cats.has(n.id) ? { ...n, label: `${sink.label} · ${n.label.toLowerCase()}` } : n)),
+    links: f.links.filter((l) => l.target !== "member"),
+  };
 }
 
 function nodeTint(plan) { return plan === "plan_b" ? flowColors.insurer2 : flowColors.insurer1; }
@@ -248,7 +259,7 @@ function viewFlow() {
   const pb = sum((l) => l.target === "plan_b");
   const member = sum((l) => l.target === "member") || (billed - pa - pb);
   return head("Where the money goes", "Cost flow", "Each band is sized by rupees. Insurer payments in navy; what the member pays in coral.", toggle) +
-    `<div class="panel sankey-wrap">${sankeySVG(f) || `<p class="muted">No flow data.</p>`}
+    `<div class="panel sankey-wrap">${sankeySVG(displayFlow(f), { minBand: 4 }) || `<p class="muted">No flow data.</p>`}
       <div class="legend"><span><span class="swatch" style="background:${flowColors.insurer1}"></span>${esc(planLabel("plan_a"))}</span><span><span class="swatch" style="background:${flowColors.insurer2}"></span>${esc(planLabel("plan_b"))}</span><span><span class="swatch" style="background:${flowColors.member}"></span>Member pays</span><span class="muted">Zero-value flows are omitted.</span></div>
       <dl class="flow-summary"><div><dt>Billed</dt><dd>${inr(billed)}</dd></div><div><dt>${esc(planLabel("plan_a"))}</dt><dd>${inr(pa)}</dd></div><div><dt>${esc(planLabel("plan_b"))}</dt><dd>${inr(pb)}</dd></div><div class="${member ? "coral" : ""}"><dt>${state.flow === "household" ? "Household" : esc(person(claimOf(state.flow)?.patient_id))} pays</dt><dd>${inr(member)}</dd></div></dl></div>`;
 }
