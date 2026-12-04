@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from duco.contracts import Knowledge
+from duco.contracts import CodePairEdit, Knowledge
 from duco.knowledge import load, map_description, map_descriptions
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -57,7 +57,10 @@ def test_every_entry_is_sourced(kb: Knowledge) -> None:
     sourced = list(kb.codes.values()) + kb.code_pairs + kb.timed_units + list(kb.regulations.values())
     for item in sourced:
         assert item.url, f"missing url: {item}"
-        if item.verified:
+        no_edit_found = isinstance(item, CodePairEdit) and item.modifier_indicator is None and not item.excerpt
+        if item.verified and no_edit_found:
+            assert item.notes and "both orders" in item.notes, f"absence finding must say what was searched: {item}"
+        elif item.verified:
             assert item.excerpt, f"verified entry needs an excerpt: {item}"
             assert len(item.excerpt.split()) <= 30, f"excerpt too long: {item}"
         elif "notes" in type(item).model_fields:
@@ -96,12 +99,31 @@ def test_cpt_descriptors_are_short_paraphrases(kb: Knowledge) -> None:
         ("Complex tear of posterior horn of medial meniscus, right knee", "ICD-10-CM", "S83.231A"),
         ("Grade I MCL sprain, right knee", "ICD-10-CM", "S83.411A"),
         ("Bone contusion, lateral femoral condyle, right knee", "ICD-10-CM", "S80.01XA"),
+        ("complex medial meniscus tear right", "ICD-10-CM", "S83.231A"),
+        ("MCL sprain right", "ICD-10-CM", "S83.411A"),
+        ("bone contusion knee right", "ICD-10-CM", "S80.01XA"),
+        ("low back pain", "ICD-10-CM", "M54.50"),
         ("Chronic low back pain (mechanical), about 6 months", "ICD-10-CM", "M54.50"),
     ],
 )
 def test_description_map_examples(kb: Knowledge, text: str, system: str, code: str) -> None:
     entry = map_description(text, system, kb)
     assert entry is not None and entry.code == code, (text, entry)
+
+
+def test_ground_truth_findings_map_when_laterality_is_appended(kb: Knowledge) -> None:
+    gt = json.loads(GROUND_TRUTH.read_text(encoding="utf-8"))
+    findings = [f for f in gt["aarav_mri_report.pdf"]["positive_findings"] if f["icd10_cm"]]
+    assert findings
+    for f in findings:
+        entry = map_description(f"{f['finding']}, right knee", "ICD-10-CM", kb)
+        assert entry is not None and entry.code == f["icd10_cm"], (f["finding"], entry)
+    for item in gt["priya_pt_invoice.png"]["line_items"]:
+        entry = map_description(item["description"], "CPT", kb)
+        assert entry is not None and entry.code == item["inferred_cpt"], item["description"]
+    for item in gt["surgeon_estimate.jpg"]["line_items"]:
+        entry = map_description(item["description"], "CPT", kb)
+        assert entry is not None and entry.code == item["cpt"], item["description"]
 
 
 def test_description_map_needs_laterality_and_system(kb: Knowledge) -> None:
@@ -119,7 +141,15 @@ def test_timed_unit_rule_for_97110(kb: Knowledge) -> None:
     assert "38" in rule.rule and "52" in rule.rule
 
 
+def test_ncci_pairs(kb: Knowledge) -> None:
+    pairs = {(p.column1, p.column2): p for p in kb.code_pairs}
+    assert pairs[("29888", "29881")].separately_reportable is True
+    assert pairs[("97110", "97010")].separately_reportable is False
+
+
 def test_irdai_multiple_policies_regulation(kb: Knowledge) -> None:
     reg = kb.regulations["irdai.hlt.2024.multiple_policies"]
     assert reg.authority == "IRDAI"
     assert reg.reference == "IRDAI/HLT/CIR/PRO/84/5/2024"
+    assert reg.verified and reg.clause and "18(a)" in reg.clause
+    assert "naic.model120.nondependent_dependent" in kb.regulations
