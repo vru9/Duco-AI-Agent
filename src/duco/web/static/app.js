@@ -52,6 +52,7 @@ const HOT = new Set(["retry", "circuit_open", "verifier_fail", "reextract", "deg
 const PASS = new Set(["verifier_pass", "circuit_close"]);
 const PLAN_NAME = { plan_a: "Plan A", plan_b: "Plan B" };
 const MODE_NAME = { standard_cob: "Standard order", irdai_choice: "Lowest-cost order" };
+const BASIS_NAME = { standard_cob: "Standard rule", irdai_choice: "Your choice (IRDAI)" };
 const ROLE_NAME = { primary: "Pays first", secondary: "Pays second" };
 const STATUS_TEXT = {
   submitted: "Submitted", ready: "Ready", draft_not_submitted: "Draft · not submitted", blocked: "Blocked",
@@ -237,7 +238,7 @@ function nextSteps(ins) {
     items.push({ title: `Set aside ${n.approximate ? "about " : ""}${inr(n.amount_paise)} for the ${esc(String(n.description || "extra cost").toLowerCase())}`, detail: `It is not part of the insurance claim, so neither plan pays for it.${n.note ? ` Noted on the ${esc((doc?.doc_type || "document").replace(/_/g, " "))}: “${esc(n.note)}”` : ""}` });
   });
   const carry = (cob.carryover || []).filter((c) => c.amount_paise > 0);
-  const note = carry.length ? `<div class="goodnews">${svg("info")}<p><b>Good to know.</b> ${carry.map((c) => `${inr(c.amount_paise)} of deductible ${esc(person(c.person_id))} met on ${esc(PLAN_NAME[c.plan_id] || c.plan_id)} this quarter also counts toward ${esc(c.next_plan_year)}`).join("; ")}. A deductible is what you pay before a plan starts paying.</p></div>` : "";
+  const note = carry.length ? `<div class="goodnews">${svg("info")}<p><b>Good to know.</b> ${carry.map((c) => `${inr(c.amount_paise)} of deductible ${esc(person(c.person_id))} met on ${esc(PLAN_NAME[c.plan_id] || c.plan_id)} also counts toward ${esc(c.next_plan_year)}`).join("; ")}. A deductible is what you pay before a plan starts paying.</p></div>` : "";
   if (!items.length && !note) return "";
   return `<section class="block" id="next"><div class="block-title"><h3>What to do next</h3><span class="aside">${items.length} ${items.length === 1 ? "step" : "steps"}, in order</span></div>
     ${items.length ? `<ol class="steps">${items.map((it, i) => `<li class="${it.tone || ""}"><span class="n">${i + 1}</span><div><h4>${it.title}</h4>${it.detail ? `<p>${it.detail}</p>` : ""}</div></li>`).join("")}</ol>` : `<p class="muted" style="padding:16px 0">Nothing needs doing right now.</p>`}
@@ -397,7 +398,7 @@ function viewClaims() {
     const [code, ...rest] = s.label.split(":");
     const orders = Object.entries(s.claim_orders).map(([id, o]) => `<div>${esc(person(claimOf(id)?.patient_id))}: ${o.map((p) => esc(PLAN_NAME[p])).join(" → ")}</div>`).join("");
     const floater = Object.entries(s.floater_remaining_paise || {}).map(([k, v]) => `<div>${esc(PLAN_NAME[k] || k)} ${inr(v)}</div>`).join("") || "—";
-    return `<tr class="${s.recommended ? "hl" : ""}"><td class="mono" style="font-weight:600">${esc(rest.length ? code : "")}</td><td>${esc(rest.length ? rest.join(":").trim() : s.label)}${s.recommended ? ` <span class="chip solid">Recommended</span>` : ""}<div class="muted" style="margin-top:4px;font-size:12px">${esc(s.rationale)}</div></td><td>${esc(MODE_NAME[s.mode])}</td><td style="white-space:nowrap">${orders}</td><td class="num r" style="white-space:nowrap">${floater}</td><td class="amt r" style="font-family:var(--serif);font-size:16px${s.recommended ? ";color:var(--coral-deep)" : ""}">${inr(s.household_oop_paise)}</td></tr>`;
+    return `<tr class="${s.recommended ? "hl" : ""}"><td class="mono" style="font-weight:600">${esc(rest.length ? code : "")}</td><td>${esc(rest.length ? rest.join(":").trim() : s.label)}${s.recommended ? ` <span class="chip solid">Recommended</span>` : ""}<div class="muted" style="margin-top:4px;font-size:12px">${esc(s.rationale)}</div></td><td>${esc(BASIS_NAME[s.mode] || s.mode)}</td><td style="white-space:nowrap">${orders}</td><td class="num r" style="white-space:nowrap">${floater}</td><td class="amt r" style="font-family:var(--serif);font-size:16px${s.recommended ? ";color:var(--coral-deep)" : ""}">${inr(s.household_oop_paise)}</td></tr>`;
   }).join("");
   return head("How we worked this out", "Claim calculations", "How each plan’s share is computed under coordination of benefits (COB), step by step, with the clause behind every number. Hover a clause to read it.") + blocks +
     `<section class="block" id="scenarios"><div class="block-title"><h3>Scenario comparison</h3><span class="aside">What the family pays under each possible claim order</span></div>
@@ -578,6 +579,7 @@ function startStream(id) {
   es.addEventListener("done", async () => {
     stopStream();
     if (state.runId !== id) return;
+    await refreshRuns();
     await loadRun(id, { stream: false });
   });
   es.onerror = () => { if (es.readyState === EventSource.CLOSED) stopStream(); };
@@ -586,7 +588,7 @@ function startStream(id) {
 async function loadExtras(id) {
   state.pending = [];
   state.evidence = [];
-  if (isSample()) return;
+  if (isSample() || state.run?.status === "running") return;
   try {
     const raw = await getJSON(artifact("pending_questions.json"));
     const list = Array.isArray(raw) ? raw : raw?.questions || raw?.pending || [];
@@ -630,8 +632,8 @@ async function startRun(mode = state.mode) {
     await refreshRuns();
     if (!state.runs.find((r) => r.id === res.run_id)) state.runs.unshift({ id: res.run_id, mode: res.mode, created_at: new Date().toISOString(), status: "running" });
     stopStream();
-    if (state.view !== "overview") location.hash = "#/overview";
     await loadRun(res.run_id);
+    if (state.view !== "overview") location.hash = "#/overview";
     startStream(res.run_id);
   } catch (err) {
     toast(err.status === 501 ? "The analysis cannot run here yet" : "Could not start the analysis", err.message);

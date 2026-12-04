@@ -9,7 +9,7 @@ The dashboard has two readers. Priya and Aarav need three answers: what do we pa
 | # | Problem | Evidence | Fix |
 |---|---------|----------|-----|
 | 1 | **No next action.** The home page states the amount but never says what to do. The four actions the agent worked out (pay the physio bill and keep the receipt, pre-approval before the surgery date, the brace that is not covered, the deductible carried into next year) exist only inside the audio transcript and an issues table. | [Home, standard run](ux-review/before-home-standard.png): "Needs your attention" shows one warning with a `BILL_UNPAID` code chip. | A numbered "What to do next" checklist on the home page, built from the run's issues, pre-auth requirements, letters, non-claimable costs and carryover. |
-| 2 | **Eight equal navigation items.** Household outputs (summary, letters, audio) sit at the same level as audit views (claim math, evidence, trace, assumptions). A red "140" beside Agent trace reads as 140 errors. | Sidebar in every screenshot. | Three household items first, then a labelled "How we worked this out" group for the five audit views. Still one click. Trace count is neutral unless a run needs attention. |
+| 2 | **Eight equal navigation items.** Household outputs (summary, letters, audio) sit at the same level as audit views (claim math, evidence, trace, assumptions). A red "140" beside Agent trace reads as 140 errors. | Sidebar in every screenshot. | Three household items first, then a labelled "How we worked this out" group for the five audit views. Still one click. The trace count is shown in a neutral colour. |
 | 3 | **The IRDAI choice is a mode toggle.** To act on the saving, the user has to understand "Standard COB" vs "IRDAI choice", flip a toggle and re-run. In the IRDAI run the callout vanishes, so nothing explains why the order differs or that ₹4,200 was saved. | [Home, IRDAI run](ux-review/before-home-irdai.png): no mention of the choice or the saving. | A two-column comparison on the home page (standard order vs recommended order) from `cob.scenarios`, with one action. When the best order is already in use, say so and show what it saved. The toggle moves out of the main path. |
 | 4 | **Insurance and system jargon on household surfaces.** "Household out-of-pocket · Standard COB", "Primary / Secondary", "coinsurance", claim ids, clause ids, raw run ids in the top bar, and the scenario rationale ("ties broken by most family floater remaining"). | Home hero, claim cards, callout, top bar. | Plain labels ("pays first", "pays second", "your share") with a one-line explainer. Codes, ids and rationale stay in the detail views. |
 | 5 | **Costs outside the claim are invisible.** The headline says ₹4,200 (or ₹0), but the surgeon's note about a brace of about ₹8,500 is only an info-level issue two views away. | Home hero. | A separate "plus about ₹8,500 not covered" line under the headline, never folded into the claim total. |
@@ -18,7 +18,7 @@ The dashboard has two readers. Priya and Aarav need three answers: what do we pa
 
 ## What changed
 
-Scope: `src/duco/web/static/` only (index.html, app.js, styles.css). No backend, palette or font changes, and no new dependencies. Every figure is still derived from the run data.
+Scope of the UX work: `src/duco/web/static/` only (index.html, app.js, styles.css). No palette or font changes and no new dependencies. The branch also contains a merge of `feature/document-viewer` (app.py, tests and the source-document viewer), which is kept intact. Every figure is still derived from the run data.
 
 | Before | After |
 |--------|-------|
@@ -36,7 +36,7 @@ Audit views keep their depth ([claims](ux-review/after-claims.png)); only headin
 
 ## Verified
 
-- Standard run, IRDAI run, the sample fixture and a simulated running state (POST, run stub and event stream mocked in the browser, so no pipeline run was started): no console errors in any view.
+- Standard run, IRDAI run, the sample fixture and a simulated running state (POST, run stub and event stream mocked in the browser, so no pipeline run was started): no console errors in any view. The run flow was checked with mocks only; a real run was not started.
 - Switching between the two orders from the comparison panel loads the right analysis both ways.
 - `uv run pytest tests/web -q` passes.
 
