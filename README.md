@@ -6,11 +6,10 @@ invoice, an MRI report PDF with a handwritten referral page, a phone photo of a 
 estimate, and a free-text question. From these it works out which plan pays first for each claim
 and what the family will pay out of pocket. It then drafts pre-authorisation letters for both
 insurers, records an audio briefing in English and Hindi, and shows everything on a dashboard
-with a full trace of how each result was reached.
-
-Claude perceives and writes; deterministic, tested Python decides and calculates. Every number,
-code or date in an output traces to a document quote, an API response, a plan clause, a regulation
-or a calculation step. Anything without that support is shown as "needs confirmation".
+with a full trace of how each result was reached. Claude perceives and writes; deterministic,
+tested Python decides and calculates. Every number, code or date in an output traces to a document
+quote, an API response, a plan clause, a regulation or a calculation step. Anything without that
+support is shown as "needs confirmation".
 
 ## Key result (golden scenario)
 
@@ -18,6 +17,10 @@ or a calculation step. Anything without that support is shown as "needs confirma
 |---|---|---|---|
 | S1: standard COB order | Priya PT: Plan A → B; Aarav ACL: Plan B → A | **₹4,200** | ₹4,20,200 |
 | S2: IRDAI policyholder choice (recommended) | Both claims: Plan B → A | **₹0** | ₹4,16,000 |
+
+The IRDAI basis for S2 (the policyholder chooses which policy to claim under) is confirmed via
+secondary sources, but the exact clause is still pending. See
+[verification status](docs/ARCHITECTURE.md#5-evidence-and-anti-misinformation-design).
 
 The full hand calculation, with every step tied to a plan clause, is in
 [docs/golden_scenario.md](docs/golden_scenario.md). The COB engine reproduces it exactly, in

@@ -87,39 +87,49 @@ flowchart LR
 
 ## 3. Orchestration: LangGraph state graph
 
-The pipeline (`src/duco/pipeline`) is a LangGraph `StateGraph` with a SQLite checkpointer.
-Every loop has a bound, and every node writes `node_start` and `node_end` trace events.
+The pipeline (`src/duco/pipeline/graph.py`) is a LangGraph `StateGraph` with a SQLite
+checkpointer. Every loop has a bound, and every node writes `node_start` and `node_end` trace
+events. `export_mermaid()` renders the compiled graph.
 
 ```mermaid
 flowchart TD
   START(["START"]) --> start_services
   start_services["start_services: boot mock insurers"] --> load_household
-  load_household["load_household: coverages + accumulators via gateway"] --> intake
-  intake["intake: route pages, extract"] --> validate
+  load_household["load_household: coverages + accumulators"] --> intake
+  intake["intake: route pages, extract"] -- "documents" --> validate
+  intake -- "no documents" --> finalize
   validate{"validate"}
-  validate -- "blocker, attempts < 2" --> reextract
+  validate -- "blockers, re-read budget left" --> reextract
   reextract["reextract: crop-and-zoom re-read"] --> validate
-  validate -- "still unresolved after 2" --> human_review
-  human_review["human_review: interrupt, ask the user"] --> validate
-  validate -- "clean or warnings only" --> build_claims
-  build_claims["build_claims: coding from knowledge base"] --> fetch_plans
-  fetch_plans["fetch_plans: Schedules of Benefits"] --> preauth_check
+  validate -- "blockers that need the user" --> human_review
+  human_review["human_review: interrupt, ask the user"] --> build_claims
+  validate -- "no blockers" --> build_claims
+  build_claims["build_claims: coding from knowledge base"] -- "fan-out per plan" --> fetch_plan
+  build_claims -- "no claims" --> finalize
+  fetch_plan["fetch_plan: Schedule of Benefits"] --> preauth_check
   preauth_check["preauth_check: requirements per CPT"] --> cob
-  cob["cob: adjudicate + scenarios"] --> letters
-  cob --> briefing
-  letters["letters: draft, verify, submit"] --> finalize
-  briefing["briefing: script, verify, TTS"] --> finalize
+  cob["cob: adjudicate + scenarios"] -- "COB result" --> outputs
+  cob -- "no result" --> finalize
+  subgraph outputs["outputs: letters and briefing in parallel"]
+    letters["letters: draft, verify, submit"]
+    briefing["briefing: script, verify, TTS"]
+  end
+  outputs --> finalize
   finalize["finalize: run.json, artifacts"] --> DONE(["END"])
 ```
 
-- **Bounded loops.** Re-extraction runs at most `max_reextract_attempts = 2` times per issue.
-  Verifier regeneration runs at most `max_verifier_attempts = 2` times per output. Both bounds are
-  set in `src/duco/config.py`.
-- **Human review.** If a blocker survives both re-reads, the graph interrupts with the exact
-  question in `Issue.question`. The user's answer is recorded as `user` evidence before
-  validation runs again.
-- **Parallel outputs.** `letters` and `briefing` run concurrently from the `cob` result and join
-  at `finalize`.
+- **Bounded loops.** The `validate` and `reextract` loop runs at most `max_reextract_attempts = 2`
+  rounds. Verifier regeneration runs at most `max_verifier_attempts = 2` times per output. Both
+  bounds are set in `src/duco/config.py`.
+- **Human review.** In interactive mode the graph is compiled with
+  `interrupt_before=["human_review"]`. It pauses there with the exact question from
+  `Issue.question`. The user's answer is recorded as `user` evidence, and the issue is marked
+  resolved. In non-interactive runs, the questions are recorded as `pending_questions` and the run
+  continues with the affected values flagged.
+- **Parallel work.** `fetch_plan` fans out one branch per plan with LangGraph `Send`. The
+  `outputs` node runs `letters` and `briefing` concurrently, and both join at `finalize`.
+- **Empty paths.** If a stage produces nothing (no documents, no claims, no COB result), the
+  graph goes straight to `finalize`, so the run still writes a partial, labelled `RunResult`.
 - **Checkpointing and resume.** The checkpointer saves state after every node. If the process
   crashes, re-running with the same `run_id` resumes from the last completed node rather than from
   scratch.
@@ -135,11 +145,11 @@ flowchart TD
 | Validation loop (`validation.reconcile`) | Checks arithmetic (lines sum to the total, units × rate), cross-document consistency (names, IDs, laterality), chronology (dates of service, estimate validity), negation | `ExtractedDocument`s | Reconciled documents + `Issue`s | Check fails | Targeted re-extraction, then a human question |
 | Clinical coding (`validation.build_claims`) | Map descriptions to CPT / ICD-10-CM codes, only from the knowledge base; timed-unit rules; bundling flags | Documents, `Household`, `Knowledge` | `Claim`s with `ServiceLine`s | Code not in the knowledge base or not verified | Line flagged; code shown as "needs confirmation" |
 | Insurer tools (`insurers`) | Fetch plans, household and accumulators, pre-auth rules; submit pre-auth | Plan id, claim, CPTs | `PlanSchedule`, `Household`, `PreAuthRequirement`, `PreAuthSubmission` | 429/503, timeouts, outage, duplicate submit | Backoff honouring Retry-After; circuit breaker; stale cache, labelled as stale; idempotency key |
-| COB engine (`cob`) | Adjudicate claims in date-of-service order; run the scenario optimiser | Claims, household, plans | `COBResult`, `CostFlow`s | Invariant violation | Run fails loudly; no numbers emitted |
+| COB engine (`cob`) | Adjudicate claims in date-of-service order; run the scenario optimiser | Claims, household, plans | `COBResult`, `CostFlow`s | Invariant violation | Recorded per claim in `ClaimCOBResult.invariants`; failing claims are flagged, not presented as final |
 | Pre-auth letters (`letters`) | Narrative restricted to whitelisted evidence; facts filled in from `OutputContext`; submit via the gateway | `OutputContext`, gateway | `PreAuthLetter` (HTML/PDF) | Verifier failure; insurer down | Regenerate, then block; `draft_not_submitted` |
 | Audio briefing (`briefing`) | Model writes the script structure; code fills every number; Sarvam TTS in en-IN and hi-IN | `OutputContext` | `Briefing` + audio | TTS failure; verifier failure | `text_only`; regenerate, then block |
 | Claim verifier (`verify`) | Extract every amount, code, date, percentage and name from output text; check each against the fact set | Output text, `FactSet` | `VerificationReport` | Unsupported claim | Regenerate (at most 2), then drop the claim |
-| Dashboard (`web`) | Show run results, evidence drill-down, Sankey, trace, audio player | `run.json`, `trace.jsonl` | FastAPI + static SPA | No run yet | Empty state with a "Run" button |
+| Dashboard (`web`) | Show run results, evidence drill-down, Sankey, trace, audio | `run.json`, `trace.jsonl` | FastAPI + static SPA | No run yet | Start a run via `POST /api/runs` |
 
 ## 5. Evidence and anti-misinformation design
 
@@ -153,8 +163,8 @@ an exact `quote`, a normalised `bbox`, the extraction `method` (`pdf-text`,
 as an `Assumption` (`mock_data`, `definition`, `coding`, `process`, `regulatory`). The COB
 definitions are the register entries in
 [`golden_scenario.md`](golden_scenario.md#definitions-assumptions-register), for example
-`A-COB-ORDER`, `A-DED-CREDIT` and `A-OOP`. The dashboard lists every assumption next to the
-results that depend on it.
+`A-COB-ORDER`, `A-DED-CREDIT` and `A-OOP`. The register is written to `RunResult.assumptions`,
+so the dashboard can show it alongside the results.
 
 **Grounding checks at extraction.** Each `ExtractedValue` carries a `status`:
 
@@ -250,9 +260,9 @@ selected with `DUCO_FAULT_PROFILE` (`off`, `demo` or `chaos`).
 
 | Failure | Detection | Fallback | Visible as |
 |---|---|---|---|
-| Claude API down | `LLMUnavailable` from `src/duco/llm.py` | OCR-only extraction; more fields marked `needs_confirmation` | `degraded` event; dashboard banner |
+| Claude API down | `LLMUnavailable` from `src/duco/llm.py` | OCR-only extraction; more fields marked `needs_confirmation` | `degraded` event; `RunResult.degradations` |
 | Insurer 429 / 503 | HTTP status | Retry with backoff honouring `Retry-After`; then the circuit breaker opens | `retry`, `circuit_open`, `circuit_close` |
-| Insurer down | Circuit open / connect error | Last-known-good cache, labelled stale; pre-auth **not** submitted; letter marked "draft — not submitted" | `fallback`; letter status `draft_not_submitted` |
+| Insurer down | Circuit open / connect error | Last-known-good cache labelled stale (plans fall back to the local mock SOB file); pre-auth **not** submitted; letter marked "draft — not submitted" | `fallback`; letter status `draft_not_submitted` |
 | Malformed JSON | Pydantic validation failure | Rejected and retried | `retry`, `error` |
 | Duplicate pre-auth | Same idempotency key | Server returns the original reference | Same `reference_id` in `PreAuthSubmission` |
 | Crash mid-run | Process exit | Resume from the SQLite checkpoint | Trace continues from the last completed node |
@@ -262,14 +272,14 @@ selected with `DUCO_FAULT_PROFILE` (`off`, `demo` or `chaos`).
 ## 8. Agentic behaviours, and where to see them in the trace
 
 Every event in `trace.jsonl` is a `TraceEvent` (`seq`, `ts`, `node`, `kind`, `message`, `data`).
-The dashboard's trace view filters by node and kind.
+The dashboard shows the same trace.
 
 | Behaviour | What happens | Bound | Trace `kind` |
 |---|---|---|---|
 | Per-page routing | The router picks the text layer or vision for each page. MRI page 3 has no text layer and is routed to vision | none | `decision` |
-| Cross-checking perception | Claude vision and RapidOCR read independently; disagreement on an amount, date or ID triggers a crop-and-zoom re-read of that region | 2 re-reads | `tool_call`, `reextract` |
-| Self-correction | A failed arithmetic, cross-document, chronology or negation check sends a targeted question back to extraction | 2 attempts | `validation_fail`, `reextract` |
-| Human in the loop | An unresolved blocker interrupts the graph with one precise question | 1 interrupt per issue | `user_question` |
+| Cross-checking perception | Claude vision and RapidOCR read independently; disagreement on an amount, date or ID triggers a crop-and-zoom re-read of that region | 2 rounds | `tool_call`, `reextract` |
+| Self-correction | A failed arithmetic, cross-document, chronology or negation check sends a targeted question back to extraction | 2 rounds | `validation_fail`, `reextract` |
+| Human in the loop | Blockers that need the user interrupt the graph with a precise question each | Only after re-reads | `user_question`, `decision` |
 | Resilient tool use | Insurer calls retry, trip the breaker, fall back to the stale cache | Retry budget + breaker | `retry`, `circuit_open`, `fallback`, `degraded` |
 | Planning | The scenario optimiser compares claim orders and records why it chose one | 2^n scenarios | `decision` |
 | Self-verification | Letters and briefings are checked against the fact set and regenerated on failure | 2 regenerations | `verifier_fail`, `verifier_pass` |
@@ -282,14 +292,14 @@ Each LLM call is logged as `llm_call`, with the model, request id, stop reason a
 | Suite | What it proves | Owner branch |
 |---|---|---|
 | Golden test | The COB engine reproduces every number in `golden_scenario.md` exactly, in paise: per-step values, payments, member share, accumulators, carryover, scenario ranking | `feature/cob-logic` |
-| Hypothesis invariants | For generated claims and accumulators: payments plus member share equal billed; no negative amounts; the secondary never exceeds the balance; member share never exceeds OOP remaining; nothing changes when claims with no shared accumulators are reordered | `feature/cob-logic` |
+| Hypothesis invariants | Properties over generated claims and accumulators, such as: payments plus member share equal billed, no negative amounts, the secondary never exceeds the balance | `feature/cob-logic` |
 | Fault-injection suite | One test per row of the degradation matrix, against the mock insurers (`DUCO_FAULT_PROFILE`) and stubbed Claude/Sarvam failures | `feature/mock-insurer-apis`, `feature/orchestrator` |
 | Extraction eval | Field-level scoring against `data/ground_truth/inputs_ground_truth.json`, including the known hard cases: struck-out total, corrected session counts, negated findings, the handwritten page with no text layer, the decoy brace amount, Indian digit grouping | `feature/intake-agent` |
-| Verifier tests | A deliberately injected unsupported amount, code or date is caught in every written form | `feature/preauth-letters` |
-| Validation tests | Each check type fires on a seeded defect and resolves through re-read or a question | `feature/validation-loop` |
+| Verifier tests | Injected unsupported facts (such as an amount in another written form) are caught | `feature/preauth-letters` |
+| Validation tests | Checks fire on seeded defects in the extracted documents | `feature/validation-loop` |
 
-The deterministic suites (golden, invariants, verifier, fault injection with stubs) need no API
-keys. Run everything with `uv run pytest`.
+The deterministic suites (golden, invariants, verifier, fault injection with stubs) are designed
+to run without API keys. Run everything with `uv run pytest`.
 
 ## 10. Repository and branch map
 
@@ -322,9 +332,9 @@ docs/            this file, golden_scenario.md
 | `feature/validation-loop` | Reconciliation checks, targeted re-extraction, clinical coding into `Claim`s |
 | `feature/cob-logic` | COB engine, accumulators, scenario optimiser, cost flows |
 | `feature/preauth-letters` | Evidence-whitelisted letters, claim verifier, idempotent submission |
-| `feature/multi-modal-outputs` | Sarvam AI briefing (en-IN, hi-IN), Sankey data |
+| `feature/multi-modal-outputs` | Sarvam AI briefing (en-IN, hi-IN), audio and text-only fallback |
 | `feature/dashboard` | FastAPI backend + SPA: results, evidence, trace, audio |
-| `feature/orchestrator` | LangGraph graph, checkpoint/resume, human-review interrupt, `duco` CLI |
+| `feature/orchestrator` | LangGraph graph, checkpoint/resume, human-review interrupt, `duco run` / `duco serve` |
 | `docs/architecture` | This document, README, `.env.example` |
 
 All changes land through feature branches and pull requests, with semantic commit messages.
