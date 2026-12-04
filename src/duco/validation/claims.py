@@ -14,12 +14,15 @@ from .reconcile import _UNPAID, _excluded_amounts
 # CMS physician fee schedule status "B" (bundled) modality, used when the knowledge notes say nothing.
 _BUNDLED_FALLBACK = {"97010"}
 _UNCERTAIN = re.compile(r"^\s*\?|\bsuspect|\brule out\b|\br/o\b|\bquery\b|\bpossible\b", re.I)
+_BUNDLED_NOTE = re.compile(r"(?<!not )(?<!un)\bbundled\b", re.I)
 _MINUTES = re.compile(r"(\d+)\s*(?:min|mins|minutes)\b", re.I)
 
 
-def build_claims(docs: list[ExtractedDocument], household: Household, *, knowledge: Knowledge, ledger, trace,
+def build_claims(docs: list[ExtractedDocument], household: Household, *, knowledge: Knowledge | None, ledger, trace,
                  issues: list[Issue] | None = None) -> list[Claim]:
     """``issues``, if given, collects coding issues; otherwise they go on the source document's ``issues``."""
+    if knowledge is None:
+        knowledge = _load_knowledge(trace)
     b = _Builder(household, knowledge, ledger, trace, issues)
     claims = []
     invoice = find_doc(docs, "pt_invoice")
@@ -33,6 +36,15 @@ def build_claims(docs: list[ExtractedDocument], household: Household, *, knowled
     claims.sort(key=lambda c: c.service_start)
     emit(trace, "decision", f"Built {len(claims)} claim(s)", claims=[c.claim_id for c in claims])
     return claims
+
+
+def _load_knowledge(trace) -> Knowledge:
+    from .. import knowledge as kb
+    try:
+        return kb.load()
+    except Exception as exc:  # noqa: BLE001
+        emit(trace, "degraded", f"Knowledge base unavailable ({exc!r}); codes cannot be inferred")
+        return Knowledge()
 
 
 class _Builder:
@@ -166,9 +178,8 @@ class _Builder:
             else:
                 line_dates = therapy[-sessions:] if sessions <= len(therapy) else list(therapy)
             units, calc_ev = self.cpt_units(code, li, sessions)
-            notes = " ".join(filter(None, [entry.notes if entry else None, entry.descriptor if entry else None,
-                                           mapping.note if mapping else None])).lower()
-            if code and ("bundl" in notes or code in _BUNDLED_FALLBACK):
+            notes = " ".join(filter(None, [entry.notes if entry else None, mapping.note if mapping else None]))
+            if code and (_BUNDLED_NOTE.search(notes) or code in _BUNDLED_FALLBACK):
                 flags.append("bundled_modality")
             lines.append(ServiceLine(line_id=f"pt-{i}", description=li.description, cpt=code, cpt_units=units,
                                      sessions=sessions, dates_of_service=line_dates,
@@ -256,7 +267,8 @@ class _Builder:
                                      billed_paise=li.amount_final_paise, laterality=li.laterality or side,
                                      flags=uniq(flags), evidence_ids=uniq(li.evidence_ids + dos_ev + ev)))
 
-        primary_codes = {m.code for m in self.mappings("ICD-10-CM", str(fval(est, "diagnosis_text") or ""))}
+        primary_codes = {m.code for m in self.mappings("ICD-10-CM", str(fval(est, "diagnosis_text") or ""))} or {
+            m.code for m in self.mappings("ICD-10-CM", str(fval(mri, "impression") or ""))}
         diagnoses: dict[str, Diagnosis] = {}
         for f in (mri.findings if mri else []):
             if f.negated or f.category not in ("imaging", "diagnosis") or _UNCERTAIN.search(f.text):

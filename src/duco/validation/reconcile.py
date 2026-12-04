@@ -19,7 +19,7 @@ Reread = Callable[[str, int, str, Any], ExtractedValue]
 _EXCLUDED_NOTE = re.compile(r"\b(extra|excluded?|not included|exclusive of|outside (?:the )?package)\b", re.I)
 _NEG_START = re.compile(r"^\s*(no|not|without|absent|negative for|free of)\b", re.I)
 _NEG_END = re.compile(r"\b(intact|normal|unremarkable|preserved|not seen)\W*$", re.I)
-_LAT_WORD = re.compile(r"\b(right|left|bilateral)\b|\((R|L)\)", re.I)
+_LAT_WORD = re.compile(r"\b(right|left|bilateral|rt|lt)\b|\((R|L)\)", re.I)
 _UNPAID = re.compile(r"unpaid|pending|due|credit|not paid", re.I)
 
 
@@ -27,7 +27,6 @@ def reconcile(docs: list[ExtractedDocument], *, ledger, trace,
               reread: Reread | None = None) -> tuple[list[ExtractedDocument], list[Issue]]:
     docs = [d.model_copy(deep=True) for d in docs]
     issues: list[Issue] = []
-    emit(trace, "node_start", "Validation loop started", documents=[d.doc_id for d in docs])
     ctx = _Ctx(ledger, trace, reread, issues)
 
     invoice = find_doc(docs, "pt_invoice")
@@ -51,7 +50,7 @@ def reconcile(docs: list[ExtractedDocument], *, ledger, trace,
     if mri is not None:
         _check_negation(ctx, mri)
 
-    emit(trace, "node_end", "Validation loop finished", issues=len(issues),
+    emit(trace, "decision", "Validation loop finished", issues=len(issues),
          blockers=sum(1 for i in issues if i.severity == "blocker"))
     return docs, issues
 
@@ -287,12 +286,16 @@ def _excluded_amounts(doc: ExtractedDocument) -> list[tuple[int, str, list[str]]
 
 def _remove_decoy_lines(ctx: _Ctx, doc: ExtractedDocument, excluded: list[tuple[int, str, list[str]]]) -> None:
     amounts = {a for a, _, _ in excluded}
+    total = as_int(fval(doc, "total_paise"))
+    line_sum = sum(li.amount_final_paise for li in doc.line_items)
     keep = []
     for li in doc.line_items:
-        if li.code_on_document is None and li.amount_final_paise in amounts:
+        reconciles_total = total is not None and line_sum != total and line_sum - li.amount_final_paise == total
+        if li.code_on_document is None and (li.amount_final_paise in amounts or reconciles_total):
+            line_sum -= li.amount_final_paise
             ctx.issue("warning", "DECOY_LINE_REMOVED",
-                      f"Estimate line '{li.description}' ({format_inr(li.amount_final_paise)}) matches a handwritten "
-                      "amount noted as extra/excluded from the package.",
+                      f"Estimate line '{li.description}' ({format_inr(li.amount_final_paise)}) has no procedure code "
+                      "and is an amount noted as extra/excluded, or one that is not part of the printed total.",
                       evidence_ids=li.evidence_ids,
                       resolution="Removed from the estimate lines; it is never added to the claim.")
             continue
@@ -369,7 +372,7 @@ def _lat(v: Any) -> str | None:
     if not m:
         return None
     w = (m.group(1) or m.group(2)).lower()
-    return {"r": "right", "l": "left"}.get(w, w)
+    return {"r": "right", "rt": "right", "l": "left", "lt": "left"}.get(w, w)
 
 
 def _check_laterality(ctx: _Ctx, mri: ExtractedDocument | None, est: ExtractedDocument | None) -> None:
