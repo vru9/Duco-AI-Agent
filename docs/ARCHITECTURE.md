@@ -344,11 +344,12 @@ Local hooks block pushes to `main`.
 
 - **Mock world.** Plans, household, accumulators and insurer APIs are synthetic. Pre-auth
   "submission" goes to the mock servers only and is not a real filing.
-- **Refusals.** Server-side refusal fallbacks are not enabled. A refusal (`stop_reason ==
-  "refusal"`) or an unparseable response raises `LLMUnavailable`, and the stage degrades to
-  OCR-only. The docstring in `llm.py` overstates this.
+- **Refusals.** Calls use server-side refusal fallbacks (`fallbacks: "default"`, beta
+  `server-side-fallback-2026-07-01`), so a decline is retried on the recommended fallback model
+  within the same request and the trace records it. A response the fallback also declines, or one
+  that does not parse, raises `LLMUnavailable`, and the stage degrades to OCR-only.
 - **Claude API failure mapping.** The wrapper maps connection, authentication and permission
-  errors, refusals and empty parses to `LLMUnavailable`. The SDK retries 429/5xx itself. A
+  errors, final refusals and empty parses to `LLMUnavailable`. The SDK retries 429/5xx itself. A
   persistent 429/5xx after those retries surfaces as a node error, not as a clean degradation.
 - **Regulatory and coding verification is incomplete.** The exact IRDAI clause is still being
   fetched, and the NCCI 29888 + 29881 relationship is unconfirmed. Outputs label both as such.
