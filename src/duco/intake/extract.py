@@ -507,6 +507,10 @@ def _extract_query(path: Path, ledger, trace) -> ExtractedDocument:
         }
         for qt in q.intent_quotes[1:]:
             doc.fields["intents"].evidence_ids.append(_ev(ctx, 1, qt, None, 0.9, ctx.vision, field="intents"))
+        sp = doc.fields["speaker"]
+        if sp.value and not quote_in_text(str(sp.value), text):
+            sp.status = "single_source"
+            trace.emit(NODE, "decision", f"speaker '{sp.value}' inferred from household context, not stated")
     except Exception as e:  # noqa: BLE001
         trace.emit(NODE, "degraded", f"{path.name}: LLM unavailable ({type(e).__name__}); keyword intents")
         ctx.method("regex")
