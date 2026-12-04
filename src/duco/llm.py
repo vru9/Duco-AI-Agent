@@ -2,7 +2,7 @@
 
 * Model: claude-opus-5-5 with adaptive thinking (always on for this model; depth set via effort).
 * Structured output: ``client.messages.parse(..., output_format=PydanticModel)`` → validated object.
-* Reliability: SDK retries 429/5xx itself (max_retries); refusals fall back server-side.
+* Reliability: SDK retries 429/5xx itself (max_retries); refusals fall back server-side (fallbacks="default").
 * Every call is recorded in the trace (node, purpose, model, request id, usage).
 """
 
@@ -52,18 +52,28 @@ def pdf_block(path: Path | str) -> dict:
                                            "data": base64.standard_b64encode(raw).decode()}}
 
 
+# Server-side refusal fallback: if the primary model declines, the API re-runs the request on
+# Anthropic's recommended fallback model inside the same call (beta, Claude API only).
+FALLBACK_KWARGS: dict[str, Any] = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
+
+
+def _served_by_fallback(resp) -> bool:
+    return any(getattr(i, "type", None) == "fallback_message" for i in (getattr(resp.usage, "iterations", None) or []))
+
+
 def parse(output_model: type[T], content: list[dict] | str, *, system: str, trace: TraceRecorder | None = None,
           node: str = "llm", purpose: str = "", effort: str = "high", max_tokens: int = 16000) -> T:
     """One structured call. Raises LLMUnavailable on connection/auth failure so callers can degrade."""
     msgs = [{"role": "user", "content": content}]
     try:
-        resp = client().messages.parse(
+        resp = client().beta.messages.parse(
             model=get_settings().model,
             max_tokens=max_tokens,
             system=system,
             messages=msgs,
             output_config={"effort": effort},
             output_format=output_model,
+            **FALLBACK_KWARGS,
         )
     except (anthropic.APIConnectionError, anthropic.AuthenticationError, anthropic.PermissionDeniedError) as e:
         if trace:
@@ -72,7 +82,8 @@ def parse(output_model: type[T], content: list[dict] | str, *, system: str, trac
     if trace:
         trace.emit(node, "llm_call", purpose or "structured call", model=resp.model,
                    request_id=getattr(resp, "_request_id", None), stop_reason=resp.stop_reason,
-                   input_tokens=resp.usage.input_tokens, output_tokens=resp.usage.output_tokens)
+                   input_tokens=resp.usage.input_tokens, output_tokens=resp.usage.output_tokens,
+                   fallback=_served_by_fallback(resp))
     if resp.stop_reason == "refusal" or resp.parsed_output is None:
         raise LLMUnavailable(f"No parsed output (stop_reason={resp.stop_reason})")
     return resp.parsed_output
@@ -82,13 +93,15 @@ def text(content: list[dict] | str, *, system: str, trace: TraceRecorder | None 
          purpose: str = "", effort: str = "medium", max_tokens: int = 8000) -> str:
     msgs = [{"role": "user", "content": content}]
     try:
-        resp = client().messages.create(model=get_settings().model, max_tokens=max_tokens, system=system,
-                                        messages=msgs, output_config={"effort": effort})
+        resp = client().beta.messages.create(model=get_settings().model, max_tokens=max_tokens, system=system,
+                                             messages=msgs, output_config={"effort": effort}, **FALLBACK_KWARGS)
     except (anthropic.APIConnectionError, anthropic.AuthenticationError, anthropic.PermissionDeniedError) as e:
         raise LLMUnavailable(str(e)) from e
     if trace:
         trace.emit(node, "llm_call", purpose or "text call", model=resp.model,
                    request_id=getattr(resp, "_request_id", None), output_tokens=resp.usage.output_tokens)
+    if resp.stop_reason == "refusal":
+        raise LLMUnavailable("Request declined by the model and its fallback")
     return "".join(b.text for b in resp.content if b.type == "text")
 
 
