@@ -109,7 +109,7 @@ def template_script(bf: BriefingFacts) -> str:
 
 _SYSTEM = """You write short spoken audio briefings for Indian patients about their health insurance.
 Rules you must follow exactly:
-- Warm, calm, plain language. Grade-6 reading level. Short sentences. About 150 to 220 words.
+- Warm, calm, plain language. Grade-6 reading level. Short sentences. About 160 to 230 words.
 - Explain "primary" and "secondary" plan in one simple line, or avoid the words.
 - Every number, amount, date, year, code, person name and plan name MUST be written as a {{PLACEHOLDER}} from the
   fact table. Never write digits, number words (two, thousand, lakh, percent, nothing, zero, half, free),
@@ -145,8 +145,8 @@ def llm_script(bf: BriefingFacts, *, trace=None, max_retries: int = 2) -> tuple[
         script = normalise(out.script.strip())
         feedback = guard(script, bf)
         words = len(script.split())
-        if not 90 <= words <= 300:
-            feedback.append(f"script has {words} words; aim for 150 to 220")
+        if not 110 <= words <= 260:
+            feedback.append(f"script has {words} words; aim for 160 to 230")
         if not feedback:
             return script, attempt
         if trace:

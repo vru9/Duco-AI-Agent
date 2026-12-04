@@ -31,6 +31,7 @@ def test_template_path_with_audio(golden_ctx, ledger, trace, tmp_path):
     assert (tmp_path / "briefing" / "briefing_en-IN.wav").exists()
     assert (tmp_path / "briefing" / "briefing_hi-IN.wav").exists()
     assert "₹3,87,000" in hi.script and "नमस्ते" in hi.script
+    assert "प्लान ए और प्लान बी" in hi.script and "लगभग ₹8,500" in hi.script and "Priya" not in hi.script
     assert en.verification.passed and en.verification.claims_checked > 10
     tts_texts = [json.loads(c.content)["text"] for c in calls if c.url.path == "/text-to-speech"]
     assert any("three lakh eighty-seven thousand rupees" in t for t in tts_texts)
@@ -88,3 +89,28 @@ def test_llm_always_bad_falls_back_to_template(golden_ctx, ledger, trace, tmp_pa
     assert len(calls) == 3
     assert any(e.kind == "fallback" for e in trace.events)
     assert "₹3,87,000" in out[0].script and "4200" not in out[0].script
+
+
+def test_verifier_failure_blocks(golden_ctx, ledger, trace, tmp_path, monkeypatch):
+    import duco.verify as verify
+    from duco.contracts import UnsupportedClaim, VerificationReport
+
+    monkeypatch.setattr(verify.FactSet, "from_context", classmethod(lambda cls, ctx: cls()))
+    monkeypatch.setattr(verify, "verify_text", lambda text, facts: VerificationReport(
+        passed=False, claims_checked=1, unsupported=[UnsupportedClaim(text="₹4,200", kind="amount", value="4200")]))
+    out = generate_briefings(golden_ctx, ledger=ledger, trace=trace, out_dir=tmp_path, languages=("en-IN",))
+    assert out[0].status == "blocked" and out[0].audio_path is None
+    assert any(e.kind == "verifier_fail" for e in trace.events)
+
+
+def test_verifier_pass_is_used(golden_ctx, ledger, trace, tmp_path, monkeypatch):
+    import duco.verify as verify
+    from duco.contracts import VerificationReport
+
+    seen = []
+    monkeypatch.setattr(verify.FactSet, "from_context", classmethod(lambda cls, ctx: cls()))
+    monkeypatch.setattr(verify, "verify_text",
+                        lambda text, facts: seen.append(text) or VerificationReport(passed=True, claims_checked=7))
+    out = generate_briefings(golden_ctx, ledger=ledger, trace=trace, out_dir=tmp_path, languages=("en-IN",))
+    assert out[0].status == "text_only" and out[0].verification.claims_checked == 7
+    assert "₹3,87,000" in seen[0]

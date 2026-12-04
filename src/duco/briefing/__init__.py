@@ -15,9 +15,9 @@ NODE = "briefing"
 __all__ = ["generate_briefings", "rupees_in_words_indian"]
 
 
-def _verify(script: str, bf: BriefingFacts, ctx, own_problems: list[str], attempts: int,
-            trace) -> VerificationReport:
-    display = fill(script, bf, "display")
+def _verify(script: str, bf: BriefingFacts, ctx, own_problems: list[str], attempts: int, trace,
+            style: str = "display") -> VerificationReport:
+    display = fill(script, bf, style)
     report = VerificationReport(passed=not own_problems, claims_checked=len(placeholders(script)),
                                 attempts=attempts)
     try:
@@ -97,23 +97,24 @@ def generate_briefings(ctx, *, ledger, trace, out_dir, languages=("en-IN", "hi-I
         english, source = template_script(bf), "template"
         report = _verify(english, bf, ctx, guard(english, bf), attempts + 1, trace)
 
-    if sarvam is None:
+    own_client = sarvam is None
+    if own_client:
         sarvam = _make_sarvam(trace)
     briefings = []
     for language in languages:
-        placeholder_script, style, lang_report = english, "spoken", report
+        placeholder_script, style, display_style, lang_report = english, "spoken", "display", report
         if not language.startswith("en"):
             translated = _translate(english, language, bf, sarvam, use_llm, trace)
             if translated is None:
                 trace.emit(NODE, "degraded", f"{language} translation lost placeholders; using English for it")
                 language_tts = "en-IN"
             else:
-                placeholder_script, style = translated, "hindi"
+                placeholder_script, style, display_style = translated, "hindi", "display_hi"
                 language_tts = language
-                lang_report = _verify(translated, bf, ctx, [], attempts, trace)
+                lang_report = _verify(translated, bf, ctx, [], attempts, trace, "display_hi")
         else:
             language_tts = language
-        display = fill(placeholder_script, bf, "display")
+        display = fill(placeholder_script, bf, display_style)
         spoken = fill(placeholder_script, bf, style)
         (out / f"briefing_{language}.txt").write_text(display, encoding="utf-8")
         if not lang_report.passed:
@@ -136,5 +137,7 @@ def generate_briefings(ctx, *, ledger, trace, out_dir, languages=("en-IN", "hi-I
                            error=str(e)[:200])
         briefings.append(Briefing(language=language, script=display, audio_path=audio_path, duration_s=duration,
                                   verification=lang_report, status=status))
+    if own_client and sarvam is not None:
+        sarvam.close()
     trace.emit(NODE, "node_end", "Briefings done", statuses={b.language: b.status for b in briefings})
     return briefings

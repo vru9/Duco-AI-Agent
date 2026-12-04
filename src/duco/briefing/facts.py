@@ -23,9 +23,11 @@ class Fact:
     group: str = GLOBAL
     paise: int | None = None
     evidence_id: str | None = None
+    display_hi: str = ""
 
     def value(self, style: str) -> str:
-        return {"display": self.display, "spoken": self.spoken, "hindi": self.hindi}[style]
+        return {"display": self.display, "spoken": self.spoken, "hindi": self.hindi,
+                "display_hi": self.display_hi or self.hindi}[style]
 
 
 @dataclass
@@ -49,6 +51,7 @@ class BriefingFacts:
                   prefix: str = "", hindi_prefix: str = "") -> None:
         self.add(name, f"{prefix}{format_inr(paise)}", f"{prefix}{rupees_in_words_indian(paise)}",
                  f"{hindi_prefix}{rupees_hindi(paise)}", description, group=group, paise=paise)
+        self.facts[name].display_hi = f"{hindi_prefix}{format_inr(paise)}"
 
     @property
     def required(self) -> set[str]:
