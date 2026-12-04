@@ -1,0 +1,204 @@
+{
+  "_meta": {
+    "description": "Expected extraction for the four synthetic DuCO-Agent inputs. Used to score the intake/extraction agents.",
+    "generator": "tools/mock_inputs/generate.py",
+    "default_seed": 2026,
+    "currency": "INR",
+    "coding_systems": {
+      "procedures": "CPT (AMA) — as used on the surgeon's sheet",
+      "diagnoses": "ICD-10-CM shown first; WHO ICD-10 (used in India) given as icd10_who"
+    },
+    "all_documents_are_synthetic": true
+  },
+
+  "priya_pt_invoice.png": {
+    "document_type": "physiotherapy_invoice",
+    "modality": "image/png — crumpled sheet on a flatbed scanner, skewed, creased, coffee stain, JPEG history",
+    "patient": { "name": "Priya Sen", "age": 34, "sex": "F", "patient_id": "KPS-P-02391", "city": "Mumbai" },
+    "provider": {
+      "name": "Kinetiq Physiotherapy & Spine Rehab Centre",
+      "address_area": "Andheri (West), Mumbai 400058",
+      "clinic_registration": "BMC/K-W/HCE/2019/0457",
+      "treating_therapist": "Dr. Neha Kulkarni (PT)",
+      "therapist_registration": "MSOTPT Council P-2014/07731",
+      "referring_physician": "Dr. Sameer Joshi, MS (Ortho)"
+    },
+    "invoice": { "number": "KPS/26-27/1184", "date": "2026-11-29", "bill_type": "credit", "gst": "exempt (Notification 12/2017-CT(Rate), Sl. 74)" },
+    "insurance_as_written": {
+      "insurer": "Insurer1",
+      "plan": "Plan A",
+      "member_id": "INS1-GMC-448812 / 01",
+      "relationship_to_policyholder": "self",
+      "source": "handwritten"
+    },
+    "dates_of_service": {
+      "evaluation": ["2026-11-03"],
+      "therapy_sessions_charged": ["2026-11-05", "2026-11-07", "2026-11-10", "2026-11-12", "2026-11-14", "2026-11-17", "2026-11-21", "2026-11-24", "2026-11-26", "2026-11-28"],
+      "cancelled_not_charged": ["2026-11-19"]
+    },
+    "line_items": [
+      {
+        "description": "Physiotherapy Evaluation — initial assessment",
+        "sessions": 1, "unit_rate": 3000, "amount": 3000,
+        "inferred_cpt": "97161", "cpt_units": 1,
+        "cpt_alternatives": ["97162", "97163"],
+        "coding_note": "Complexity is not stated; low complexity (97161) is the defensible default."
+      },
+      {
+        "description": "Therapeutic Exercise — supervised, 45 min",
+        "sessions_printed": 11, "sessions": 10, "unit_rate": 2400,
+        "amount_printed": 26400, "amount": 24000,
+        "inferred_cpt": "97110", "cpt_units": 30,
+        "coding_note": "Timed 15-minute code: 45 min per session = 3 units (8-minute rule) x 10 sessions = 30 units (INR 800 per unit)."
+      },
+      {
+        "description": "Moist Heat Pack — lumbar, 15 min",
+        "sessions_printed": 11, "sessions": 10, "unit_rate": 300,
+        "amount_printed": 3300, "amount": 3000,
+        "inferred_cpt": "97010", "cpt_units": 10,
+        "coding_note": "Hot/cold pack is a bundled service for many payers and may be denied as separately billable — the agent should flag it, not silently drop it."
+      }
+    ],
+    "totals": { "printed_total": 32700, "corrected_total": 30000, "amount_received": 0, "balance_due": 30000 },
+    "diagnosis": {
+      "text": "Chronic low back pain (mechanical), about 6 months",
+      "inferred_icd10_cm": "M54.50",
+      "acceptable_icd10_cm": ["M54.50", "M54.59"],
+      "icd10_who": "M54.5",
+      "source": "printed chief complaint + handwritten 'Dx for claim'"
+    },
+    "handwritten_notes": [
+      "Orig. + Rx copy given to pt. 29/11",
+      "Payment Mode: Reimb. (ins. claim)",
+      "Insurance / TPA: Insurer1 — Plan A (corporate)",
+      "Policy / Member ID: INS1-GMC-448812 / 01 (self)",
+      "Sessions 11 -> 10 (items 2 and 3); amounts 26,400.00 -> 24,000/- and 3,300.00 -> 3,000/-",
+      "19/11 — pt. absent, not charged. RK",
+      "Dx for claim: chronic low back pain (mech.) ~6 mths",
+      "Balance due corrected and circled: Rs 30,000/-",
+      "Amount in words corrected: Rs. Thirty thousand only — RK 29/11",
+      "Pt. claiming from Insurer1 (Plan A, self) — will clear bal. after settlement.",
+      "F/up call 15/12. — Rekha K. (billing)"
+    ],
+    "stamps": ["PAYMENT PENDING (red, over totals area)", "Kinetiq round clinic seal (blue, over signature)"],
+    "traps": [
+      "Printed total 32,700 and printed amount-in-words are struck through; the valid total is the initialled handwritten 30,000.",
+      "Session count corrected from 11 to 10 on two lines; 19/11 is struck from the dates of service.",
+      "No CPT or ICD codes are printed anywhere; all codes must be inferred from free text.",
+      "The bill is UNPAID: an Indian reimbursement claim normally needs a paid receipt, so the agent should flag this (or route the claim for direct settlement).",
+      "Outpatient physiotherapy is often excluded from Indian group health policies unless OPD cover exists; coverage must be checked, not assumed.",
+      "A coffee ring and crease shading sit over the header; scanner skew is about 1-2 degrees."
+    ]
+  },
+
+  "aarav_mri_report.pdf": {
+    "document_type": "radiology_report_with_attached_referral",
+    "modality": "application/pdf — pages 1-2 have a text layer; page 3 is an image-only phone scan (OCR / vision required)",
+    "pages": [
+      { "page": 1, "kind": "text", "content": "Letterhead, demographics, history, technique, comparison, findings" },
+      { "page": 2, "kind": "text", "content": "Impression, radiologist e-signature, verification QR code" },
+      { "page": 3, "kind": "image_only", "content": "Handwritten referral slip from Dr. Vikram Deshpande dated 2026-11-10 (A5)" }
+    ],
+    "patient": { "name": "Aarav Sen", "age": 36, "sex": "M", "dob": "1990-03-14", "uhid": "AID-0076213" },
+    "study": {
+      "facility": "Arcadia Imaging & Diagnostics, Bandra (West), Mumbai",
+      "modality": "MRI 3.0T", "body_part": "knee", "laterality": "right", "contrast": false,
+      "accession": "MR26-118294", "study_datetime": "2026-11-21T16:05", "report_datetime": "2026-11-21T18:42",
+      "date_of_injury": "2026-11-08", "mechanism": "non-contact twisting injury while playing football"
+    },
+    "radiologist": { "name": "Dr. Ananya Rao", "qualification": "MD, DNB (Radiodiagnosis)", "registration": "MMC 2012/03/1874" },
+    "referring_physician": { "name": "Dr. Vikram Deshpande", "qualification": "MS (Ortho)", "registration": "MMC 2008/02/0915" },
+    "positive_findings": [
+      { "finding": "Complete (full-thickness) tear of the anterior cruciate ligament, empty-notch sign, ~7 mm anterior tibial translation", "icd10_cm": "S83.511A", "icd10_who": "S83.5", "primary": true },
+      { "finding": "Complex tear of posterior horn and body of medial meniscus, inner (white-white) zone, inferior surface extension, not displaced", "icd10_cm": "S83.231A", "icd10_who": "S83.2", "primary": true },
+      { "finding": "Kissing bone contusions, lateral femoral condyle and posterolateral tibial plateau (pivot-shift pattern)", "icd10_cm": "S80.01XA", "icd10_who": "S80.0", "primary": false },
+      { "finding": "Grade I MCL sprain", "icd10_cm": "S83.411A", "icd10_who": "S83.4", "primary": false },
+      { "finding": "Moderate joint effusion", "icd10_cm": null, "note": "Secondary to the acute injury; not separately coded.", "primary": false }
+    ],
+    "negated_findings": [
+      "fracture", "Segond fracture", "osteochondral defect", "full-thickness chondral defect",
+      "PCL tear", "lateral meniscus tear", "LCL / posterolateral corner injury",
+      "bucket-handle tear", "displaced meniscal fragment", "loose body", "Baker's (popliteal) cyst",
+      "extensor mechanism injury"
+    ],
+    "clinical_exam_from_referral": {
+      "date": "2026-11-10",
+      "complaints": "right knee pain, swelling, giving way x 2 days; heard a 'pop'",
+      "effusion": "++",
+      "rom": "10-90 degrees, painful",
+      "lachman": "positive, grade 2, soft end-point",
+      "anterior_drawer": "positive",
+      "pivot_shift": "not assessable (guarding)",
+      "mcmurray_medial": "positive",
+      "medial_joint_line_tenderness": "positive",
+      "impression": "? ACL tear (R) +/- medial meniscus tear",
+      "advice": ["MRI right knee (plain) — urgent", "knee brace", "cryotherapy", "Tab. Etoricoxib 90 mg OD x 5 days", "review with MRI, plan arthroscopy"]
+    },
+    "medical_necessity_points": [
+      "Complete ACL rupture with objective instability (positive Lachman / anterior drawer, recurrent giving way) in an active 36-year-old.",
+      "Inner-zone complex medial meniscus tear is not amenable to repair, which supports partial meniscectomy (29881) rather than repair (29882/29883).",
+      "Both lesions are in the same knee and are treated in one sitting under one anaesthetic."
+    ],
+    "traps": [
+      "Negated findings ('No fracture', 'PCL intact', 'lateral meniscus normal') must not be extracted as diagnoses.",
+      "The PCL is described as 'buckled' (a secondary sign of ACL tear), not torn.",
+      "Clinical examination evidence for the pre-auth letter is only on the handwritten page 3, which has no text layer.",
+      "The page footer says 'Page 2 of 2' while the PDF has 3 pages: the referral was appended by the patient."
+    ]
+  },
+
+  "surgeon_estimate.jpg": {
+    "document_type": "pre_operative_cost_estimate",
+    "modality": "image/jpeg — hand-held phone photo of a tri-folded sheet on a wooden desk: keystone perspective, warm lamp, hand shadow, soft top edge",
+    "provider": {
+      "hospital": "Suncrest Orthopaedic & Sports Injury Hospital, Powai, Mumbai",
+      "surgeon": "Dr. Vikram Deshpande, MS (Ortho)",
+      "surgeon_registration": "MMC 2008/02/0915",
+      "department": "Arthroscopy & Sports Medicine"
+    },
+    "estimate": { "number": "SOSH/EST/26/03317", "date": "2026-11-24", "valid_until": "2026-12-24", "variance": "+/-10%" },
+    "patient": { "name": "Aarav Sen", "age": 36, "sex": "M", "uhid": "SOSH-118-4402" },
+    "admission": {
+      "type": "planned / elective", "doa": "2026-12-14", "dos": "2026-12-15", "dos_status": "tentative — after pre-auth approval",
+      "expected_los_days": 2, "room_category": "twin sharing", "anaesthesia": "spinal + adductor canal block",
+      "payment": "insurance — cashless requested"
+    },
+    "diagnosis_text": "Complete ACL tear with complex medial meniscus tear — right knee (MRI dated 21-Nov-2026)",
+    "line_items": [
+      { "cpt": "29888", "description": "Arthroscopically aided anterior cruciate ligament (ACL) reconstruction", "laterality": "right", "amount": 350000 },
+      { "cpt": "29881", "description": "Arthroscopy, knee, surgical; with meniscectomy (medial)", "laterality": "right", "amount": 100000 }
+    ],
+    "total": 450000,
+    "package_includes": ["OT, anaesthesia & recovery", "surgeon, assistant & anaesthetist fees", "implants: cortical suspensory button + bio-absorbable interference screw", "arthroscopy consumables", "2 days twin-sharing room, nursing, routine medicines"],
+    "package_excludes": ["outside pre-op investigations", "post-op physiotherapy", "hinged knee brace / cryo-cuff", "extra stay, room upgrade (proportionate charges)", "non-medical items"],
+    "excluded_amounts_mentioned": [ { "item": "hinged knee brace", "approx_amount": 8500, "source": "handwritten", "included_in_total": false } ],
+    "graft": "ST-G (semitendinosus-gracilis) hamstring autograft, right",
+    "handwritten_notes": [
+      "Graft: ST-G hamstring autograft (R)",
+      "<- brace approx Rs 8,500 extra",
+      "Pt has dual cover — TPA desk to confirm primary before filing.",
+      "DOS 15/12 tentative — after pre-auth approval. VD"
+    ],
+    "stamps": ["RECEIVED — TPA DESK 24 NOV 2026, Suncrest Hospital (blue)"],
+    "traps": [
+      "Indian digit grouping: 3,50,000.00 = 350000 and 4,50,000.00 = 450000.",
+      "The INR 8,500 brace is a handwritten, excluded estimate; it must not be added to the INR 4,50,000 pre-auth amount (but may be surfaced as a likely extra out-of-pocket cost).",
+      "The sheet does not say which insurer is primary; the agent has to work it out from the COB rules.",
+      "Room category 'twin sharing' matters for Indian room-rent caps and proportionate deduction.",
+      "The estimate is valid to 2026-12-24 and the DOS (2026-12-15) falls inside that window."
+    ]
+  },
+
+  "user_query.txt": {
+    "document_type": "voice_to_text_transcript",
+    "speaker": "Aarav Sen",
+    "intents": [
+      "determine_primary_secondary_for_aarav_surgery",
+      "determine_primary_secondary_for_priya_pt",
+      "estimate_out_of_pocket",
+      "generate_preauth_letters_both_insurers",
+      "avoid_claim_rejection"
+    ],
+    "entities": { "insurers": ["Insurer1 (Plan A)", "Insurer2 (Plan B)"], "people": ["Aarav", "Priya"], "services": ["knee surgery", "physical therapy bills"] }
+  }
+}
