@@ -185,8 +185,8 @@ class _LetterBuilder:
         self.est = _doc(ctx, "surgical_estimate", self.patient.name)
         self.letter_id = f"pa-{claim.claim_id}-{cov.plan_id}"
         self.cpts = [ln.cpt for ln in claim.lines if ln.cpt]
-        self.dos = _parse_date(_field(self.est, "dos", "date_of_surgery", "planned_dos")) or claim.service_start
-        self.doa = _parse_date(_field(self.est, "doa", "date_of_admission", "planned_doa"))
+        self.dos = _parse_date(_field(self.est, "proposed_dos", "dos", "date_of_surgery", "planned_dos")) or claim.service_start
+        self.doa = _parse_date(_field(self.est, "proposed_doa", "doa", "date_of_admission", "planned_doa"))
 
     @property
     def plan_name(self) -> str:

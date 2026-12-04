@@ -169,8 +169,11 @@ def _add_cob(fs: FactSet, cob) -> None:
         fs.add_amount(v)
     if per_plan:
         fs.add_amount(sum(per_plan.values()))
+    baseline = next((s.household_oop_paise for s in cob.scenarios if s.label.startswith("S1")), None)
     for s in cob.scenarios:
         fs.add_amount(s.household_oop_paise)
+        if baseline is not None and baseline > s.household_oop_paise:
+            fs.add_amount(baseline - s.household_oop_paise)
         for v in s.floater_remaining_paise.values():
             fs.add_amount(v)
     for a in cob.accumulators_after:
