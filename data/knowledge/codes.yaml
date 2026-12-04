@@ -1,0 +1,22 @@
+codes:
+  - {system: CPT, code: "97161", descriptor: "PT evaluation, low complexity", url: "https://www.cms.gov/medicare-coverage-database/", verified: false, notes: Pending source check.}
+  - {system: CPT, code: "97162", descriptor: "PT evaluation, moderate complexity", url: "https://www.cms.gov/medicare-coverage-database/", verified: false, notes: Pending source check.}
+  - {system: CPT, code: "97163", descriptor: "PT evaluation, high complexity", url: "https://www.cms.gov/medicare-coverage-database/", verified: false, notes: Pending source check.}
+  - {system: CPT, code: "97110", descriptor: "Therapeutic exercise, each 15 minutes", url: "https://www.cms.gov/medicare-coverage-database/", verified: false, notes: Pending source check.}
+  - {system: CPT, code: "97010", descriptor: "Hot or cold pack application", url: "https://www.cms.gov/medicare-coverage-database/", verified: false, notes: Pending source check.}
+  - {system: CPT, code: "29888", descriptor: "Arthroscopy-aided ACL repair or reconstruction", url: "https://www.cms.gov/medicare-coverage-database/", verified: false, notes: Pending source check.}
+  - {system: CPT, code: "29881", descriptor: "Knee arthroscopy, meniscectomy of medial or lateral meniscus", url: "https://www.cms.gov/medicare-coverage-database/", verified: false, notes: Pending source check.}
+  - {system: CPT, code: "29882", descriptor: "Knee arthroscopy, repair of medial or lateral meniscus", url: "https://www.cms.gov/medicare-coverage-database/", verified: false, notes: Pending source check.}
+  - {system: CPT, code: "29883", descriptor: "Knee arthroscopy, repair of both menisci", url: "https://www.cms.gov/medicare-coverage-database/", verified: false, notes: Pending source check.}
+  - {system: CPT, code: "29880", descriptor: "Knee arthroscopy, meniscectomy of both menisci", url: "https://www.cms.gov/medicare-coverage-database/", verified: false, notes: Pending source check.}
+  - {system: ICD-10-CM, code: "S83.511A", descriptor: "Sprain of anterior cruciate ligament of right knee, initial encounter", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes", verified: false, notes: Pending source check.}
+  - {system: ICD-10-CM, code: "S83.231A", descriptor: "Complex tear of medial meniscus, current injury, right knee, initial encounter", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes", verified: false, notes: Pending source check.}
+  - {system: ICD-10-CM, code: "S80.01XA", descriptor: "Contusion of right knee, initial encounter", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes", verified: false, notes: Pending source check.}
+  - {system: ICD-10-CM, code: "S83.411A", descriptor: "Sprain of medial collateral ligament of right knee, initial encounter", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes", verified: false, notes: Pending source check.}
+  - {system: ICD-10-CM, code: "M54.50", descriptor: "Low back pain, unspecified", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes", verified: false, notes: Pending source check.}
+  - {system: ICD-10-CM, code: "M54.59", descriptor: "Other low back pain", url: "https://www.cms.gov/medicare/coding-billing/icd-10-codes", verified: false, notes: Pending source check.}
+  - {system: ICD-10-WHO, code: "S83.5", descriptor: "Sprain and strain involving (anterior)(posterior) cruciate ligament of knee", url: "https://icd.who.int/browse10/2019/en#/S83.5", verified: false, notes: Pending source check.}
+  - {system: ICD-10-WHO, code: "S83.2", descriptor: "Tear of meniscus, current", url: "https://icd.who.int/browse10/2019/en#/S83.2", verified: false, notes: Pending source check.}
+  - {system: ICD-10-WHO, code: "S83.4", descriptor: "Sprain and strain involving (fibular)(tibial) collateral ligament of knee", url: "https://icd.who.int/browse10/2019/en#/S83.4", verified: false, notes: Pending source check.}
+  - {system: ICD-10-WHO, code: "S80.0", descriptor: "Contusion of knee", url: "https://icd.who.int/browse10/2019/en#/S80.0", verified: false, notes: Pending source check.}
+  - {system: ICD-10-WHO, code: "M54.5", descriptor: "Low back pain", url: "https://icd.who.int/browse10/2019/en#/M54.5", verified: false, notes: Pending source check.}

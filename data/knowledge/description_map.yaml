@@ -1,0 +1,16 @@
+description_map:
+  - {system: CPT, code: "97163", pattern: '(physio(therapy)?|physical\s+therapy|\bPT\b)\s+evaluation.{0,40}high\s+complexity|high[\s-]+complexity\s+(physio(therapy)?|physical\s+therapy|PT)\s+evaluation', note: Only when high complexity is stated.}
+  - {system: CPT, code: "97162", pattern: '(physio(therapy)?|physical\s+therapy|\bPT\b)\s+evaluation.{0,40}moderate\s+complexity|moderate[\s-]+complexity\s+(physio(therapy)?|physical\s+therapy|PT)\s+evaluation', note: Only when moderate complexity is stated.}
+  - {system: CPT, code: "97161", pattern: '(physio(therapy)?|physical\s+therapy|\bPT\b)\s+(evaluation|assessment)|initial\s+assessment', note: Complexity not stated; low complexity is the defensible default.}
+  - {system: CPT, code: "97110", pattern: 'therapeutic\s+exercises?', note: Timed code; units come from the 8-minute rule.}
+  - {system: CPT, code: "97010", pattern: 'moist\s+heat|hot\s*(/|or|and)?\s*(cold\s+)?packs?|cold\s+packs?'}
+  - {system: CPT, code: "29888", pattern: '(\bACL\b|anterior\s+cruciate\s+ligament).{0,40}(reconstruction|repair|augmentation)'}
+  - {system: CPT, code: "29880", pattern: 'meniscectomy.{0,30}(medial\s+and\s+lateral|lateral\s+and\s+medial|both\s+menisci)'}
+  - {system: CPT, code: "29883", pattern: 'menisc(us|al)\s+repair.{0,30}(medial\s+and\s+lateral|lateral\s+and\s+medial|both\s+menisci)'}
+  - {system: CPT, code: "29881", pattern: 'meniscectomy'}
+  - {system: CPT, code: "29882", pattern: 'menisc(us|al)\s+repair'}
+  - {system: ICD-10-CM, code: "S83.511A", pattern: '^(?=.*(\b(right|rt)\b|\(r\)))(?=.*(\bACL\b|anterior\s+cruciate)).*(tear|rupture|sprain)', note: Right knee, initial encounter.}
+  - {system: ICD-10-CM, code: "S83.231A", pattern: '^(?=.*(\b(right|rt)\b|\(r\)))(?=.*\bcomplex\b).*medial\s+menisc', note: Complex tear, right knee, initial encounter.}
+  - {system: ICD-10-CM, code: "S83.411A", pattern: '^(?=.*(\b(right|rt)\b|\(r\)))(?=.*(\bMCL\b|medial\s+collateral)).*(sprain|tear|injury)', note: Right knee, initial encounter.}
+  - {system: ICD-10-CM, code: "S80.01XA", pattern: '^(?=.*(\b(right|rt)\b|\(r\)))(?=.*(knee|femoral\s+condyle|tibial\s+plateau)).*(contusion|bruise)', note: Right knee, initial encounter.}
+  - {system: ICD-10-CM, code: "M54.50", pattern: 'low(er)?[\s-]+back\s+pain|\blumbago\b', note: Unspecified low back pain; use M54.59 only if another specific type is documented.}

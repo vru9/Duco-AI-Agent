@@ -1,0 +1,6 @@
+timed_units:
+  - code: "97110"
+    minutes_per_unit: 15
+    rule: "CMS 8-minute rule: 8-22 min = 1 unit, 23-37 = 2, 38-52 = 3, 53-67 = 4; under 8 min = 0"
+    url: https://www.cms.gov/regulations-and-guidance/guidance/manuals/downloads/clm104c05.pdf
+    verified: false

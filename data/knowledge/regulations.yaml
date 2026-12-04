@@ -1,0 +1,9 @@
+regulations:
+  - id: irdai.hlt.2024.multiple_policies
+    authority: IRDAI
+    title: Master Circular on Health Insurance Business
+    reference: IRDAI/HLT/CIR/PRO/84/5/2024
+    date: "2024-05-29"
+    summary: A policyholder holding more than one health policy may choose the policy under which to lodge a claim.
+    url: https://irdai.gov.in
+    verified: false

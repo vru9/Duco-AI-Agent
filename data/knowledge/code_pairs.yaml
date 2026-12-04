@@ -1,0 +1,15 @@
+code_pairs:
+  - column1: "29888"
+    column2: "29881"
+    modifier_indicator: null
+    separately_reportable: null
+    url: https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-procedure-procedure-ptp-edits
+    verified: false
+    notes: Not yet confirmed against the CMS NCCI PTP files.
+  - column1: "97110"
+    column2: "97010"
+    modifier_indicator: null
+    separately_reportable: null
+    url: https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-procedure-procedure-ptp-edits
+    verified: false
+    notes: Not yet confirmed against the CMS NCCI PTP files.
