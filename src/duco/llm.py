@@ -1,10 +1,4 @@
-"""Thin wrapper over the Anthropic SDK. Every LLM call in DuCO goes through here.
-
-* Model: claude-opus-5-5 with adaptive thinking (always on for this model; depth set via effort).
-* Structured output: ``client.messages.parse(..., output_format=PydanticModel)`` → validated object.
-* Reliability: SDK retries 429/5xx itself (max_retries); refusals fall back server-side (fallbacks="default").
-* Every call is recorded in the trace (node, purpose, model, request id, usage).
-"""
+"""Anthropic SDK wrapper: structured calls, server-side refusal fallbacks, trace on every call."""
 
 from __future__ import annotations
 
@@ -52,8 +46,6 @@ def pdf_block(path: Path | str) -> dict:
                                            "data": base64.standard_b64encode(raw).decode()}}
 
 
-# Server-side refusal fallback: if the primary model declines, the API re-runs the request on
-# Anthropic's recommended fallback model inside the same call (beta, Claude API only).
 FALLBACK_KWARGS: dict[str, Any] = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
 
 

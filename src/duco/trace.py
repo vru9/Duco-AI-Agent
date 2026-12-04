@@ -13,7 +13,7 @@ class TraceRecorder:
     def __init__(self, sink: Callable[[TraceEvent], None] | None = None) -> None:
         self._events: list[TraceEvent] = []
         self._lock = threading.Lock()
-        self._sink = sink                         # e.g. append to out/runs/<id>/trace.jsonl, push to UI
+        self._sink = sink
 
     def emit(self, node: str, kind: str, message: str, **data: Any) -> TraceEvent:
         with self._lock:
