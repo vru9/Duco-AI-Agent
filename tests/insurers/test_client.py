@@ -122,7 +122,7 @@ def test_breaker_opens_after_three_failures_and_half_opens(make_gateway, clock):
     t.switch.mode = "down"
     with pytest.raises(InsurerUnavailable):
         gw.get_plan("plan_b")
-    assert t.switch.calls == 3
+    assert t.switch.calls == 3 and len(kinds(gw, "retry")) == 2
     opened = kinds(gw, "circuit_open")
     assert len(opened) == 1 and opened[0].data["consecutive_failures"] == 3
     assert gw.breakers["insurer2"].state == "open"

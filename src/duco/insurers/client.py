@@ -346,6 +346,8 @@ class InsurerGateway:
                                         body_bytes=len(resp.content), model=model.__name__)
             if failure is not None:
                 breaker.record_failure(failure.reason)
+                if breaker.state == "open":
+                    raise _CircuitOpen(failure.reason) from failure
                 raise failure
             breaker.record_success()
             return parsed, resp, data
@@ -355,8 +357,10 @@ class InsurerGateway:
                            before_sleep=lambda rs: self._on_retry(name, label, rs), reraise=True)
         try:
             parsed, resp, data = retryer(attempt)
-        except _CircuitOpen:
+        except _CircuitOpen as exc:
             reason = f"circuit open after {attempts} attempt(s)"
+            if attempts:
+                reason += f": {exc}"
         except _Retryable as exc:
             reason = f"retries exhausted after {attempts} attempt(s): {exc.reason}"
         else:
