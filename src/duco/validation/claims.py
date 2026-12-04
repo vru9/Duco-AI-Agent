@@ -16,6 +16,16 @@ _BUNDLED_FALLBACK = {"97010"}
 _UNCERTAIN = re.compile(r"^\s*\?|\bsuspect|\brule out\b|\br/o\b|\bquery\b|\bpossible\b", re.I)
 _BUNDLED_NOTE = re.compile(r"(?<!not )(?<!un)\bbundled\b", re.I)
 _MINUTES = re.compile(r"(\d+)\s*(?:min|mins|minutes)\b", re.I)
+_NEGATED = re.compile(r"^\s*(no|without|negative\s+for|absent)\b", re.I)
+_SIDE = re.compile(r"\b(right|left|bilateral|rt|lt)\b|\((r|l)\)", re.I)
+
+
+def _with_side(text: str, side: str | None, part: str | None) -> str:
+    """Append laterality so side-specific ICD-10-CM patterns can match, e.g. 'MCL sprain, right knee'."""
+    if not side or _SIDE.search(text):
+        return text
+    part = _SIDE.sub("", str(part or "")).strip(" ()-,").lower()
+    return f"{text}, {side} {part}".rstrip()
 
 
 def build_claims(docs: list[ExtractedDocument], household: Household, *, knowledge: Knowledge | None, ledger, trace,
@@ -79,7 +89,7 @@ class _Builder:
             if m.system != system:
                 continue
             try:
-                if re.search(m.pattern, text or "", re.I):
+                if re.search(m.pattern, text or "", re.I | re.S):
                     out.append(m)
             except re.error:
                 continue
@@ -267,13 +277,17 @@ class _Builder:
                                      billed_paise=li.amount_final_paise, laterality=li.laterality or side,
                                      flags=uniq(flags), evidence_ids=uniq(li.evidence_ids + dos_ev + ev)))
 
-        primary_codes = {m.code for m in self.mappings("ICD-10-CM", str(fval(est, "diagnosis_text") or ""))} or {
-            m.code for m in self.mappings("ICD-10-CM", str(fval(mri, "impression") or ""))}
+        mri_side = str(fval(mri, "laterality") or "").lower() or side
+        part = fval(mri, "body_part")
+        primary_codes = {m.code for m in self.mappings(
+            "ICD-10-CM", _with_side(str(fval(est, "diagnosis_text") or ""), side or mri_side, part))} or {
+            m.code for m in self.mappings("ICD-10-CM", _with_side(str(fval(mri, "impression") or ""), mri_side, part))}
         diagnoses: dict[str, Diagnosis] = {}
         for f in (mri.findings if mri else []):
-            if f.negated or f.category not in ("imaging", "diagnosis") or _UNCERTAIN.search(f.text):
+            if f.negated or _NEGATED.search(f.text) or f.category not in ("imaging", "diagnosis") \
+                    or _UNCERTAIN.search(f.text):
                 continue
-            dx = self.diagnosis(mri, f.text, f.evidence_ids)
+            dx = self.diagnosis(mri, _with_side(f.text, f.laterality or mri_side, part), f.evidence_ids)
             if dx is None:
                 emit(self.trace, "decision", f"Finding not separately coded: '{f.text[:60]}'")
                 continue
