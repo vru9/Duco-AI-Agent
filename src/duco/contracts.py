@@ -390,3 +390,70 @@ class PlanSchedule(BaseModel):
     bundled_codes: list[dict[str, str]] = Field(default_factory=list)
     preauth: list[dict[str, Any]] = Field(default_factory=list)
     clauses: dict[str, str] = Field(default_factory=dict)
+
+
+# --------------------------------------------------------------------------- reference knowledge (data/knowledge/*.yaml)
+
+class CodeEntry(BaseModel):
+    system: Literal["CPT", "ICD-10-CM", "ICD-10-WHO"]
+    code: str
+    descriptor: str                               # CPT: short paraphrase (AMA text is copyrighted)
+    url: str | None = None
+    excerpt: str | None = None                    # short quote from the source that supports the entry
+    verified: bool = False                        # True only if checked against an authoritative source
+    notes: str | None = None
+
+
+class CodePairEdit(BaseModel):
+    """NCCI procedure-to-procedure relationship between two CPT codes."""
+
+    column1: str
+    column2: str
+    modifier_indicator: Literal["0", "1", "9"] | None = None
+    separately_reportable: bool | None = None     # None = unknown / not verified
+    url: str | None = None
+    excerpt: str | None = None
+    verified: bool = False
+    notes: str | None = None
+
+
+class TimedUnitRule(BaseModel):
+    code: str
+    minutes_per_unit: int
+    rule: str                                     # e.g. CMS 8-minute rule table
+    url: str | None = None
+    excerpt: str | None = None
+    verified: bool = False
+
+
+class DescriptionMapping(BaseModel):
+    """Maps free-text service descriptions to a code, used when documents print no code."""
+
+    pattern: str                                  # case-insensitive regex
+    system: Literal["CPT", "ICD-10-CM"]
+    code: str
+    note: str | None = None
+
+
+class RegulationEntry(BaseModel):
+    id: str                                       # "irdai.hlt.2024.multiple_policies"
+    authority: str
+    title: str
+    reference: str | None = None                  # circular number
+    date: str | None = None
+    clause: str | None = None
+    excerpt: str | None = None
+    summary: str
+    url: str | None = None
+    verified: bool = False
+
+
+class Knowledge(BaseModel):
+    codes: dict[str, CodeEntry] = Field(default_factory=dict)        # key "CPT:29888", "ICD-10-CM:S83.511A"
+    code_pairs: list[CodePairEdit] = Field(default_factory=list)
+    timed_units: list[TimedUnitRule] = Field(default_factory=list)
+    description_map: list[DescriptionMapping] = Field(default_factory=list)
+    regulations: dict[str, RegulationEntry] = Field(default_factory=dict)
+
+    def code(self, system: str, code: str) -> CodeEntry | None:
+        return self.codes.get(f"{system}:{code}")
