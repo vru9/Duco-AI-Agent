@@ -352,6 +352,12 @@ table.data td.dim { color: var(--navy-40); }
 .thumb .img .pdf { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--navy-60); font-size: 12px; }
 .thumb .img .pdf svg { width: 32px; height: 32px; stroke: var(--navy-tint-1); fill: none; stroke-width: 1.25; }
 .thumb .cap { padding: 12px 16px; }
+.doc-viewer { margin-top: 16px; max-height: 720px; overflow: auto; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 24px; justify-items: center; }
+.doc-viewer figure { margin: 0; width: 100%; max-width: 860px; }
+.doc-viewer img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 1px 2px rgba(20, 33, 61, 0.08), 0 0 0 1px var(--line); background: #fff; }
+.doc-viewer figcaption { margin-top: 8px; font-size: 12px; color: var(--navy-60); text-align: center; }
+.doc-viewer .doc-text { width: 100%; max-width: 860px; margin: 0; white-space: pre-wrap; font-family: var(--serif); font-size: 15px; line-height: 1.7; color: var(--navy); background: #fff; padding: 24px; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+.block-title .btn-ghost { align-self: center; }
 .thumb .cap b { display: block; font-size: 13px; font-weight: 600; }
 .thumb .cap span { font-size: 12px; color: var(--navy-60); }
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 500; white-space: nowrap; line-height: 18px; }
