@@ -69,8 +69,8 @@ Field keys: patient_name; dob; uhid; accession; study_date; report_date; modalit
 (e.g. 'knee'); laterality ('right'/'left'/'bilateral'); contrast ('true' or 'false'); referring_physician;
 radiologist; date_of_injury; mechanism; impression (concise verbatim impression); referral_date (date on a
 handwritten referral slip).
-findings: one per structure from FINDINGS / IMPRESSION, category 'imaging' (impression diagnoses may be
-'diagnosis'); include every explicitly normal / absent structure as a negated finding. Handwritten referral exam
+findings: one per structure from FINDINGS / IMPRESSION, category 'imaging'; include every explicitly
+normal / absent structure as a negated finding. Handwritten referral exam
 signs (Lachman, anterior drawer, pivot shift, McMurray, joint-line tenderness, effusion, ROM) are category
 'exam_sign' with text like 'Lachman positive, grade 2'; history items (mechanism, giving way, 'pop', prior X-ray)
 are category 'history'. Keep finding text short; set laterality.
@@ -217,6 +217,9 @@ def _convert(key: str, value: str | None, quote: str):
         return int(m.group()) if m else None
     if key == "payment_status":
         return "paid" if value.strip().lower() == "paid" else "unpaid"
+    if key == "patient_name":
+        name = re.sub(r"^(mr|mrs|ms|miss|master)\.?\s+", "", value.strip(), flags=re.I)
+        return name.title() if name.isupper() else name
     return value.strip()
 
 
@@ -234,6 +237,15 @@ def _merge_fields(outputs: list) -> dict:
                 continue
             merged[f.key] = f.model_copy()
     return merged
+
+
+def _category(ctx: Ctx, fo) -> str:
+    if ctx.doc_id != "mri_report":
+        return fo.category
+    r = ctx.routes.get(fo.page)
+    if r is not None and r.kind == "image":
+        return "exam_sign" if fo.category == "exam_sign" else "history"
+    return fo.category if fo.category in ("history", "exam_sign") else "imaging"
 
 
 def _label(key: str) -> str:
@@ -306,8 +318,8 @@ def _build(ctx: Ctx, outputs: list) -> tuple[dict, list, list, list]:
             eids = [_ev(ctx, fo.page, fo.quote, fo.bbox_hint, fo.confidence, ctx.vision, finding=fo.text,
                         negated=fo.negated)]
             eids += _ground(ctx, fo.page, fo.quote, fo.bbox_hint, f"finding {fo.text[:30]}")[1]
-            findings.append(Finding(text=fo.text, negated=fo.negated, laterality=fo.laterality, category=fo.category,
-                                    evidence_ids=eids))
+            findings.append(Finding(text=fo.text, negated=fo.negated, laterality=fo.laterality,
+                                    category=_category(ctx, fo), evidence_ids=eids))
         for no in out.handwritten_notes:
             eids = [_ev(ctx, no.page, no.quote, no.bbox_hint, no.confidence, ctx.vision, handwritten=True)]
             status, more, _ = _ground(ctx, no.page, no.quote, no.bbox_hint, "handwritten note")
