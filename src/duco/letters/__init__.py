@@ -288,7 +288,7 @@ class _LetterBuilder:
                     "so that surgery can proceed as planned.",
         )
 
-    def payload(self, html: str) -> dict:
+    def payload(self) -> dict:
         return {
             "letter_id": self.letter_id, "claim_id": self.claim.claim_id, "role": self.role,
             "patient_name": self.patient.name, "member_id": self.cov.member_id, "plan_id": self.cov.plan_id,
@@ -297,7 +297,7 @@ class _LetterBuilder:
             "estimated_amount_paise": self.claim.billed_total_paise,
             "other_coverage": ({"insurer": self.other_cov.insurer, "member_id": self.other_cov.member_id}
                                if self.other_cov else None),
-            "subject": self.subject, "letter_html": html,
+            "subject": self.subject,
         }
 
 
@@ -417,7 +417,7 @@ def generate_letters(ctx, *, gateway, ledger, trace, out_dir) -> list[PreAuthLet
             continue
         key = idempotency_key(b.cov.plan_id, b.cov.member_id, b.cpts, b.dos)
         try:
-            sub = gateway.submit_preauth(b.cov.plan_id, b.payload(letter.html), key)
+            sub = gateway.submit_preauth(b.cov.plan_id, b.payload(), key)
         except Exception as e:
             _emit(trace, "error", f"{letter.letter_id}: submission failed ({type(e).__name__})", letter_id=letter.letter_id)
             sub = None
