@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+import threading
 import types
 
 import pytest
@@ -11,6 +12,11 @@ from fastapi.testclient import TestClient
 
 from duco.contracts import RunResult
 from duco.web.app import SAMPLE_PATH, create_app, safe_join
+
+
+@pytest.fixture(autouse=True)
+def _no_password(monkeypatch):
+    monkeypatch.delenv("DUCO_PASSWORD", raising=False)
 
 
 @pytest.fixture
@@ -156,3 +162,27 @@ def test_pdf_inputs_render_page_previews_inline(dirs):
     assert page.content[:8] == b"\x89PNG\r\n\x1a\n"
     assert client.get("/api/inputs/report.pdf/pages/3.png").status_code == 404
     assert client.get("/api/inputs/user_query.txt/pages/1.png").status_code == 400
+
+
+def test_password_protects_everything_but_healthz(dirs):
+    runs, inputs = dirs
+    client = TestClient(create_app(runs_dir=runs, inputs_dir=inputs, password="s3cret"))
+    assert client.get("/healthz").json() == {"ok": True}
+    r = client.get("/api/runs/latest")
+    assert r.status_code == 401 and r.headers["www-authenticate"].startswith("Basic")
+    assert client.get("/api/runs/latest", auth=("reviewer", "wrong")).status_code == 401
+    assert client.get("/api/runs/latest", headers={"Authorization": "Basic !!!"}).status_code == 401
+    assert client.get("/api/runs/latest", auth=("reviewer", "s3cret")).status_code == 200
+
+
+def test_only_one_run_at_a_time(client, monkeypatch):
+    release = threading.Event()
+    mod = types.ModuleType("duco.pipeline")
+    mod.run_pipeline = lambda **kwargs: release.wait(5)
+    monkeypatch.setitem(sys.modules, "duco.pipeline", mod)
+    try:
+        assert client.post("/api/runs", json={"mode": "standard_cob"}).status_code == 202
+        r = client.post("/api/runs", json={"mode": "irdai_choice"})
+        assert r.status_code == 409 and "already running" in r.json()["detail"]
+    finally:
+        release.set()
