@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
+import os
 import sys
 from pathlib import Path
 
@@ -87,7 +88,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--inputs", metavar="DIR", default=None)
     r.set_defaults(func=cmd_run)
     s = sub.add_parser("serve", help="start insurer mocks and the dashboard")
-    s.add_argument("--port", type=int, default=8000)
+    s.add_argument("--port", type=int, default=int(os.getenv("PORT", "8000")))
     s.add_argument("--host", default="127.0.0.1")
     s.set_defaults(func=cmd_serve)
     return p
