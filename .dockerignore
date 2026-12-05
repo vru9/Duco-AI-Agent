@@ -1,0 +1,16 @@
+.git
+.venv
+.env
+.env.*
+!.env.example
+out/
+.duco/
+.claude/
+**/__pycache__
+**/*.pyc
+.pytest_cache
+tests/
+docs/ux-review/
+docs/screenshots/
+tools/mock_inputs/templates/_build/
+data/ground_truth/clean/

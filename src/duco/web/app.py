@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import asyncio
+import base64
+import binascii
 import importlib
 import json
+import os
 import re
+import secrets
 import threading
 import uuid
 from datetime import datetime, timezone
@@ -53,7 +57,33 @@ def _read_json(path: Path) -> dict[str, Any] | None:
         return None
 
 
-def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None) -> FastAPI:
+class BasicAuth:
+    """Require HTTP Basic auth with a shared password on every route except /healthz."""
+
+    def __init__(self, app, password: str) -> None:
+        self.app, self.password = app, password.encode()
+
+    def _allowed(self, scope) -> bool:
+        if scope.get("path") == "/healthz":
+            return True
+        header = dict(scope.get("headers") or []).get(b"authorization", b"")
+        if not header.startswith(b"Basic "):
+            return False
+        try:
+            given = base64.b64decode(header[6:], validate=True).partition(b":")[2]
+        except (binascii.Error, ValueError):
+            return False
+        return secrets.compare_digest(given, self.password)
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] != "http" or self._allowed(scope):
+            return await self.app(scope, receive, send)
+        await Response("Authentication required.", status_code=401,
+                       headers={"WWW-Authenticate": 'Basic realm="DuCO"'})(scope, receive, send)
+
+
+def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None,
+               password: str | None = None) -> FastAPI:
     settings = get_settings()
     runs_root = Path(runs_dir) if runs_dir else settings.runs_dir
     inputs_root = Path(inputs_dir) if inputs_dir else settings.inputs_dir
@@ -61,6 +91,13 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None) -> 
     lock = threading.Lock()
 
     app = FastAPI(title="DuCO-Agent dashboard", version="1.0")
+    password = password if password is not None else os.getenv("DUCO_PASSWORD")
+    if password:
+        app.add_middleware(BasicAuth, password=password)
+
+    @app.get("/healthz")
+    def healthz() -> dict[str, bool]:
+        return {"ok": True}
 
     def real_run_dirs() -> list[Path]:
         if not runs_root.is_dir():
@@ -161,10 +198,15 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None) -> 
                 meta["error"] = f"not_implemented: {exc}"
             except Exception as exc:  # noqa: BLE001
                 meta["error"] = f"{type(exc).__name__}: {exc}"
+            finally:
+                meta["done"] = True
 
         thread = threading.Thread(target=target, name=f"duco-run-{run_id}", daemon=True)
         meta["thread"] = thread
         with lock:
+            if any(not m.get("done") for m in active.values()):
+                raise HTTPException(409, "An analysis is already running. Open it from the sidebar, "
+                                         "or start a new one when it finishes.")
             active[run_id] = meta
         thread.start()
         thread.join(timeout=0.3)

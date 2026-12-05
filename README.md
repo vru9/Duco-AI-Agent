@@ -397,6 +397,21 @@ uv run --group mockgen python -m tools.mock_inputs.generate
 - **Verifier scope.** It checks pattern-extractable facts; qualitative statements are limited to
   the evidence-whitelisted narrative, not checked semantically.
 
+## Deploy (Railway)
+
+The repository ships a `Dockerfile` and `railway.json`. The image installs the locked dependencies
+with uv, adds Playwright Chromium for the PDF letters, and starts `duco serve` on the host's `$PORT`.
+
+1. In Railway: **New project → Deploy from GitHub repo**, then pick this repository. Railway reads
+   `railway.json` and builds the Dockerfile.
+2. Under **Variables**, set `CLAUDE_API`, `SARVAM_API` and `DUCO_PASSWORD`. Without a password the
+   dashboard is open to anyone with the link, and every run spends your API credits.
+3. Optional: add a volume mounted at `/app/out` so runs survive redeploys.
+4. Under **Settings → Networking**, generate a domain.
+
+Only one analysis runs at a time; a second request gets `409` until the first finishes. The health
+check uses `/healthz`.
+
 ## Configuration reference
 
 Settings live in `src/duco/config.py` and are read from `.env` at the repository root.
@@ -408,6 +423,8 @@ Settings live in `src/duco/config.py` and are read from `.env` at the repository
 | `DUCO_FAULT_PROFILE` | `demo` | Mock insurer fault profile: `off`, `demo`, `chaos` (overridden by `--fault-profile`) |
 | `DUCO_INSURER1_URL` | `http://127.0.0.1:8101` | Insurer1 (Plan A) mock API |
 | `DUCO_INSURER2_URL` | `http://127.0.0.1:8102` | Insurer2 (Plan B) mock API |
+| `DUCO_PASSWORD` | none | When set, the dashboard asks for HTTP Basic auth (any username, this password). `/healthz` stays open |
+| `PORT` | `8000` | Default port for `duco serve` (set by Railway and similar hosts) |
 
 Fixed in code: model `claude-opus-5-5`, `max_reextract_attempts = 2`, `max_verifier_attempts = 2`,
 runs under `out/runs/`, insurer cache under `out/.cache/insurers/`.
