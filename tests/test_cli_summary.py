@@ -13,7 +13,7 @@ def _golden() -> RunResult:
 
 def test_summary_shows_recommendation_when_a_cheaper_order_exists():
     text = _summary(_golden(), pending=0)
-    assert ">> Recommendation: claim clm-priya-pt from plan_b first. Household pays ₹0 instead of ₹4,200." in text
+    assert ">> Recommendation: claim clm-priya-pt (Priya) from plan_b (Insurer2) first. Household pays ₹0 instead of ₹4,200." in text
 
 
 def test_summary_omits_recommendation_when_already_optimal():

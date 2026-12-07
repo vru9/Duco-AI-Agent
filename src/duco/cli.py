@@ -25,8 +25,16 @@ def _recommendation(r: RunResult) -> list[str]:
     best = next((s for s in r.cob.scenarios if s.recommended), None) if r.cob else None
     if best is None or best.household_oop_paise >= r.cob.household_oop_paise:
         return []
-    moves = [f"{c.claim_id} from {best.claim_orders[c.claim_id][0]} first" for c in r.cob.claims
-             if best.claim_orders.get(c.claim_id, c.order) != c.order]
+    people = {p.id: p.name.split()[0] for p in r.household.people} if r.household else {}
+    insurers = {c.plan_id: c.insurer for c in r.household.coverages} if r.household else {}
+
+    def move(c) -> str:
+        first = best.claim_orders[c.claim_id][0]
+        who = f" ({people[c.patient_id]})" if c.patient_id in people else ""
+        ins = f" ({insurers[first]})" if first in insurers else ""
+        return f"{c.claim_id}{who} from {first}{ins} first"
+
+    moves = [move(c) for c in r.cob.claims if best.claim_orders.get(c.claim_id, c.order) != c.order]
     if not moves:
         return []
     return [f">> Recommendation: claim {' and '.join(moves)}. Household pays "
