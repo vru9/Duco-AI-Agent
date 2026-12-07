@@ -3380,7 +3380,7 @@
     {
       "id": "A-DED-CREDIT",
       "category": "definition",
-      "text": "Cross-plan deductible: where the secondary plan allows it, deductible the member paid under the primary for the same expense counts toward the secondary's deductible, up to what remains (plan_a.sob.6.2; Plan B gives no credit, plan_b.sob.6.3)."
+      "text": "Cross-plan deductible: where the secondary plan allows it, deductible the member paid under the primary for the same expense counts toward the secondary's deductible, up to what remains (plan_a.sob.6.2). Plan B gives no credit (plan_b.sob.6.3): a deliberate mock-plan choice that showcases this rule (see docs/golden_scenario.md)."
     },
     {
       "id": "A-DED-ROLLOVER",

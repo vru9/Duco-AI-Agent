@@ -39,7 +39,7 @@ ASSUMPTIONS: tuple[tuple[str, str, str], ...] = (
     ("A-DED-CREDIT", "definition", "Cross-plan deductible: where the secondary plan allows it, deductible the member "
      "paid under the primary for the same expense counts toward the secondary's deductible, up to what remains "
      "(plan_a.sob.6.2). Plan B gives no credit (plan_b.sob.6.3): a deliberate mock-plan choice that "
-     "showcases this rule and drives the 4,200 to 0 difference between claim orders."),
+     "showcases this rule (see docs/golden_scenario.md)."),
     ("A-DED-ROLLOVER", "definition", "Deductible rollover is a Q4 carryover: on plans that allow it, deductible "
      "satisfied in the last three months of the plan year also counts toward next year's deductible, capped at "
      "that deductible (plan_a.sob.3.4)."),
