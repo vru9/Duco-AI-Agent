@@ -25,7 +25,7 @@ def _recommendation(r: RunResult) -> list[str]:
     best = next((s for s in r.cob.scenarios if s.recommended), None) if r.cob else None
     if best is None or best.household_oop_paise >= r.cob.household_oop_paise:
         return []
-    people = {p.id: p.name.split()[0] for p in r.household.people} if r.household else {}
+    people = {p.id: (p.name.split() or [p.id])[0] for p in r.household.people} if r.household else {}
     insurers = {c.plan_id: c.insurer for c in r.household.coverages} if r.household else {}
 
     def move(c) -> str:
