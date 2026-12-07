@@ -91,12 +91,6 @@ p { margin: 0; }
   background: rgba(244, 237, 224, 0.06); border: 1px solid rgba(244, 237, 224, 0.14); color: var(--cream); font-size: 13px;
 }
 .sidebar select option { color: var(--navy); }
-.segmented { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 10px; background: rgba(244, 237, 224, 0.06); border: 1px solid rgba(244, 237, 224, 0.12); }
-.segmented button {
-  border: 0; background: transparent; padding: 6px 4px; border-radius: 7px; font-size: 12px; cursor: pointer;
-  color: rgba(244, 237, 224, 0.7); transition: background 160ms var(--ease), color 160ms var(--ease);
-}
-.segmented button[aria-checked="true"] { background: var(--cream); color: var(--navy); font-weight: 600; }
 .btn-primary {
   margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 10px 16px; border: 0; border-radius: 10px; background: var(--coral); color: var(--navy);
@@ -229,7 +223,7 @@ p { margin: 0; }
 .side-more summary::before { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 160ms var(--ease); }
 .side-more[open] summary::before { transform: rotate(45deg); }
 .side-more summary:hover { color: var(--cream); }
-.side-more .side-label { display: block; margin: 16px 0 8px; }
+.side-more .side-label { display: block; margin: 12px 0 8px; }
 .hero-note { margin-top: 8px; font-size: 14px; color: var(--navy-70); max-width: 560px; }
 .hero-note.save { color: var(--coral-deep); font-weight: 500; }
 .steps { list-style: none; margin: 0; padding: 0; }
@@ -254,7 +248,6 @@ p { margin: 0; }
 .opt ul { list-style: none; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid rgba(244, 237, 224, 0.14); font-size: 13px; color: rgba(244, 237, 224, 0.75); }
 .opt ul b { color: var(--cream); font-weight: 600; }
 .choice-foot { display: flex; align-items: center; gap: 24px; margin-top: 20px; font-size: 13px; }
-.choice-foot .btn-primary { margin-top: 0; }
 .choice-foot a { color: rgba(244, 237, 224, 0.8); }
 .card-link { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; font-size: 12px; color: var(--navy-60); text-decoration: none; }
 .card-link:hover { color: var(--navy); }

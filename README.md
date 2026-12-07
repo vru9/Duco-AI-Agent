@@ -11,16 +11,36 @@ shows the result on a dashboard with a full trace. Claude perceives and writes. 
 tested Python decides and calculates. Every number, code and date in an output traces to a
 document quote, an API response, a plan clause, a regulation or a calculation step.
 
-| Scenario | Priya's physiotherapy | Aarav's ACL surgery | Household pays | Plan A floater left |
-|---|---|---|---|---|
-| S1: standard COB order | Plan A → Plan B | Plan B → Plan A | **₹4,200** | ₹4,20,200 |
-| S2: IRDAI policyholder choice (recommended) | Plan B → Plan A | Plan B → Plan A | **₹0** | ₹4,16,000 |
+**The answer in one line:** under standard rules your family pays ₹4,200. Claim Priya's
+physiotherapy from Plan B first and you pay ₹0. The single recommendation is to tell both insurers
+that Plan B is the first payer for that claim. Aarav's surgery is Plan B first either way.
 
-S2 rests on the IRDAI Master Circular on Health Insurance Business (29 May 2024), Chapter I
+| Claim order | Priya's physiotherapy | Aarav's ACL surgery | Household pays | Plan A floater left |
+|---|---|---|---|---|
+| Standard rules (S1) | Plan A → Plan B | Plan B → Plan A | **₹4,200** | ₹4,20,200 |
+| Recommended (S2): Plan B first for the physiotherapy | Plan B → Plan A | Plan B → Plan A | **₹0** | ₹4,16,000 |
+
+Every run computes and ranks all claim orders (S1 to S4), so the dashboard and the CLI show the
+standard figure and the recommendation from the same run. The ₹4,200 → ₹0 gap comes from a
+deliberate choice in our mock plans, explained under [COB math](#cob-math). The recommendation rests on the IRDAI Master Circular on Health Insurance Business (29 May 2024), Chapter I
 para 18(a): the policyholder chooses which policy to claim under, and that insurer is primary.
 Plan A is Insurer1 (Priya's employer, family floater). Plan B is Insurer2 (Aarav's employer).
 
 ![Dashboard: Your summary](docs/screenshots/overview.png)
+
+## See the outputs without running anything
+
+A complete real run is committed in [`examples/golden-run/`](examples/golden-run/), so every output can be opened without API keys. It is the standard-order run: the family pays ₹4,200.
+
+| Output | Open |
+|---|---|
+| Pre-authorisation letters (PDF) | [Insurer2 · Plan B, primary](examples/golden-run/letters/pa-clm-aarav-acl-plan_b.pdf), [Insurer1 · Plan A, secondary](examples/golden-run/letters/pa-clm-aarav-acl-plan_a.pdf) |
+| Audio briefing, English | [WAV](examples/golden-run/briefing/briefing_en-IN.wav) (4.6 MB), [transcript](examples/golden-run/briefing/briefing_en-IN.txt) |
+| Audio briefing, Hindi | [WAV](examples/golden-run/briefing/briefing_hi-IN.wav) (5.7 MB), [transcript](examples/golden-run/briefing/briefing_hi-IN.txt) |
+| Household cost flow (Sankey) | [SVG](examples/golden-run/cost-flow.svg), [PNG](examples/golden-run/cost-flow.png) |
+| Full result and agent trace | [`run.json`](examples/golden-run/run.json), [`trace.jsonl`](examples/golden-run/trace.jsonl), [`evidence.json`](examples/golden-run/evidence.json) |
+
+The folder is about 10 MB, almost all of it the two WAV files. Paths in it are relative to the folder. Apart from the A-DED-CREDIT entry in the `assumptions` lists of `run.json` and `evidence.json`, refreshed to the current register text, the files are exactly as the run wrote them. The dashboard shows this run, labelled "Bundled example, not a live run", whenever `out/runs/` has no runs, with working audio players, letter previews and the Sankey. Once real runs exist the newest one is the default, and the example stays selectable at the end of the run list. The Docker image includes `examples/`, so a fresh deployment has audio too.
 
 ## What it does, in 30 seconds
 
@@ -55,7 +75,7 @@ uv run duco serve           # dashboard at http://127.0.0.1:8000
 
 | Flag | Values | Default | Effect |
 |---|---|---|---|
-| `--mode` | `standard_cob`, `irdai_choice` | `standard_cob` | Which scenario the run returns. Both modes compute and rank all claim orders |
+| `--mode` | `standard_cob`, `irdai_choice` | `standard_cob` | Advanced, optional. `standard_cob` reports the standard order and prints the recommendation beside it. `irdai_choice` makes the recommended order the run's headline result. Both compute and rank all claim orders, and the dashboard has no mode switch |
 | `--fault-profile` | `off`, `demo`, `chaos` | `DUCO_FAULT_PROFILE` or `demo` | Fault injection in the mock insurer APIs |
 | `--resume` | `RUN_ID` | none | Continue a run from its SQLite checkpoint |
 | `--inputs` | `DIR` | `data/inputs` | Read a different set of input documents |
@@ -64,21 +84,21 @@ uv run duco serve           # dashboard at http://127.0.0.1:8000
 dashboard's **Run a new analysis** button starts a new run through `POST /api/runs` and shows
 stage-by-stage progress over SSE.
 
-Real output of `uv run duco run --mode standard_cob` (per-node timing lines omitted, run folder
-shortened to a relative path):
+Output of `uv run duco run --mode standard_cob` for the committed golden run in `examples/golden-run/` (per-node timing lines omitted; the summary is regenerated from its `run.json` with the CLI's own summary function, without running the pipeline):
 
 ```text
 duco run  mode=standard_cob  fault_profile=demo
   ...
-Run run-20261204-163611-2972  status=completed  mode=standard_cob
+Run run-20261204-161143-9ad4  status=completed  mode=standard_cob
 claim                          primary             secondary      member
 clm-priya-pt            plan_a ₹16,800         plan_b ₹9,000      ₹4,200
 clm-aarav-acl         plan_b ₹3,87,000        plan_a ₹63,000          ₹0
 Household out-of-pocket: ₹4,200
+>> Recommendation: claim clm-priya-pt (Priya) from plan_b (Insurer2) first. Household pays ₹0 instead of ₹4,200.
 Letters: plan_b:submitted, plan_a:submitted
 Briefings: en-IN:ready, hi-IN:ready
 Pending questions: 0   Issues: 4   Degradations: 0
-Run folder: out/runs/run-20261204-163611-2972
+Run folder: out/runs/run-20261204-161143-9ad4
 ```
 
 The `demo` fault profile injected a 503, a 429 and a truncated JSON body during this run. All
@@ -238,6 +258,10 @@ result and clause ids such as `plan_a.sob.6.2`.
 - **Order of benefits.** Policyholder plan first, dependent-spouse plan second (`A-COB-ORDER`,
   NAIC Model 120 §6.D(1)(a)). Secondary pays `min(normal liability, remaining balance)`.
 - **Cross-plan deductible credit** on Plan A (`plan_a.sob.6.2`); none on Plan B (`plan_b.sob.6.3`).
+  This is a deliberate choice in our mock plans, made to showcase the rule, and it is why the standard
+  order costs ₹4,200 and Plan-B-first costs ₹0. Flipping Plan B to credit the deductible gives
+  ₹20,000 − ₹6,000 = ₹14,000, normal liability ₹14,400, payment min(14,400, 13,200) = ₹13,200 and
+  ₹0 for Priya under every order (`tests/cob/test_deductible_credit_sensitivity.py`).
 - **Q4 carryover.** Plan A deductible met in October to December is reported as a `CarryoverNote`.
 - **Limits.** OOP cap, physio visit and benefit limits, bundled 97010 under Plan A, family floater.
 - **Scenario optimiser.** All 2^n claim orders are simulated; lowest household out-of-pocket wins,
@@ -283,14 +307,15 @@ SPA (plain HTML, CSS and ES modules), organised household-first:
 
 - **Your summary**: what the family pays, a numbered *What to do next* list built from the run
   (claim order, receipts, pre-approval deadlines with letter references, costs outside the claim),
-  and a side-by-side comparison of the standard and IRDAI-recommended claim orders.
+  and a side-by-side comparison of the standard and recommended claim orders from the same run, with
+  one next step: tell both insurers which policy to claim first. There is no mode to switch.
 - **Letters to insurers** and **Listen to the briefing** (English and Hindi, with transcript).
 - **How we worked this out**, one click away for reviewers: Where the money goes (Sankey), Claim
   calculations (step tables with clause ids and the 2^n scenario table), Documents & evidence
   (the source documents with every PDF page, extracted values, confidence and quotes), Agent
   activity (the full trace) and Assumptions.
 
-With no runs yet it shows a bundled sample run. The UX review behind this layout, with before and
+With no runs yet it shows the bundled golden run from `examples/golden-run/`. The UX review behind this layout, with before and
 after screenshots, is in [docs/ux-review.md](docs/ux-review.md).
 
 | Where the money goes | Letters to insurers |

@@ -51,7 +51,6 @@ const SHARE_NAME = { deductible: "deductible", coinsurance: "your share of the b
 const HOT = new Set(["retry", "circuit_open", "verifier_fail", "reextract", "degraded", "validation_fail", "error"]);
 const PASS = new Set(["verifier_pass", "circuit_close"]);
 const PLAN_NAME = { plan_a: "Plan A", plan_b: "Plan B" };
-const MODE_NAME = { standard_cob: "Standard order", irdai_choice: "Lowest-cost order" };
 const BASIS_NAME = { standard_cob: "Standard rule", irdai_choice: "Your choice (IRDAI)" };
 const ROLE_NAME = { primary: "Pays first", secondary: "Pays second" };
 const STATUS_TEXT = {
@@ -62,7 +61,7 @@ const STATUS_TEXT = {
 const STATUS_TONE = { submitted: "ok", ready: "ok", completed: "ok", draft_not_submitted: "warn", text_only: "warn", completed_with_warnings: "warn", blocked: "bad", failed: "bad" };
 
 const state = {
-  runs: [], run: null, runId: null, mode: "standard_cob", view: "overview",
+  runs: [], run: null, runId: null, view: "overview",
   trace: new Map(), es: null, starting: false, pending: [], evidence: [],
   flow: "household", letter: null, lang: null, doc: null, kind: "all", openField: null, audio: null,
 };
@@ -105,7 +104,14 @@ function claimTitle(id) {
   if (node?.label?.includes("·")) return node.label.split("·").pop().trim();
   const c = claimOf(id);
   if (!c) return id;
-  return c.claim_type === "inpatient_planned" ? "planned surgery" : "outpatient treatment";
+  const lines = c.lines || [];
+  const physioCode = (cpt) => { const n = Number(cpt); return (n >= 97010 && n <= 97150) || (n >= 97161 && n <= 97164) || n === 97530; };
+  if (c.claim_type !== "inpatient_planned") {
+    const physio = (lines.length && lines.every((l) => physioCode(l.cpt))) || lines.some((l) => /physio/i.test(l.description));
+    return physio ? "physiotherapy" : "outpatient treatment";
+  }
+  const part = lines.map((l) => l.description.match(/\b(knee|shoulder|hip|spine|ankle|elbow|wrist)\b/i)).find(Boolean);
+  return part ? `${part[1].toLowerCase()} surgery` : "planned surgery";
 }
 function insurerOf(plan) {
   return state.run?.household?.coverages?.find((c) => c.plan_id === plan)?.insurer || (plan === "plan_a" ? "Insurer1" : "Insurer2");
@@ -135,7 +141,6 @@ function pendingNote() {
 const joinAnd = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 const claimName = (id) => `${person(claimOf(id)?.patient_id || state.run?.cob?.claims.find((c) => c.claim_id === id)?.patient_id)}’s ${claimTitle(id)}`;
 const orderText = (o) => o.map((p) => PLAN_NAME[p] || p).join(", then ");
-const finished = (r) => r.status && r.status.startsWith("completed");
 
 function orderInsight() {
   const cob = state.run?.cob;
@@ -148,8 +153,7 @@ function orderInsight() {
   if (saving <= 0 || !changed.length) return null;
   const usingBest = cob.claims.every((c) => (rec.claim_orders[c.claim_id] || []).join() === c.order.join());
   const usingStd = cob.claims.every((c) => (std.claim_orders[c.claim_id] || []).join() === c.order.join());
-  const other = state.runs.find((r) => !r.sample && r.id !== state.runId && finished(r) && r.mode === (usingBest ? "standard_cob" : "irdai_choice"));
-  return { rec, std, changed, saving, usingBest, usingStd, other, count: sc.length };
+  return { rec, std, changed, saving, usingBest, usingStd };
 }
 
 function renderNav() {
@@ -165,10 +169,9 @@ function renderNav() {
 
 function renderRuns() {
   $("#run-select").innerHTML = state.runs.map((r) => {
-    const label = r.sample ? "Sample analysis" : `${fmtDateTime(r.created_at)} · ${MODE_NAME[r.mode] || r.mode || ""}`;
+    const label = r.sample ? "Bundled example run" : fmtDateTime(r.created_at);
     return `<option value="${esc(r.id)}" ${r.id === state.runId ? "selected" : ""}>${esc(label)}</option>`;
   }).join("") || `<option>No analyses yet</option>`;
-  document.querySelectorAll(".segmented button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.mode === state.mode)));
   const busy = state.starting || state.run?.status === "running";
   $("#run-btn").disabled = busy;
   $("#run-label").textContent = busy ? "Analysing…" : "Run a new analysis";
@@ -177,9 +180,9 @@ function renderRuns() {
 function renderTopbar() {
   const v = VIEWS.find((x) => x.id === state.view);
   const r = state.run;
-  const meta = r ? [isSample() ? "Sample analysis" : `${r.status === "running" ? "Started" : "Analysed"} ${fmtDateTime(r.created_at)}`, MODE_NAME[r.mode], v.detail && !isSample() ? r.run_id : ""].filter(Boolean).join(" · ") : "";
+  const meta = r ? [isSample() ? "Bundled example run" : `${r.status === "running" ? "Started" : "Analysed"} ${fmtDateTime(r.created_at)}`, v.detail && !isSample() ? r.run_id : ""].filter(Boolean).join(" · ") : "";
   const badge = !r ? "" : isSample()
-    ? `<span class="badge-sample"><i></i>Sample data. Run a new analysis for live results</span>`
+    ? `<span class="badge-sample"><i></i>Bundled example, not a live run</span>`
     : `<span class="badge-live ${r.status === "running" ? "running" : ""}"><i></i>${esc(STATUS_TEXT[r.status] || r.status)}</span>`;
   $("#topbar").innerHTML = `<div class="crumb"><h2>${esc(v.title)}</h2><span class="meta" title="${esc(r?.run_id || "")}">${esc(meta)}</span></div><span class="spacer"></span>${badge}`;
 }
@@ -207,9 +210,8 @@ function nextSteps(ins) {
   (r.issues || []).filter((i) => i.needs_user).forEach((i) => items.push({ title: esc(i.question || i.message), detail: i.question ? esc(i.message) : "", tone: "ask" }));
   if (ins) {
     const what = joinAnd(ins.changed.map(([id, o]) => `${claimName(id)} from ${PLAN_NAME[o[0]] || o[0]} first`));
-    items.push(ins.usingBest
-      ? { title: `Claim ${esc(what)}`, detail: `This is the recommended order. It saves ${inr(ins.saving)} compared with the standard order.` }
-      : { title: `Decide the claim order: ${esc(what)} saves ${inr(ins.saving)}`, detail: `This page shows the standard order. <a href="#/overview/choice">See the two options</a>` });
+    const who = joinAnd([...new Set(ins.changed.flatMap(([, o]) => o))].map((p) => `${insurerOf(p)} (${PLAN_NAME[p] || p})`));
+    items.push({ title: `Tell ${esc(who)} to claim ${esc(what)}`, detail: `Under standard rules your family pays ${inr(ins.std.household_oop_paise)}. In this order it pays ${inr(ins.rec.household_oop_paise)}, saving ${inr(ins.saving)}. IRDAI lets you choose which policy to claim from first; the insurer you name pays first. <a href="#/overview/choice">See the comparison</a>` });
   }
   const extras = cob.non_claimable_costs || [];
   (r.issues || []).filter((i) => !i.needs_user && (i.severity === "warning" || i.severity === "blocker") && !(extras.length && i.code === "NOT_CLAIMABLE")).forEach((i) => {
@@ -248,18 +250,15 @@ function nextSteps(ins) {
 function choicePanel(ins) {
   if (!ins) return "";
   const lines = (s) => ins.changed.map(([id]) => `<li>${esc(claimName(id))}: <b>${esc(orderText(s.claim_orders[id]))}</b></li>`).join("");
-  const option = (s, title, current, best) => `<div class="opt ${best ? "best" : ""}"><div class="opt-top"><span class="k">${title}</span>${current ? `<span class="chip">Shown on this page</span>` : ""}</div>
+  const option = (s, title, current, best) => `<div class="opt ${best ? "best" : ""}"><div class="opt-top"><span class="k">${title}</span>${current ? `<span class="chip">Used for the figures on this page</span>` : ""}</div>
     <div class="pay"><small>Your family pays</small><span class="num">${inr(s.household_oop_paise)}</span></div><ul>${lines(s)}</ul></div>`;
-  const label = ins.usingBest
-    ? (ins.other ? "Open the standard-order analysis" : "")
-    : (ins.other ? "Open the analysis that uses this order" : "Run the analysis with this order");
-  const action = label ? `<button type="button" class="${ins.usingBest ? "btn-ghost" : "btn-primary"}" data-action="switch-order">${esc(label)}</button>` : "";
+  const what = joinAnd(ins.changed.map(([id, o]) => `${claimName(id)} from ${PLAN_NAME[o[0]] || o[0]} first`));
   return `<section class="callout choice" id="choice">
-    <div class="choice-head"><div class="k">Your choice</div>
-      <h3>${ins.usingBest ? `You are using the order that saves <em class="num">${inr(ins.saving)}</em>` : `Change which plan you claim from first and save <em class="num">${inr(ins.saving)}</em>`}</h3>
-      <p>When you hold more than one policy, India’s insurance regulator (IRDAI) lets you choose which one to claim from first. The order changes what you pay.</p></div>
-    <div class="opts">${option(ins.std, "Standard order", ins.usingStd, false)}${option(ins.rec, "Recommended", ins.usingBest, true)}</div>
-    <div class="choice-foot">${action}<a href="#/claims/scenarios">Compare all ${ins.count} possible orders</a></div></section>`;
+    <div class="choice-head"><div class="k">Standard rules vs. the better order</div>
+      <h3>${ins.usingBest ? `This analysis already uses the order that saves <em class="num">${inr(ins.saving)}</em>` : `Claim in a different order and save <em class="num">${inr(ins.saving)}</em>`}</h3>
+      <p>Both figures come from this one analysis. The recommended order is to claim ${esc(what)}.</p></div>
+    <div class="opts">${option(ins.std, "Standard rules", ins.usingStd, false)}${option(ins.rec, "Recommended", ins.usingBest, true)}</div>
+    <div class="choice-foot"><a href="#/claims/scenarios">How each order is calculated</a></div></section>`;
 }
 
 function viewOverview() {
@@ -272,7 +271,7 @@ function viewOverview() {
   const names = cob.claims.map((c) => `${person(c.patient_id)}’s ${claimTitle(c.claim_id)}`);
   const extras = (cob.non_claimable_costs || []).filter((n) => n.amount_paise > 0);
   const extraLine = extras.length ? `<p class="hero-note">Plus ${extras.map((n) => `${n.approximate ? "about " : ""}${inr(n.amount_paise)} for the ${esc(String(n.description || "extra cost").toLowerCase())}`).join(" and ")}, which is outside the claim.</p>` : "";
-  const bestLine = ins && !ins.usingBest ? `<p class="hero-note save">You could pay ${inr(ins.rec.household_oop_paise)} instead. <a href="#/overview/choice">See how</a></p>` : "";
+  const bestLine = ins && !ins.usingBest ? `<p class="hero-note save">Claim ${esc(joinAnd(ins.changed.map(([id, o]) => `${claimName(id)} from ${PLAN_NAME[o[0]] || o[0]} first`)))} and you pay ${inr(ins.rec.household_oop_paise)}. <a href="#/overview/choice">See how</a></p>` : "";
 
   const cards = cob.claims.map((c) => {
     const claim = claimOf(c.claim_id);
@@ -317,7 +316,7 @@ function viewOverview() {
 }
 
 function briefingAudio(b) {
-  if (!b?.audio_path || isSample()) return null;
+  if (!b?.audio_path || b.status !== "ready") return null;
   return artifact(`briefing/${b.audio_path.split(/[\\/]/).pop()}`);
 }
 function miniPlayer() {
@@ -417,8 +416,7 @@ function viewLetters() {
       <dt>Reference</dt><dd class="mono">${esc(l.submission?.reference_id || "—")}</dd>
       <dt>Submitted</dt><dd>${l.submission ? fmtDateTime(l.submission.submitted_at) : "—"}</dd>
       <dt>Letter id</dt><dd class="mono">${esc(l.letter_id)}</dd></dl></button>`).join("");
-  const pdf = isSample() ? `<span class="btn-ghost" aria-disabled="true" style="opacity:.5;cursor:not-allowed" title="PDFs are available for live runs">${svg("download")}PDF</span>`
-    : `<a class="btn-ghost" href="${esc(artifact(`letters/${(cur.pdf_path || `${cur.letter_id}.pdf`).split(/[\\/]/).pop()}`))}" download>${svg("download")}Download PDF</a>`;
+  const pdf = `<a class="btn-ghost" href="${esc(artifact(`letters/${(cur.pdf_path || `${cur.letter_id}.pdf`).split(/[\\/]/).pop()}`))}" download>${svg("download")}Download PDF</a>`;
   return head("Pre-approval requests", "Letters to insurers", "A planned surgery needs each insurer’s approval in advance (pre-authorisation). Every amount, code and date in a letter is checked against the evidence ledger before it is submitted.") +
     `<div class="letters"><div>${items}</div><div class="panel preview"><div class="preview-bar"><span class="t">${esc(cur.subject)}</span>${pdf}</div>
       <iframe class="preview-frame" title="Letter preview" sandbox="" srcdoc="${esc(cur.html || "<p>No HTML preview.</p>")}"></iframe></div></div>`;
@@ -434,7 +432,7 @@ function viewAudio() {
   return head("Spoken summary", "Audio briefing", "A short explainer of who pays what, written for the household and checked against the numbers.") +
     `<div class="tabs" role="tablist">${bs.map((b) => `<button type="button" role="tab" data-lang="${esc(b.language)}" aria-selected="${b.language === cur.language}">${esc(langName[b.language] || b.language)}</button>`).join("")}</div>
     <div class="brief"><div class="transcript" lang="${esc(cur.language)}">${highlightAmounts(cur.script)}</div>
-      <aside class="brief-side"><div class="panel audio-box">${src ? `<audio controls preload="metadata" src="${esc(src)}"></audio>` : `<div class="none">${svg("info")}<span>Audio is not available for this run, so the briefing is shown as text. ${isSample() ? "Live runs attach a WAV file here." : ""}</span></div>`}</div>
+      <aside class="brief-side"><div class="panel audio-box">${src ? `<audio controls preload="metadata" src="${esc(src)}"></audio>` : `<div class="none">${svg("info")}<span>Audio is not available for this run, so the briefing is shown as text.</span></div>`}</div>
       <dl><div><dt>Status</dt><dd>${statusChip(cur.status)}</dd></div><div><dt>Verification</dt><dd>${cur.verification?.passed ? `<span class="chip ok">${svg("check")}Passed</span>` : `<span class="chip bad">Failed</span>`}</dd></div>
         <div><dt>Facts checked</dt><dd class="num">${cur.verification?.claims_checked ?? "—"}</dd></div><div><dt>Attempts</dt><dd class="num">${cur.verification?.attempts ?? "—"}</dd></div>
         <div><dt>Duration</dt><dd class="num">${cur.duration_s ? `${Math.round(cur.duration_s)} s` : "—"}</dd></div></dl></aside></div>`;
@@ -612,7 +610,6 @@ async function loadRun(id, { stream = true } = {}) {
     return;
   }
   state.trace = new Map((state.run.trace || []).map((e) => [e.seq, e]));
-  state.mode = state.run.mode || state.mode;
   await loadExtras(id);
   renderRuns();
   render({ animate: false });
@@ -623,11 +620,11 @@ async function refreshRuns() {
   try { state.runs = await getJSON("/api/runs"); } catch { state.runs = []; }
 }
 
-async function startRun(mode = state.mode) {
+async function startRun() {
   state.starting = true;
   renderRuns();
   try {
-    const res = await getJSON("/api/runs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode }) });
+    const res = await getJSON("/api/runs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: "standard_cob" }) });
     toast("Analysis started", "This takes a minute or two. Progress shows on Your summary.");
     await refreshRuns();
     if (!state.runs.find((r) => r.id === res.run_id)) state.runs.unshift({ id: res.run_id, mode: res.mode, created_at: new Date().toISOString(), status: "running" });
@@ -643,21 +640,12 @@ async function startRun(mode = state.mode) {
   }
 }
 
-function switchOrder() {
-  const ins = orderInsight();
-  if (!ins) return;
-  if (ins.other) { stopStream(); loadRun(ins.other.id).then(() => window.scrollTo(0, 0)); }
-  else if (!ins.usingBest) startRun("irdai_choice");
-}
-
 function wire() {
   $("#run-select").addEventListener("change", (e) => { stopStream(); loadRun(e.target.value); });
-  document.querySelectorAll(".segmented button").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; renderRuns(); }));
   $("#run-btn").addEventListener("click", () => startRun());
   window.addEventListener("hashchange", route);
 
   $("#view").addEventListener("click", (e) => {
-    if (e.target.closest('[data-action="switch-order"]')) { switchOrder(); return; }
     const t = e.target.closest("[data-flow],[data-letter],[data-lang],[data-doc],[data-kind],[data-field]");
     if (!t) return;
     if (t.dataset.flow) state.flow = t.dataset.flow;

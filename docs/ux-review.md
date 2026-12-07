@@ -49,3 +49,7 @@ Audit views keep their depth ([claims](ux-review/after-claims.png)); only headin
 - Steps cannot be ticked off, and nothing is remembered between visits.
 - The claim calculation view still opens on two 12-row formula tables; a one-line summary per plan with the table collapsed would help.
 - Narrow screens: the sidebar stacks above the content but was not redesigned.
+
+## Update: one default story
+
+Reviewer feedback was that modes and scenarios made the default story hard to follow. The comparison panel in item 3 no longer has a button and the sidebar no longer has a claim-order switch. The standard figure and the recommendation come from the same run, and the one next step is "Tell both insurers to claim Priya's physiotherapy from Plan B first". The full S1 to S4 table lives only under Claim calculations. With no runs, the dashboard shows the bundled golden run from `examples/golden-run/`, labelled as an example. The "Switching between the two orders" check above no longer applies.
