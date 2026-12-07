@@ -1,7 +1,4 @@
-"""FastAPI backend for the DuCO dashboard: run listing, live trace SSE, artifacts and the SPA.
-
-With no real runs it serves the committed golden run in ``examples/golden-run`` read-only.
-"""
+"""FastAPI backend for the DuCO dashboard: runs, live trace SSE, artifacts, the bundled golden example and the SPA."""
 
 from __future__ import annotations
 
@@ -107,7 +104,7 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None,
         if not runs_root.is_dir():
             return []
         return [p for p in runs_root.iterdir()
-                if p.is_dir() and not p.is_symlink() and _ID_RE.match(p.name)]
+                if p.is_dir() and not p.is_symlink() and _ID_RE.match(p.name) and p.name != SAMPLE_ID]
 
     def summary(run_id: str, data: dict[str, Any] | None, fallback_created: str) -> dict[str, Any]:
         data = data or {}
@@ -149,7 +146,7 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None,
     def load_run(run_id: str) -> dict[str, Any]:
         if not _ID_RE.match(run_id):
             raise HTTPException(400, "Invalid run id.")
-        if run_id == SAMPLE_ID and not list_real_runs():
+        if run_id == SAMPLE_ID:
             return load_sample()
         data = _read_json(runs_root / run_id / "run.json")
         if data is not None:
@@ -168,13 +165,11 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None,
     @app.get("/api/runs")
     def list_runs() -> list[dict[str, Any]]:
         runs = list_real_runs()
-        if runs:
-            return runs
         sample = _read_json(example_root / "run.json")
-        if sample is None:
-            return []
-        return [{"id": SAMPLE_ID, "created_at": sample.get("created_at"), "status": sample.get("status"),
-                 "mode": sample.get("mode"), "sample": True}]
+        if sample is not None:
+            runs.append({"id": SAMPLE_ID, "created_at": sample.get("created_at"), "status": sample.get("status"),
+                         "mode": sample.get("mode"), "sample": True})
+        return runs
 
     @app.get("/api/runs/latest")
     def latest_run() -> dict[str, Any]:
@@ -189,7 +184,7 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None,
             run_pipeline = getattr(importlib.import_module("duco.pipeline"), "run_pipeline")
         except (ImportError, AttributeError) as exc:
             raise HTTPException(501, f"Pipeline is not wired yet ({type(exc).__name__}: {exc}). "
-                                     "Showing sample data until `duco run` is available.") from exc
+                                     "The bundled example run stays available until `duco run` works.") from exc
 
         run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:6]
         meta: dict[str, Any] = {"mode": req.mode, "created_at": datetime.now(timezone.utc).isoformat(),
@@ -229,7 +224,7 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None,
     async def run_events(run_id: str) -> StreamingResponse:
         if not _ID_RE.match(run_id):
             raise HTTPException(400, "Invalid run id.")
-        is_sample = run_id == SAMPLE_ID and not list_real_runs()
+        is_sample = run_id == SAMPLE_ID
         run_dir = runs_root / run_id
         if not is_sample and not run_dir.is_dir() and run_id not in active:
             raise HTTPException(404, f"Run {run_id!r} not found.")
@@ -281,8 +276,6 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None,
         if not _ID_RE.match(run_id):
             raise HTTPException(404, "Artifact not found.")
         if run_id == SAMPLE_ID:
-            if list_real_runs():
-                raise HTTPException(404, "Artifact not found.")
             base = example_root
         else:
             base = runs_root / run_id

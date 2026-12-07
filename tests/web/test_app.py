@@ -54,17 +54,19 @@ def test_latest_falls_back_to_sample(client):
     assert [x["id"] for x in runs] == ["sample"] and runs[0]["sample"] is True
 
 
-def test_latest_prefers_real_run_and_hides_sample(client, dirs):
+def test_latest_prefers_real_run_and_lists_example_last(client, dirs):
     _write_run(dirs[0], "run-1")
     assert client.get("/api/runs/latest").json()["run_id"] == "run-1"
-    assert [x["id"] for x in client.get("/api/runs").json()] == ["run-1"]
-    assert client.get("/api/runs/sample").status_code == 404
+    runs = client.get("/api/runs").json()
+    assert [x["id"] for x in runs] == ["run-1", "sample"]
+    assert [x["sample"] for x in runs] == [False, True]
+    assert client.get("/api/runs/sample").json()["cob"]["household_oop_paise"] == 420000
 
 
 def test_latest_symlink_not_double_counted(client, dirs):
     d = _write_run(dirs[0], "run-1")
     (dirs[0] / "latest").symlink_to(d, target_is_directory=True)
-    assert [x["id"] for x in client.get("/api/runs").json()] == ["run-1"]
+    assert [x["id"] for x in client.get("/api/runs").json()] == ["run-1", "sample"]
 
 
 def test_sample_events_stream_terminates(client):
@@ -169,9 +171,17 @@ def test_example_artifacts_served_for_sample(client):
         assert "[project]" not in r.text
 
 
-def test_example_artifacts_hidden_once_a_real_run_exists(client, dirs):
-    _write_run(dirs[0], "run-1")
-    assert client.get("/api/runs/sample/artifacts/briefing/briefing_en-IN.wav").status_code == 404
+def test_example_stays_reachable_once_a_real_run_exists(client, dirs):
+    _write_run(dirs[0], "run-1", status="running")
+    assert client.get("/api/runs/sample/artifacts/briefing/briefing_en-IN.wav").status_code == 200
+    with client.stream("GET", "/api/runs/sample/events") as r:
+        assert "event: done" in "".join(r.iter_text())
+
+
+def test_real_run_dir_named_sample_cannot_shadow_example(client, dirs):
+    _write_run(dirs[0], "sample")
+    assert [x["id"] for x in client.get("/api/runs").json()] == ["sample"]
+    assert client.get("/api/runs/sample").json()["cob"]["household_oop_paise"] == 420000
 
 
 def test_missing_example_dir_yields_empty_list(dirs, tmp_path):
