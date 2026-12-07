@@ -40,7 +40,7 @@ A complete real run is committed in [`examples/golden-run/`](examples/golden-run
 | Household cost flow (Sankey) | [SVG](examples/golden-run/cost-flow.svg), [PNG](examples/golden-run/cost-flow.png) |
 | Full result and agent trace | [`run.json`](examples/golden-run/run.json), [`trace.jsonl`](examples/golden-run/trace.jsonl), [`evidence.json`](examples/golden-run/evidence.json) |
 
-The folder is about 10 MB, almost all of it the two WAV files. Paths in it are relative to the folder. Apart from the A-DED-CREDIT entry in the `assumptions` lists of `run.json` and `evidence.json`, refreshed to the current register text, the files are exactly as the run wrote them. The dashboard shows this run, labelled "Bundled example, not a live run", whenever `out/runs/` has no runs, with working audio players, letter previews and the Sankey. A real run replaces it as soon as one exists. The Docker image includes `examples/`, so a fresh deployment has audio too.
+The folder is about 10 MB, almost all of it the two WAV files. Paths in it are relative to the folder. Apart from the A-DED-CREDIT entry in the `assumptions` lists of `run.json` and `evidence.json`, refreshed to the current register text, the files are exactly as the run wrote them. The dashboard shows this run, labelled "Bundled example, not a live run", whenever `out/runs/` has no runs, with working audio players, letter previews and the Sankey. Once real runs exist the newest one is the default, and the example stays selectable at the end of the run list. The Docker image includes `examples/`, so a fresh deployment has audio too.
 
 ## What it does, in 30 seconds
 
