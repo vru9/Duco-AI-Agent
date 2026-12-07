@@ -84,22 +84,21 @@ uv run duco serve           # dashboard at http://127.0.0.1:8000
 dashboard's **Run a new analysis** button starts a new run through `POST /api/runs` and shows
 stage-by-stage progress over SSE.
 
-Real output of `uv run duco run --mode standard_cob` (per-node timing lines omitted, run folder
-shortened to a relative path):
+Output of `uv run duco run --mode standard_cob` for the committed golden run in `examples/golden-run/` (per-node timing lines omitted; the summary is regenerated from its `run.json` with the CLI's own summary function, without running the pipeline):
 
 ```text
 duco run  mode=standard_cob  fault_profile=demo
   ...
-Run run-20261204-163611-2972  status=completed  mode=standard_cob
+Run run-20261204-161143-9ad4  status=completed  mode=standard_cob
 claim                          primary             secondary      member
 clm-priya-pt            plan_a ₹16,800         plan_b ₹9,000      ₹4,200
 clm-aarav-acl         plan_b ₹3,87,000        plan_a ₹63,000          ₹0
 Household out-of-pocket: ₹4,200
->> Recommendation: claim clm-priya-pt from plan_b first. Household pays ₹0 instead of ₹4,200.
+>> Recommendation: claim clm-priya-pt (Priya) from plan_b (Insurer2) first. Household pays ₹0 instead of ₹4,200.
 Letters: plan_b:submitted, plan_a:submitted
 Briefings: en-IN:ready, hi-IN:ready
 Pending questions: 0   Issues: 4   Degradations: 0
-Run folder: out/runs/run-20261204-163611-2972
+Run folder: out/runs/run-20261204-161143-9ad4
 ```
 
 The `demo` fault profile injected a 503, a 429 and a truncated JSON body during this run. All
