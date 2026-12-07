@@ -105,8 +105,11 @@ function claimTitle(id) {
   const c = claimOf(id);
   if (!c) return id;
   const lines = c.lines || [];
-  if ((lines.length && lines.every((l) => /^97\d{3}$/.test(l.cpt || ""))) || lines.some((l) => /physio/i.test(l.description))) return "physiotherapy";
-  if (c.claim_type !== "inpatient_planned") return "outpatient treatment";
+  const physioCode = (cpt) => { const n = Number(cpt); return (n >= 97010 && n <= 97150) || (n >= 97161 && n <= 97164) || n === 97530; };
+  if (c.claim_type !== "inpatient_planned") {
+    const physio = (lines.length && lines.every((l) => physioCode(l.cpt))) || lines.some((l) => /physio/i.test(l.description));
+    return physio ? "physiotherapy" : "outpatient treatment";
+  }
   const part = lines.map((l) => l.description.match(/\b(knee|shoulder|hip|spine|ankle|elbow|wrist)\b/i)).find(Boolean);
   return part ? `${part[1].toLowerCase()} surgery` : "planned surgery";
 }
