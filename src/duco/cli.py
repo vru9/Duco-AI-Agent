@@ -20,6 +20,19 @@ def _progress(ev: TraceEvent) -> None:
         print(f"             {ev.kind}: {ev.message}", flush=True)
 
 
+def _recommendation(r: RunResult) -> list[str]:
+    """One prominent line when another claim order would cost the household less."""
+    best = next((s for s in r.cob.scenarios if s.recommended), None) if r.cob else None
+    if best is None or best.household_oop_paise >= r.cob.household_oop_paise:
+        return []
+    moves = [f"{c.claim_id} from {best.claim_orders[c.claim_id][0]} first" for c in r.cob.claims
+             if best.claim_orders.get(c.claim_id, c.order) != c.order]
+    if not moves:
+        return []
+    return [f">> Recommendation: claim {' and '.join(moves)}. Household pays "
+            f"{format_inr(best.household_oop_paise)} instead of {format_inr(r.cob.household_oop_paise)}."]
+
+
 def _summary(r: RunResult, pending: int) -> str:
     out = [f"\nRun {r.run_id}  status={r.status}  mode={r.mode}"]
     if r.cob:
@@ -30,6 +43,7 @@ def _summary(r: RunResult, pending: int) -> str:
                        f"{c.secondary.plan_id + ' ' + format_inr(c.secondary.paid_paise):>22}"
                        f"{format_inr(c.member_responsibility_paise):>12}")
         out.append(f"Household out-of-pocket: {format_inr(r.cob.household_oop_paise)}")
+        out.extend(_recommendation(r))
     else:
         out.append(f"No COB result ({len(r.claims)} claims built).")
     letters = ", ".join(f"{x.plan_id}:{x.status}" for x in r.letters) or "none"
