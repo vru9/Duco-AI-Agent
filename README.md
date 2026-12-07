@@ -11,12 +11,18 @@ shows the result on a dashboard with a full trace. Claude perceives and writes. 
 tested Python decides and calculates. Every number, code and date in an output traces to a
 document quote, an API response, a plan clause, a regulation or a calculation step.
 
-| Scenario | Priya's physiotherapy | Aarav's ACL surgery | Household pays | Plan A floater left |
-|---|---|---|---|---|
-| S1: standard COB order | Plan A → Plan B | Plan B → Plan A | **₹4,200** | ₹4,20,200 |
-| S2: IRDAI policyholder choice (recommended) | Plan B → Plan A | Plan B → Plan A | **₹0** | ₹4,16,000 |
+**The answer in one line:** under standard rules your family pays ₹4,200. Claim Priya's
+physiotherapy from Plan B first and you pay ₹0. The single recommendation is to tell both insurers
+that Plan B is the first payer for that claim. Aarav's surgery is Plan B first either way.
 
-S2 rests on the IRDAI Master Circular on Health Insurance Business (29 May 2024), Chapter I
+| Claim order | Priya's physiotherapy | Aarav's ACL surgery | Household pays | Plan A floater left |
+|---|---|---|---|---|
+| Standard rules (S1) | Plan A → Plan B | Plan B → Plan A | **₹4,200** | ₹4,20,200 |
+| Recommended (S2): Plan B first for the physiotherapy | Plan B → Plan A | Plan B → Plan A | **₹0** | ₹4,16,000 |
+
+Every run computes and ranks all claim orders (S1 to S4), so the dashboard and the CLI show the
+standard figure and the recommendation from the same run. The ₹4,200 → ₹0 gap comes from a
+deliberate choice in our mock plans, explained under [COB math](#cob-math). The recommendation rests on the IRDAI Master Circular on Health Insurance Business (29 May 2024), Chapter I
 para 18(a): the policyholder chooses which policy to claim under, and that insurer is primary.
 Plan A is Insurer1 (Priya's employer, family floater). Plan B is Insurer2 (Aarav's employer).
 
@@ -69,7 +75,7 @@ uv run duco serve           # dashboard at http://127.0.0.1:8000
 
 | Flag | Values | Default | Effect |
 |---|---|---|---|
-| `--mode` | `standard_cob`, `irdai_choice` | `standard_cob` | Which scenario the run returns. Both modes compute and rank all claim orders |
+| `--mode` | `standard_cob`, `irdai_choice` | `standard_cob` | Advanced, optional. `standard_cob` reports the standard order and prints the recommendation beside it. `irdai_choice` makes the recommended order the run's headline result. Both compute and rank all claim orders, and the dashboard has no mode switch |
 | `--fault-profile` | `off`, `demo`, `chaos` | `DUCO_FAULT_PROFILE` or `demo` | Fault injection in the mock insurer APIs |
 | `--resume` | `RUN_ID` | none | Continue a run from its SQLite checkpoint |
 | `--inputs` | `DIR` | `data/inputs` | Read a different set of input documents |
@@ -89,6 +95,7 @@ claim                          primary             secondary      member
 clm-priya-pt            plan_a ₹16,800         plan_b ₹9,000      ₹4,200
 clm-aarav-acl         plan_b ₹3,87,000        plan_a ₹63,000          ₹0
 Household out-of-pocket: ₹4,200
+>> Recommendation: claim clm-priya-pt from plan_b first. Household pays ₹0 instead of ₹4,200.
 Letters: plan_b:submitted, plan_a:submitted
 Briefings: en-IN:ready, hi-IN:ready
 Pending questions: 0   Issues: 4   Degradations: 0
@@ -301,7 +308,8 @@ SPA (plain HTML, CSS and ES modules), organised household-first:
 
 - **Your summary**: what the family pays, a numbered *What to do next* list built from the run
   (claim order, receipts, pre-approval deadlines with letter references, costs outside the claim),
-  and a side-by-side comparison of the standard and IRDAI-recommended claim orders.
+  and a side-by-side comparison of the standard and recommended claim orders from the same run, with
+  one next step: tell both insurers which policy to claim first. There is no mode to switch.
 - **Letters to insurers** and **Listen to the briefing** (English and Hindi, with transcript).
 - **How we worked this out**, one click away for reviewers: Where the money goes (Sankey), Claim
   calculations (step tables with clause ids and the 2^n scenario table), Documents & evidence
