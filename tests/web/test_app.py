@@ -6,12 +6,13 @@ import json
 import sys
 import threading
 import types
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
 from duco.contracts import RunResult
-from duco.web.app import SAMPLE_PATH, create_app, safe_join
+from duco.web.app import EXAMPLE_DIR, create_app, safe_join
 
 
 @pytest.fixture(autouse=True)
@@ -48,6 +49,7 @@ def test_latest_falls_back_to_sample(client):
     r = client.get("/api/runs/latest")
     assert r.status_code == 200
     assert r.json()["run_id"] == "sample"
+    assert r.json()["cob"]["household_oop_paise"] == 420000
     runs = client.get("/api/runs").json()
     assert [x["id"] for x in runs] == ["sample"] and runs[0]["sample"] is True
 
@@ -126,9 +128,9 @@ def test_post_run_rejects_bad_mode(client):
     assert client.post("/api/runs", json={"mode": "bogus"}).status_code == 422
 
 
-def test_sample_fixture_is_valid_and_balanced():
-    run = RunResult.model_validate_json(SAMPLE_PATH.read_text(encoding="utf-8"))
-    assert run.cob is not None
+def test_golden_example_is_valid_and_balanced():
+    run = RunResult.model_validate_json((EXAMPLE_DIR / "run.json").read_text(encoding="utf-8"))
+    assert run.status == "completed" and run.cob is not None
     for c in run.cob.claims:
         assert c.primary.paid_paise + c.secondary.paid_paise + c.member_responsibility_paise == c.billed_paise
     assert run.cob.household_oop_paise == 420000
@@ -140,9 +142,43 @@ def test_sample_fixture_is_valid_and_balanced():
             inflow = sum(link.value_paise for link in flow.links if link.target == node)
             outflow = sum(link.value_paise for link in flow.links if link.source == node)
             assert inflow == outflow, (flow.claim_id, node)
-    kinds = {e.kind for e in run.trace}
-    assert {"retry", "circuit_open", "verifier_fail", "verifier_pass"} <= kinds
-    assert len(run.letters) == 2
+    assert len(run.letters) == 2 and {b.status for b in run.briefings} == {"ready"}
+    for b in run.briefings:
+        assert (EXAMPLE_DIR / b.audio_path).is_file()
+    for letter in run.letters:
+        assert (EXAMPLE_DIR / letter.pdf_path).is_file()
+
+
+def test_golden_example_has_no_absolute_local_paths():
+    forbidden = (str(Path.home()), "/Users/", "/home/")
+    for path in EXAMPLE_DIR.rglob("*"):
+        if path.is_file() and path.suffix in {".json", ".jsonl", ".html", ".txt", ".svg"}:
+            text = path.read_text(encoding="utf-8")
+            assert not any(f in text for f in forbidden), path
+
+
+def test_example_artifacts_served_for_sample(client):
+    wav = client.get("/api/runs/sample/artifacts/briefing/briefing_en-IN.wav")
+    assert wav.status_code == 200 and wav.content[:4] == b"RIFF"
+    pdf = client.get("/api/runs/sample/artifacts/letters/pa-clm-aarav-acl-plan_b.pdf")
+    assert pdf.status_code == 200 and pdf.content[:4] == b"%PDF"
+    assert client.get("/api/runs/sample/artifacts/missing.txt").status_code == 404
+    for bad in ("..%2f..%2fREADME.md", "%2e%2e/%2e%2e/pyproject.toml", "..%2Frun.json/../../x"):
+        r = client.get(f"/api/runs/sample/artifacts/{bad}")
+        assert r.status_code in (400, 404), bad
+        assert "[project]" not in r.text
+
+
+def test_example_artifacts_hidden_once_a_real_run_exists(client, dirs):
+    _write_run(dirs[0], "run-1")
+    assert client.get("/api/runs/sample/artifacts/briefing/briefing_en-IN.wav").status_code == 404
+
+
+def test_missing_example_dir_yields_empty_list(dirs, tmp_path):
+    runs, inputs = dirs
+    c = TestClient(create_app(runs_dir=runs, inputs_dir=inputs, example_dir=tmp_path / "none"))
+    assert c.get("/api/runs").json() == []
+    assert c.get("/api/runs/latest").status_code == 404
 
 
 def test_pdf_inputs_render_page_previews_inline(dirs):

@@ -1,4 +1,7 @@
-"""FastAPI backend for the DuCO dashboard: run listing, live trace SSE, artifacts and the SPA."""
+"""FastAPI backend for the DuCO dashboard: run listing, live trace SSE, artifacts and the SPA.
+
+With no real runs it serves the committed golden run in ``examples/golden-run`` read-only.
+"""
 
 from __future__ import annotations
 
@@ -26,7 +29,7 @@ from ..config import get_settings
 
 WEB_DIR = Path(__file__).resolve().parent
 STATIC_DIR = WEB_DIR / "static"
-SAMPLE_PATH = WEB_DIR / "fixtures" / "sample_run.json"
+EXAMPLE_DIR = get_settings().root / "examples" / "golden-run"
 SAMPLE_ID = "sample"
 _ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
 _NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
@@ -83,10 +86,11 @@ class BasicAuth:
 
 
 def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None,
-               password: str | None = None) -> FastAPI:
+               password: str | None = None, example_dir: Path | None = None) -> FastAPI:
     settings = get_settings()
     runs_root = Path(runs_dir) if runs_dir else settings.runs_dir
     inputs_root = Path(inputs_dir) if inputs_dir else settings.inputs_dir
+    example_root = Path(example_dir) if example_dir else EXAMPLE_DIR
     active: dict[str, dict[str, Any]] = {}
     lock = threading.Lock()
 
@@ -131,9 +135,9 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None,
         return sorted(out.values(), key=lambda r: r["created_at"] or "", reverse=True)
 
     def load_sample() -> dict[str, Any]:
-        data = _read_json(SAMPLE_PATH)
+        data = _read_json(example_root / "run.json")
         if data is None:
-            raise HTTPException(404, "No runs yet and the sample fixture is missing.")
+            raise HTTPException(404, "No runs yet and the bundled example run is missing.")
         data["run_id"] = SAMPLE_ID
         return data
 
@@ -166,7 +170,7 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None,
         runs = list_real_runs()
         if runs:
             return runs
-        sample = _read_json(SAMPLE_PATH)
+        sample = _read_json(example_root / "run.json")
         if sample is None:
             return []
         return [{"id": SAMPLE_ID, "created_at": sample.get("created_at"), "status": sample.get("status"),
@@ -274,10 +278,15 @@ def create_app(runs_dir: Path | None = None, inputs_dir: Path | None = None,
 
     @app.get("/api/runs/{run_id}/artifacts/{path:path}")
     def run_artifact(run_id: str, path: str) -> FileResponse:
-        if not _ID_RE.match(run_id) or run_id == SAMPLE_ID:
+        if not _ID_RE.match(run_id):
             raise HTTPException(404, "Artifact not found.")
-        run_dir = runs_root / run_id
-        target = safe_join(run_dir, path)
+        if run_id == SAMPLE_ID:
+            if list_real_runs():
+                raise HTTPException(404, "Artifact not found.")
+            base = example_root
+        else:
+            base = runs_root / run_id
+        target = safe_join(base, path)
         if target is None:
             raise HTTPException(400, "Invalid artifact path.")
         if not target.is_file():

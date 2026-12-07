@@ -165,7 +165,7 @@ function renderNav() {
 
 function renderRuns() {
   $("#run-select").innerHTML = state.runs.map((r) => {
-    const label = r.sample ? "Sample analysis" : `${fmtDateTime(r.created_at)} · ${MODE_NAME[r.mode] || r.mode || ""}`;
+    const label = r.sample ? "Bundled example run" : `${fmtDateTime(r.created_at)} · ${MODE_NAME[r.mode] || r.mode || ""}`;
     return `<option value="${esc(r.id)}" ${r.id === state.runId ? "selected" : ""}>${esc(label)}</option>`;
   }).join("") || `<option>No analyses yet</option>`;
   document.querySelectorAll(".segmented button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.mode === state.mode)));
@@ -177,9 +177,9 @@ function renderRuns() {
 function renderTopbar() {
   const v = VIEWS.find((x) => x.id === state.view);
   const r = state.run;
-  const meta = r ? [isSample() ? "Sample analysis" : `${r.status === "running" ? "Started" : "Analysed"} ${fmtDateTime(r.created_at)}`, MODE_NAME[r.mode], v.detail && !isSample() ? r.run_id : ""].filter(Boolean).join(" · ") : "";
+  const meta = r ? [isSample() ? "Bundled example run" : `${r.status === "running" ? "Started" : "Analysed"} ${fmtDateTime(r.created_at)}`, MODE_NAME[r.mode], v.detail && !isSample() ? r.run_id : ""].filter(Boolean).join(" · ") : "";
   const badge = !r ? "" : isSample()
-    ? `<span class="badge-sample"><i></i>Sample data. Run a new analysis for live results</span>`
+    ? `<span class="badge-sample"><i></i>Bundled example, not a live run</span>`
     : `<span class="badge-live ${r.status === "running" ? "running" : ""}"><i></i>${esc(STATUS_TEXT[r.status] || r.status)}</span>`;
   $("#topbar").innerHTML = `<div class="crumb"><h2>${esc(v.title)}</h2><span class="meta" title="${esc(r?.run_id || "")}">${esc(meta)}</span></div><span class="spacer"></span>${badge}`;
 }
@@ -317,7 +317,7 @@ function viewOverview() {
 }
 
 function briefingAudio(b) {
-  if (!b?.audio_path || isSample()) return null;
+  if (!b?.audio_path || b.status !== "ready") return null;
   return artifact(`briefing/${b.audio_path.split(/[\\/]/).pop()}`);
 }
 function miniPlayer() {
@@ -417,8 +417,7 @@ function viewLetters() {
       <dt>Reference</dt><dd class="mono">${esc(l.submission?.reference_id || "—")}</dd>
       <dt>Submitted</dt><dd>${l.submission ? fmtDateTime(l.submission.submitted_at) : "—"}</dd>
       <dt>Letter id</dt><dd class="mono">${esc(l.letter_id)}</dd></dl></button>`).join("");
-  const pdf = isSample() ? `<span class="btn-ghost" aria-disabled="true" style="opacity:.5;cursor:not-allowed" title="PDFs are available for live runs">${svg("download")}PDF</span>`
-    : `<a class="btn-ghost" href="${esc(artifact(`letters/${(cur.pdf_path || `${cur.letter_id}.pdf`).split(/[\\/]/).pop()}`))}" download>${svg("download")}Download PDF</a>`;
+  const pdf = `<a class="btn-ghost" href="${esc(artifact(`letters/${(cur.pdf_path || `${cur.letter_id}.pdf`).split(/[\\/]/).pop()}`))}" download>${svg("download")}Download PDF</a>`;
   return head("Pre-approval requests", "Letters to insurers", "A planned surgery needs each insurer’s approval in advance (pre-authorisation). Every amount, code and date in a letter is checked against the evidence ledger before it is submitted.") +
     `<div class="letters"><div>${items}</div><div class="panel preview"><div class="preview-bar"><span class="t">${esc(cur.subject)}</span>${pdf}</div>
       <iframe class="preview-frame" title="Letter preview" sandbox="" srcdoc="${esc(cur.html || "<p>No HTML preview.</p>")}"></iframe></div></div>`;
@@ -434,7 +433,7 @@ function viewAudio() {
   return head("Spoken summary", "Audio briefing", "A short explainer of who pays what, written for the household and checked against the numbers.") +
     `<div class="tabs" role="tablist">${bs.map((b) => `<button type="button" role="tab" data-lang="${esc(b.language)}" aria-selected="${b.language === cur.language}">${esc(langName[b.language] || b.language)}</button>`).join("")}</div>
     <div class="brief"><div class="transcript" lang="${esc(cur.language)}">${highlightAmounts(cur.script)}</div>
-      <aside class="brief-side"><div class="panel audio-box">${src ? `<audio controls preload="metadata" src="${esc(src)}"></audio>` : `<div class="none">${svg("info")}<span>Audio is not available for this run, so the briefing is shown as text. ${isSample() ? "Live runs attach a WAV file here." : ""}</span></div>`}</div>
+      <aside class="brief-side"><div class="panel audio-box">${src ? `<audio controls preload="metadata" src="${esc(src)}"></audio>` : `<div class="none">${svg("info")}<span>Audio is not available for this run, so the briefing is shown as text.</span></div>`}</div>
       <dl><div><dt>Status</dt><dd>${statusChip(cur.status)}</dd></div><div><dt>Verification</dt><dd>${cur.verification?.passed ? `<span class="chip ok">${svg("check")}Passed</span>` : `<span class="chip bad">Failed</span>`}</dd></div>
         <div><dt>Facts checked</dt><dd class="num">${cur.verification?.claims_checked ?? "—"}</dd></div><div><dt>Attempts</dt><dd class="num">${cur.verification?.attempts ?? "—"}</dd></div>
         <div><dt>Duration</dt><dd class="num">${cur.duration_s ? `${Math.round(cur.duration_s)} s` : "—"}</dd></div></dl></aside></div>`;

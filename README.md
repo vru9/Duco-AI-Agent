@@ -22,6 +22,20 @@ Plan A is Insurer1 (Priya's employer, family floater). Plan B is Insurer2 (Aarav
 
 ![Dashboard: Your summary](docs/screenshots/overview.png)
 
+## See the outputs without running anything
+
+A complete real run is committed in [`examples/golden-run/`](examples/golden-run/), so every output can be opened without API keys. It is the standard-order run: the family pays ₹4,200.
+
+| Output | Open |
+|---|---|
+| Pre-authorisation letters (PDF) | [Insurer2 · Plan B, primary](examples/golden-run/letters/pa-clm-aarav-acl-plan_b.pdf), [Insurer1 · Plan A, secondary](examples/golden-run/letters/pa-clm-aarav-acl-plan_a.pdf) |
+| Audio briefing, English | [WAV](examples/golden-run/briefing/briefing_en-IN.wav) (4.6 MB), [transcript](examples/golden-run/briefing/briefing_en-IN.txt) |
+| Audio briefing, Hindi | [WAV](examples/golden-run/briefing/briefing_hi-IN.wav) (5.7 MB), [transcript](examples/golden-run/briefing/briefing_hi-IN.txt) |
+| Household cost flow (Sankey) | [SVG](examples/golden-run/cost-flow.svg), [PNG](examples/golden-run/cost-flow.png) |
+| Full result and agent trace | [`run.json`](examples/golden-run/run.json), [`trace.jsonl`](examples/golden-run/trace.jsonl), [`evidence.json`](examples/golden-run/evidence.json) |
+
+The folder is about 10 MB, almost all of it the two WAV files. Paths in it are relative to the folder. The dashboard shows this run, labelled "Bundled example, not a live run", whenever `out/runs/` has no runs, with working audio players, letter previews and the Sankey. A real run replaces it as soon as one exists. The Docker image includes `examples/`, so a fresh deployment has audio too.
+
 ## What it does, in 30 seconds
 
 ```mermaid
@@ -290,7 +304,7 @@ SPA (plain HTML, CSS and ES modules), organised household-first:
   (the source documents with every PDF page, extracted values, confidence and quotes), Agent
   activity (the full trace) and Assumptions.
 
-With no runs yet it shows a bundled sample run. The UX review behind this layout, with before and
+With no runs yet it shows the bundled golden run from `examples/golden-run/`. The UX review behind this layout, with before and
 after screenshots, is in [docs/ux-review.md](docs/ux-review.md).
 
 | Where the money goes | Letters to insurers |
