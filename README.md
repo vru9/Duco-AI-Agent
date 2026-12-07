@@ -252,6 +252,10 @@ result and clause ids such as `plan_a.sob.6.2`.
 - **Order of benefits.** Policyholder plan first, dependent-spouse plan second (`A-COB-ORDER`,
   NAIC Model 120 §6.D(1)(a)). Secondary pays `min(normal liability, remaining balance)`.
 - **Cross-plan deductible credit** on Plan A (`plan_a.sob.6.2`); none on Plan B (`plan_b.sob.6.3`).
+  This is a deliberate choice in our mock plans, made to showcase the rule, and it is why the standard
+  order costs ₹4,200 and Plan-B-first costs ₹0. Flipping Plan B to credit the deductible gives
+  ₹20,000 − ₹6,000 = ₹14,000, normal liability ₹14,400, payment min(14,400, 13,200) = ₹13,200 and
+  ₹0 for Priya under every order (`tests/cob/test_deductible_credit_sensitivity.py`).
 - **Q4 carryover.** Plan A deductible met in October to December is reported as a `CarryoverNote`.
 - **Limits.** OOP cap, physio visit and benefit limits, bundled 97010 under Plan A, family floater.
 - **Scenario optimiser.** All 2^n claim orders are simulated; lowest household out-of-pocket wins,

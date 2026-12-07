@@ -11,7 +11,7 @@ Aarav's surgery (15 Dec 2026), because the PT claim changes Plan A's family-floa
 |---|---|
 | A-COB-ORDER | The plan covering a person as the employee/policyholder is primary; the plan covering them as a dependent spouse is secondary (`plan_*.sob.10.1`). |
 | A-COB-STANDARD | When a plan is secondary, it pays `min(normal liability, remaining allowable balance)`. *Normal liability* is what the plan would pay if it were primary. An *allowable expense* is any expense covered at least in part by either plan (`plan_*.sob.6.1`). |
-| A-DED-CREDIT | **Cross-plan deductible**: if the secondary plan has `credits_primary_deductible: true`, the deductible the member paid under the primary for the same expense counts toward the secondary's deductible, up to what the secondary has remaining (`plan_a.sob.6.2`). Plan B gives no credit (`plan_b.sob.6.3`). |
+| A-DED-CREDIT | **Cross-plan deductible**: if the secondary plan has `credits_primary_deductible: true`, the deductible the member paid under the primary for the same expense counts toward the secondary's deductible, up to what the secondary has remaining (`plan_a.sob.6.2`). Plan B gives no credit (`plan_b.sob.6.3`), a deliberate mock-plan choice; see the sensitivity note under S1. |
 | A-DED-ROLLOVER | **Deductible rollover** is a Q4 carryover. On a plan with `deductible_carryover_q4: true`, deductible satisfied in Oct–Dec (credited deductible included) also counts toward the next plan year's deductible, capped at that deductible (`plan_a.sob.3.4`). Plan B's year runs April–March, so Nov/Dec is not its Q4. |
 | A-OOP | Out-of-pocket maximum: the member's deductible plus coinsurance under a plan is capped at `oop_max − oop_met`. Amounts the plan does not cover don't count toward it. |
 | A-LIMITS | Physiotherapy benefit limits cap the **plan payment**. Visit limits count sessions (evaluation + therapy). A family floater is shared across members. |
@@ -53,6 +53,19 @@ Balance after primary: 30,000 − 16,800 = **13,200** (deductible 6,000 + coinsu
 | 6 | COB payment | min(9,000, 13,200) | **9,000** | plan_b.sob.6.1 |
 
 **Priya pays ₹4,200.** Check: 16,800 + 9,000 + 4,200 = 30,000 ✓
+
+**Deliberate mock-plan choice.** We authored these plans, and Plan B's `credits_primary_deductible: false` (`plan_b.sob.6.3`) is set on purpose. It showcases the cross-plan credit rule: Plan A credits the deductible paid under the primary (`plan_a.sob.6.2`) and Plan B does not. That one setting is why Priya pays ₹4,200 in S1 and why her secondary liability is only ₹9,000.
+
+**Sensitivity check** (`tests/cob/test_deductible_credit_sensitivity.py`, computed by the real engine). With Plan B set to `credits_primary_deductible: true`, Priya's claim becomes:
+
+| # | Plan B (secondary), crediting variant | Calculation | ₹ |
+|---|---|---|---|
+| 2 | Deductible credit | min(6,000 paid under Plan A, 20,000 remaining) | 6,000 |
+| 3 | Deductible applied | 20,000 − 6,000 | 14,000 |
+| 4 | Normal liability | (30,000 − 14,000) × 90% | 14,400 |
+| 5 | COB payment | min(14,400, 13,200) | 13,200 |
+
+Priya pays ₹0 and the household pays ₹0 under every claim order, so S1 itself is the recommendation. The ₹4,200 → ₹0 gap between the standard order and Plan-B-first is therefore driven entirely by this credit setting. In the shipped plans it is a mock-data choice, not a finding about real insurers.
 
 ### Claim 2: `clm-aarav-acl` (Aarav, ACL reconstruction + meniscectomy, 15 Dec 2026), billed ₹4,50,000
 
