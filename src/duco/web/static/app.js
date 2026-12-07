@@ -104,7 +104,11 @@ function claimTitle(id) {
   if (node?.label?.includes("·")) return node.label.split("·").pop().trim();
   const c = claimOf(id);
   if (!c) return id;
-  return c.claim_type === "inpatient_planned" ? "planned surgery" : "outpatient treatment";
+  const lines = c.lines || [];
+  if ((lines.length && lines.every((l) => /^97\d{3}$/.test(l.cpt || ""))) || lines.some((l) => /physio/i.test(l.description))) return "physiotherapy";
+  if (c.claim_type !== "inpatient_planned") return "outpatient treatment";
+  const part = lines.map((l) => l.description.match(/\b(knee|shoulder|hip|spine|ankle|elbow|wrist)\b/i)).find(Boolean);
+  return part ? `${part[1].toLowerCase()} surgery` : "planned surgery";
 }
 function insurerOf(plan) {
   return state.run?.household?.coverages?.find((c) => c.plan_id === plan)?.insurer || (plan === "plan_a" ? "Insurer1" : "Insurer2");
@@ -249,9 +253,9 @@ function choicePanel(ins) {
   return `<section class="callout choice" id="choice">
     <div class="choice-head"><div class="k">Standard rules vs. the better order</div>
       <h3>${ins.usingBest ? `This analysis already uses the order that saves <em class="num">${inr(ins.saving)}</em>` : `Claim in a different order and save <em class="num">${inr(ins.saving)}</em>`}</h3>
-      <p>Both figures come from the same analysis. Next step: tell both insurers to treat the policy below as the first payer. Nothing here starts a new analysis.</p></div>
+      <p>Both figures come from this one analysis. The recommended order is to claim ${esc(what)}.</p></div>
     <div class="opts">${option(ins.std, "Standard rules", ins.usingStd, false)}${option(ins.rec, "Recommended", ins.usingBest, true)}</div>
-    <div class="choice-foot"><span>Claim ${esc(what)}.</span><a href="#/claims/scenarios">How each order is calculated</a></div></section>`;
+    <div class="choice-foot"><a href="#/claims/scenarios">How each order is calculated</a></div></section>`;
 }
 
 function viewOverview() {
